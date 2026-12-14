@@ -1,1 +1,899 @@
-Hello World!
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>卡比兽的湖畔慢游 · Snorlax #0143</title>
+  <meta
+    name="description"
+    content="欢迎来到卡比兽（Snorlax #0143）的晴空湖畔治愈主题小站：互动投喂树果、吹响宝可梦之笛、翻阅图鉴档案与慢生活画廊。"
+  />
+  <meta property="og:title" content="卡比兽的湖畔慢游 · Snorlax #0143" />
+  <meta
+    property="og:description"
+    content="慢一点，也没关系。吃饱 400 公斤树果，睡够一下午，骑上小红车去湖边吹吹风。"
+  />
+  <meta property="og:image" content="assets/images/hero-cycling.jpg" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Red-Bike Track -->
+  <div class="scroll-track" aria-hidden="true">
+    <div class="scroll-progress" id="scrollProgress">
+      <span class="scroll-bike-dot">🚲</span>
+    </div>
+  </div>
+
+  <!-- Sticky Frosted Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <nav class="nav-shell" aria-label="主导航">
+        <a href="#hero" class="brand">
+          <img src="assets/favicon.svg" alt="卡比兽图标" class="brand-icon" width="34" height="34" />
+          <span class="brand-text">
+            <span class="brand-name">卡比兽慢游</span>
+            <span class="brand-sub">SNORLAX #0143</span>
+          </span>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#hero" class="active">湖畔漫游</a></li>
+          <li><a href="#playground">投喂互动</a></li>
+          <li><a href="#pokedex">图鉴档案</a></li>
+          <li><a href="#gallery">慢生活画廊</a></li>
+          <li><a href="#routine">每日节奏</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button
+            type="button"
+            class="icon-btn is-active"
+            id="soundToggle"
+            aria-pressed="true"
+            title="开启或静音宝可梦之笛与互动音效"
+          >
+            <span aria-hidden="true">🪈</span>
+            <span class="btn-label">音效已开</span>
+          </button>
+          <button
+            type="button"
+            class="icon-btn"
+            id="themeToggle"
+            aria-pressed="false"
+            title="切换晴空模式与晚风模式"
+          >
+            <span aria-hidden="true">☀️</span>
+            <span class="btn-label">晴空模式</span>
+          </button>
+          <button
+            type="button"
+            class="icon-btn nav-toggle"
+            id="navToggle"
+            aria-expanded="false"
+            aria-controls="navLinks"
+            aria-label="展开导航菜单"
+          >
+            ☰
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         Section 1: Atmospheric Lakeside Hero
+         ==================================================================== -->
+    <section class="hero" id="hero">
+      <div class="hero-bg">
+        <img
+          src="assets/images/hero-cycling.jpg"
+          alt="晴空湖畔，卡比兽微笑着骑着一辆红色小自行车悠闲前行"
+          width="1344"
+          height="756"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <div class="hero-atmosphere" aria-hidden="true">
+        <svg class="cloud cloud-1" viewBox="0 0 200 90" fill="currentColor">
+          <path d="M40 76h118a26 26 0 0 0 4-51.7A38 38 0 0 0 90 16a32 32 0 0 0-30 22A22 22 0 0 0 40 76Z" />
+        </svg>
+        <svg class="cloud cloud-2" viewBox="0 0 200 90" fill="currentColor">
+          <path d="M46 74h108a22 22 0 0 0 3-43.8A33 33 0 0 0 95 22a28 28 0 0 0-26 19A19 19 0 0 0 46 74Z" />
+        </svg>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <div class="hero-badge">
+            <span class="dot" aria-hidden="true"></span>
+            <span>NO. 0143 · 瞌睡宝可梦 · 460.0 KG</span>
+          </div>
+
+          <h1 class="hero-title">
+            慢一点，<br />
+            <span class="accent">也没关系</span>
+          </h1>
+          <p class="hero-en">Snorlax’s Lakeside Slow Ride · カビゴン</p>
+
+          <p class="hero-desc">
+            每天吃够 400 公斤香甜树果，睡满一整个阳光慵懒的下午，偶尔踩上小红车沿着晴空下的湖畔慢慢兜风。欢迎来到卡比兽的治愈系小岛。
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#playground" class="btn btn-primary">
+              <span aria-hidden="true">🫐</span>
+              <span>喂它一颗树果</span>
+            </a>
+            <button type="button" class="btn btn-glass" id="heroFluteBtn">
+              <span aria-hidden="true">🪈</span>
+              <span>吹响宝可梦之笛</span>
+            </button>
+          </div>
+
+          <div class="hero-metrics" aria-label="卡比兽关键数值">
+            <div class="hero-metric-chip">
+              <span aria-hidden="true">❤️</span>
+              <div>
+                <strong>HP 160</strong>
+                <span>满格安全感</span>
+              </div>
+            </div>
+            <div class="hero-metric-chip">
+              <span aria-hidden="true">🍙</span>
+              <div>
+                <strong>400 kg</strong>
+                <span>每日食量目标</span>
+              </div>
+            </div>
+            <div class="hero-metric-chip">
+              <span aria-hidden="true">🚲</span>
+              <div>
+                <strong>SPD 30</strong>
+                <span>绝不赶时间</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-bottom-fade" aria-hidden="true"></div>
+    </section>
+
+    <!-- ====================================================================
+         Section 2: Interactive Snorlax Playground
+         ==================================================================== -->
+    <section class="section" id="playground">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">Interactive Sanctuary · 互动小屋</span>
+            <h2 class="section-title">投喂 & 叫醒一只湖畔卡比兽</h2>
+            <p class="section-subtitle">
+              直接点击卡比兽软乎乎的圆肚皮，或者投喂树果、饭团与吹响宝可梦之笛，帮它达成今天的 400 公斤美食成就！
+            </p>
+          </div>
+        </div>
+
+        <div class="playground-grid reveal">
+          <!-- Interactive SVG Snorlax Stage -->
+          <div class="snorlax-stage-card" id="snorlaxStage" data-state="sleeping">
+            <div class="particle-layer" id="particleLayer" aria-hidden="true"></div>
+
+            <div class="stage-top-bar">
+              <div class="mood-pill" id="moodPill" data-mood="sleeping">
+                <span class="mood-dot" aria-hidden="true"></span>
+                <span id="moodText">酣睡中 · Zzz</span>
+              </div>
+              <span class="stage-hint">💡 点点肚皮可以揉揉它</span>
+            </div>
+
+            <div class="speech-bubble" id="speechBubble" role="status" aria-live="polite">
+              呼噜……欢迎来到湖畔小屋，点点我的圆肚皮或吹响笛子叫醒我吧～
+            </div>
+
+            <div class="snorlax-svg-wrap">
+              <svg
+                id="snorlaxSvg"
+                class="snorlax-svg"
+                viewBox="0 0 420 370"
+                role="button"
+                tabindex="0"
+                aria-label="互动卡比兽：点击揉揉卡比兽软绵绵的肚皮"
+              >
+                <defs>
+                  <linearGradient id="furGrad" x1="0" y1="0" x2="0.15" y2="1">
+                    <stop offset="0%" stop-color="#38718D" />
+                    <stop offset="55%" stop-color="#285870" />
+                    <stop offset="100%" stop-color="#1C4256" />
+                  </linearGradient>
+                  <radialGradient id="bellyGrad" cx="46%" cy="34%" r="66%">
+                    <stop offset="0%" stop-color="#FFF7E7" />
+                    <stop offset="68%" stop-color="#F7E6C8" />
+                    <stop offset="100%" stop-color="#E7CFA7" />
+                  </radialGradient>
+                  <radialGradient id="faceGrad" cx="50%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#FFF6E5" />
+                    <stop offset="75%" stop-color="#F6E5C6" />
+                    <stop offset="100%" stop-color="#E9D3AD" />
+                  </radialGradient>
+                  <linearGradient id="pawPadGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#B08968" />
+                    <stop offset="100%" stop-color="#8B684B" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Ground Shadow & Little Clover Dots -->
+                <ellipse cx="210" cy="336" rx="146" ry="22" fill="#234B5E" opacity="0.18" />
+                <circle cx="84" cy="330" r="4" fill="#6BB06B" opacity="0.55" />
+                <circle cx="336" cy="326" r="5" fill="#6BB06B" opacity="0.5" />
+                <circle cx="350" cy="338" r="3.5" fill="#F5D061" opacity="0.7" />
+
+                <!-- Floating Zzz (visible when sleeping/full) -->
+                <g class="snorlax-zzz" font-family="Fredoka, sans-serif" font-weight="700">
+                  <text class="zzz-1" x="285" y="102" font-size="22">Z</text>
+                  <text class="zzz-2" x="307" y="76" font-size="28">Z</text>
+                  <text class="zzz-3" x="334" y="48" font-size="19">z</text>
+                </g>
+
+                <!-- Main Breathing Body Group -->
+                <g class="snorlax-body-group">
+                  <!-- Left Arm -->
+                  <g class="snorlax-arm-left">
+                    <path
+                      d="M128 182 C82 192, 62 232, 76 266 C87 290, 118 286, 134 260 C145 242, 145 206, 128 182 Z"
+                      fill="url(#furGrad)"
+                      stroke="#173445"
+                      stroke-width="3.5"
+                      stroke-linejoin="round"
+                    />
+                    <!-- Left Hand Claws -->
+                    <path d="M77 265 L68 275 L82 274 Z" fill="#FFFFFF" stroke="#173445" stroke-width="2" stroke-linejoin="round" />
+                    <path d="M87 273 L81 285 L94 280 Z" fill="#FFFFFF" stroke="#173445" stroke-width="2" stroke-linejoin="round" />
+                    <path d="M100 276 L98 288 L108 280 Z" fill="#FFFFFF" stroke="#173445" stroke-width="2" stroke-linejoin="round" />
+                  </g>
+
+                  <!-- Right Arm -->
+                  <g class="snorlax-arm-right">
+                    <path
+                      d="M292 182 C338 192, 358 232, 344 266 C333 290, 302 286, 286 260 C275 242, 275 206, 292 182 Z"
+                      fill="url(#furGrad)"
+                      stroke="#173445"
+                      stroke-width="3.5"
+                      stroke-linejoin="round"
+                    />
+                    <!-- Right Hand Claws -->
+                    <path d="M343 265 L352 275 L338 274 Z" fill="#FFFFFF" stroke="#173445" stroke-width="2" stroke-linejoin="round" />
+                    <path d="M333 273 L339 285 L326 280 Z" fill="#FFFFFF" stroke="#173445" stroke-width="2" stroke-linejoin="round" />
+                    <path d="M320 276 L322 288 L312 280 Z" fill="#FFFFFF" stroke="#173445" stroke-width="2" stroke-linejoin="round" />
+                  </g>
+
+                  <!-- Plump Torso -->
+                  <ellipse
+                    cx="210"
+                    cy="242"
+                    rx="112"
+                    ry="96"
+                    fill="url(#furGrad)"
+                    stroke="#173445"
+                    stroke-width="3.8"
+                  />
+
+                  <!-- Cream Soft Belly (clickable highlight zone) -->
+                  <ellipse
+                    class="snorlax-belly-hit"
+                    cx="210"
+                    cy="247"
+                    rx="85"
+                    ry="75"
+                    fill="url(#bellyGrad)"
+                    stroke="#D6BC93"
+                    stroke-width="2.2"
+                  />
+                  <!-- Cozy belly light sheen -->
+                  <ellipse cx="186" cy="214" rx="28" ry="15" fill="#FFFFFF" opacity="0.34" transform="rotate(-18 186 214)" />
+
+                  <!-- Ears -->
+                  <path
+                    class="snorlax-ear-left"
+                    d="M150 118 L156 72 Q158 64 166 69 L196 96 Z"
+                    fill="url(#furGrad)"
+                    stroke="#173445"
+                    stroke-width="3.5"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    class="snorlax-ear-right"
+                    d="M270 118 L264 72 Q262 64 254 69 L224 96 Z"
+                    fill="url(#furGrad)"
+                    stroke="#173445"
+                    stroke-width="3.5"
+                    stroke-linejoin="round"
+                  />
+
+                  <!-- Head -->
+                  <ellipse
+                    cx="210"
+                    cy="134"
+                    rx="66"
+                    ry="54"
+                    fill="url(#furGrad)"
+                    stroke="#173445"
+                    stroke-width="3.6"
+                  />
+
+                  <!-- Cream Face Mask -->
+                  <path
+                    d="M157 138 C157 107, 177 97, 194 103 C203 106, 210 115, 210 115 C210 115, 217 106, 226 103 C243 97, 263 107, 263 138 C263 165, 242 182, 210 182 C178 182, 157 165, 157 138 Z"
+                    fill="url(#faceGrad)"
+                    stroke="#173445"
+                    stroke-width="2.2"
+                  />
+
+                  <!-- Rosy Cheeks -->
+                  <ellipse class="snorlax-blush" cx="174" cy="147" rx="10" ry="6" fill="#F08A7B" />
+                  <ellipse class="snorlax-blush" cx="246" cy="147" rx="10" ry="6" fill="#F08A7B" />
+
+                  <!-- Expression 1: Sleeping / Peaceful Closed Eyes -->
+                  <g class="expr-sleep">
+                    <path d="M174 134 Q186 131 198 135" fill="none" stroke="#173445" stroke-width="3.8" stroke-linecap="round" />
+                    <path d="M222 135 Q234 131 246 134" fill="none" stroke="#173445" stroke-width="3.8" stroke-linecap="round" />
+                    <path d="M190 156 Q210 162 230 156" fill="none" stroke="#173445" stroke-width="3.2" stroke-linecap="round" />
+                    <path d="M194 156 L198 148 L203 158 Z" fill="#FFFFFF" stroke="#173445" stroke-width="2" stroke-linejoin="round" />
+                    <path d="M217 158 L222 148 L226 156 Z" fill="#FFFFFF" stroke="#173445" stroke-width="2" stroke-linejoin="round" />
+                  </g>
+
+                  <!-- Expression 2: Awake (Startled / Curious Eyes) -->
+                  <g class="expr-awake">
+                    <path d="M174 132 Q186 125 198 133" fill="none" stroke="#173445" stroke-width="3.8" stroke-linecap="round" />
+                    <path d="M222 133 Q234 125 246 132" fill="none" stroke="#173445" stroke-width="3.8" stroke-linecap="round" />
+                    <ellipse cx="210" cy="158" rx="9" ry="7" fill="#D96B66" stroke="#173445" stroke-width="2.6" />
+                  </g>
+
+                  <!-- Expression 3: Happy (Curved Joy Eyes ^ ^) -->
+                  <g class="expr-happy">
+                    <path d="M173 136 Q186 124 198 136" fill="none" stroke="#173445" stroke-width="3.8" stroke-linecap="round" />
+                    <path d="M222 136 Q234 124 247 136" fill="none" stroke="#173445" stroke-width="3.8" stroke-linecap="round" />
+                    <path d="M188 153 Q210 168 232 153" fill="#E2736C" stroke="#173445" stroke-width="3" stroke-linecap="round" />
+                    <path d="M193 154 L198 147 L203 156 Z" fill="#FFFFFF" stroke="#173445" stroke-width="1.8" stroke-linejoin="round" />
+                    <path d="M217 156 L222 147 L227 154 Z" fill="#FFFFFF" stroke="#173445" stroke-width="1.8" stroke-linejoin="round" />
+                  </g>
+
+                  <!-- Expression 4: Munching (Big Yummy Bite!) -->
+                  <g class="expr-munch">
+                    <path d="M174 135 Q186 126 197 134" fill="none" stroke="#173445" stroke-width="3.8" stroke-linecap="round" />
+                    <path d="M223 134 Q234 126 246 135" fill="none" stroke="#173445" stroke-width="3.8" stroke-linecap="round" />
+                    <ellipse cx="210" cy="157" rx="16" ry="13" fill="#C95958" stroke="#173445" stroke-width="3" />
+                    <ellipse cx="210" cy="164" rx="10" ry="5" fill="#F2948D" />
+                    <path d="M196 151 L201 146 L204 152 Z" fill="#FFFFFF" stroke="#173445" stroke-width="1.6" stroke-linejoin="round" />
+                    <path d="M216 152 L219 146 L224 151 Z" fill="#FFFFFF" stroke="#173445" stroke-width="1.6" stroke-linejoin="round" />
+                  </g>
+
+                  <!-- Left Big Foot -->
+                  <g transform="translate(132 308) rotate(-14)">
+                    <ellipse cx="0" cy="0" rx="34" ry="29" fill="url(#bellyGrad)" stroke="#173445" stroke-width="3.4" />
+                    <ellipse cx="0" cy="6" rx="18" ry="14" fill="url(#pawPadGrad)" />
+                    <path d="M-20 -22 L-23 -36 L-10 -27 Z" fill="#FFFFFF" stroke="#173445" stroke-width="2.2" stroke-linejoin="round" />
+                    <path d="M-5 -27 L0 -41 L7 -27 Z" fill="#FFFFFF" stroke="#173445" stroke-width="2.2" stroke-linejoin="round" />
+                    <path d="M12 -24 L22 -36 L22 -20 Z" fill="#FFFFFF" stroke="#173445" stroke-width="2.2" stroke-linejoin="round" />
+                  </g>
+
+                  <!-- Right Big Foot -->
+                  <g transform="translate(288 308) rotate(14)">
+                    <ellipse cx="0" cy="0" rx="34" ry="29" fill="url(#bellyGrad)" stroke="#173445" stroke-width="3.4" />
+                    <ellipse cx="0" cy="6" rx="18" ry="14" fill="url(#pawPadGrad)" />
+                    <path d="M-22 -20 L-22 -36 L-12 -24 Z" fill="#FFFFFF" stroke="#173445" stroke-width="2.2" stroke-linejoin="round" />
+                    <path d="M-7 -27 L0 -41 L5 -27 Z" fill="#FFFFFF" stroke="#173445" stroke-width="2.2" stroke-linejoin="round" />
+                    <path d="M10 -27 L23 -36 L20 -22 Z" fill="#FFFFFF" stroke="#173445" stroke-width="2.2" stroke-linejoin="round" />
+                  </g>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Control Panel -->
+          <div class="playground-panel">
+            <div class="feast-meter-box">
+              <div class="feast-meter-head">
+                <span class="feast-label">今日美食进度</span>
+                <span class="feast-value" id="feastValue">0 / 400 kg</span>
+              </div>
+              <div class="progress-shell" aria-hidden="true">
+                <div class="progress-fill" id="feastBar"></div>
+              </div>
+              <div class="feast-subnote">
+                <span id="feastStatus">肚子咕噜咕噜响，还没开饭呢～</span>
+                <button type="button" class="reset-link" id="resetFeastBtn">重置今日</button>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="panel-group-title">投喂树果与湖畔野餐</h3>
+              <div class="action-grid">
+                <button
+                  type="button"
+                  class="action-card"
+                  data-feed
+                  data-kg="40"
+                  data-emoji="🫐"
+                  data-label="冰甜橙橙果"
+                >
+                  <span class="action-emoji" aria-hidden="true">🫐</span>
+                  <span class="action-meta">
+                    <strong>橙橙果</strong>
+                    <span>+40 kg · 清甜多汁</span>
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  class="action-card"
+                  data-feed
+                  data-kg="80"
+                  data-emoji="🍋"
+                  data-label="饱满文柚果"
+                >
+                  <span class="action-emoji" aria-hidden="true">🍋</span>
+                  <span class="action-meta">
+                    <strong>文柚果</strong>
+                    <span>+80 kg · 回复活力</span>
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  class="action-card"
+                  data-feed
+                  data-kg="120"
+                  data-emoji="🍙"
+                  data-label="特大豪华饭团"
+                >
+                  <span class="action-emoji" aria-hidden="true">🍙</span>
+                  <span class="action-meta">
+                    <strong>特大饭团</strong>
+                    <span>+120 kg · 超级管饱</span>
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  class="action-card"
+                  data-feed
+                  data-kg="60"
+                  data-emoji="🍎"
+                  data-label="脆甜湖畔苹果"
+                >
+                  <span class="action-emoji" aria-hidden="true">🍎</span>
+                  <span class="action-meta">
+                    <strong>湖畔红苹果</strong>
+                    <span>+60 kg · 卡比兽最爱</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="panel-group-title">治愈互动道具</h3>
+              <div class="action-grid">
+                <button type="button" class="action-card flute-btn" id="fluteActionBtn">
+                  <span class="action-emoji" aria-hidden="true">🪈</span>
+                  <span class="action-meta">
+                    <strong>吹响宝可梦之笛</strong>
+                    <span>奏响悠扬旋律，温柔唤醒打盹中的卡比兽</span>
+                  </span>
+                </button>
+
+                <button type="button" class="action-card" id="patBellyBtn">
+                  <span class="action-emoji" aria-hidden="true">🐾</span>
+                  <span class="action-meta">
+                    <strong>揉揉圆肚皮</strong>
+                    <span>弹力十足超减压</span>
+                  </span>
+                </button>
+
+                <button type="button" class="action-card" id="napActionBtn">
+                  <span class="action-emoji" aria-hidden="true">💤</span>
+                  <span class="action-meta">
+                    <strong>一起睡午觉</strong>
+                    <span>切换安稳呼噜模式</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div class="affection-bar">
+              <span>与卡比兽的湖畔亲密度</span>
+              <span class="affection-hearts">
+                <span aria-hidden="true">❤️</span>
+                <span id="affectionCount">3</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 3: Pokédex Bento Dossier
+         ==================================================================== -->
+    <section class="section section-alt" id="pokedex">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">Pokédex Field Notes · 图鉴档案</span>
+            <h2 class="section-title">关于 #0143 卡比兽的一切</h2>
+            <p class="section-subtitle">
+              从 540 种族值、三大特性到进化形态与可爱冷知识，一页收藏这只圆滚滚的国民级大可爱。
+            </p>
+          </div>
+        </div>
+
+        <div class="pokedex-bento">
+          <!-- Card A: Profile Overview -->
+          <article class="bento-card bento-profile reveal">
+            <div class="profile-header">
+              <div class="avatar-frame">
+                <img
+                  src="assets/images/snorlax-avatar.jpg"
+                  alt="晴空下挥手微笑的卡比兽头像"
+                  width="1024"
+                  height="1024"
+                  loading="lazy"
+                />
+              </div>
+              <div>
+                <div class="dex-number">NATIONAL DEX #0143</div>
+                <h3>卡比兽</h3>
+                <p class="profile-names">Snorlax · カビゴン · Kabigon</p>
+              </div>
+            </div>
+
+            <div class="type-row">
+              <span class="pill-tag normal-type">属性 · 一般 Normal</span>
+              <span class="pill-tag category-tag">分类 · 瞌睡宝可梦</span>
+              <span class="pill-tag">第一世代 · 关都</span>
+            </div>
+
+            <div class="spec-grid">
+              <div class="spec-item">
+                <span>身高 Height</span>
+                <strong>2.1 m</strong>
+              </div>
+              <div class="spec-item">
+                <span>体重 Weight</span>
+                <strong>460.0 kg</strong>
+              </div>
+              <div class="spec-item">
+                <span>蛋群 Egg Group</span>
+                <strong>怪兽组</strong>
+              </div>
+              <div class="spec-item">
+                <span>每日食量</span>
+                <strong>400+ kg</strong>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="panel-group-title">特性图鉴（点击切换）</h4>
+              <div class="ability-tabs" role="tablist" aria-label="卡比兽特性">
+                <button type="button" class="ability-btn active" role="tab" aria-selected="true" data-ability="immunity">
+                  免疫
+                </button>
+                <button type="button" class="ability-btn" role="tab" aria-selected="false" data-ability="thickfat">
+                  厚脂肪
+                </button>
+                <button type="button" class="ability-btn" role="tab" aria-selected="false" data-ability="gluttony">
+                  贪吃鬼（隐藏）
+                </button>
+              </div>
+              <p class="ability-desc" id="abilityDesc">
+                <strong>免疫（Immunity）：</strong>因为拥有无敌的铁胃与强健体魄，不会陷入「中毒」或「剧毒」状态。哪怕吃下放久了的树果，也能照单全收、安心午睡。
+              </p>
+            </div>
+          </article>
+
+          <!-- Card B: Base Stats Visualizer -->
+          <article class="bento-card bento-stats reveal" id="statsCard">
+            <div class="card-head-row">
+              <h3 class="card-title">种族值分布 · Base Stats</h3>
+              <span class="bst-badge">总和 BST 540</span>
+            </div>
+
+            <div class="stat-list">
+              <div class="stat-row">
+                <span class="stat-name">HP 体力</span>
+                <span class="stat-val">160</span>
+                <div class="stat-track">
+                  <div class="stat-bar high" data-width="92"></div>
+                </div>
+                <span class="stat-note">顶级软绵血牛</span>
+              </div>
+
+              <div class="stat-row">
+                <span class="stat-name">攻击 ATK</span>
+                <span class="stat-val">110</span>
+                <div class="stat-track">
+                  <div class="stat-bar strong" data-width="72"></div>
+                </div>
+                <span class="stat-note">泰山压顶超强</span>
+              </div>
+
+              <div class="stat-row">
+                <span class="stat-name">防御 DEF</span>
+                <span class="stat-val">65</span>
+                <div class="stat-track">
+                  <div class="stat-bar mid" data-width="46"></div>
+                </div>
+                <span class="stat-note">肚皮柔韧缓冲</span>
+              </div>
+
+              <div class="stat-row">
+                <span class="stat-name">特攻 SPA</span>
+                <span class="stat-val">65</span>
+                <div class="stat-track">
+                  <div class="stat-bar mid" data-width="46"></div>
+                </div>
+                <span class="stat-note">佛系远程输出</span>
+              </div>
+
+              <div class="stat-row">
+                <span class="stat-name">特防 SPD</span>
+                <span class="stat-val">110</span>
+                <div class="stat-track">
+                  <div class="stat-bar strong" data-width="72"></div>
+                </div>
+                <span class="stat-note">厚脂肪稳如山</span>
+              </div>
+
+              <div class="stat-row">
+                <span class="stat-name">速度 SPE</span>
+                <span class="stat-val">30</span>
+                <div class="stat-track">
+                  <div class="stat-bar slow" data-width="22"></div>
+                </div>
+                <span class="stat-note">骑小车也不急</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card C: Evolution & Forms -->
+          <article class="bento-card bento-evo reveal">
+            <div class="card-head-row">
+              <h3 class="card-title">进化脉络与特别形态</h3>
+              <span class="pill-tag">点击查看档案</span>
+            </div>
+
+            <div class="evo-stages">
+              <button type="button" class="evo-btn" data-evo="munchlax" aria-pressed="false">
+                <span class="evo-step">STAGE 01 · #0446</span>
+                <strong>小卡比兽</strong>
+                <span>亲密度进化前</span>
+              </button>
+
+              <button type="button" class="evo-btn active" data-evo="snorlax" aria-pressed="true">
+                <span class="evo-step">STAGE 02 · #0143</span>
+                <strong>卡比兽</strong>
+                <span>经典瞌睡形态</span>
+              </button>
+
+              <button type="button" class="evo-btn" data-evo="gmax" aria-pressed="false">
+                <span class="evo-step">SPECIAL · G-MAX</span>
+                <strong>超极巨卡比兽</strong>
+                <span>移动森林山丘</span>
+              </button>
+            </div>
+
+            <div class="evo-detail-box" id="evoDetail">
+              <strong>卡比兽 · #0143 · 亲密度进化 · 瞌睡宝可梦</strong><br />
+              身高 2.1 m，体重 460.0 kg。只要一天不吃够 400 公斤食物就不会满足；吃饱之后立刻进入梦乡。平时温顺懒散，骑着小红车在湖边慢慢悠悠晃荡也是它的拿手好戏。
+            </div>
+          </article>
+
+          <!-- Card D: Fun Trivia Deck -->
+          <article class="bento-card bento-trivia reveal">
+            <div>
+              <div class="trivia-badge-row">
+                <span class="pill-tag">✨ 卡比兽冷知识</span>
+                <span class="trivia-counter" id="triviaCounter">01 / 08</span>
+              </div>
+              <div class="trivia-body">
+                <p class="trivia-quote" id="triviaQuote"></p>
+                <p class="trivia-detail" id="triviaDetail"></p>
+              </div>
+            </div>
+
+            <div class="trivia-controls">
+              <div>
+                <button type="button" class="pill-btn" id="prevTriviaBtn" aria-label="上一条冷知识">← 上一条</button>
+                <button type="button" class="pill-btn" id="nextTriviaBtn" aria-label="下一条冷知识">下一条 →</button>
+              </div>
+              <button type="button" class="pill-btn" id="randomTriviaBtn">🎲 随机一条</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 4: Curated Slow-Life Gallery
+         ==================================================================== -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">Lakeside Moments · 慢生活画廊</span>
+            <h2 class="section-title">湖畔四季与一日光影</h2>
+            <p class="section-subtitle">
+              从晴空下的红色小单车，到树荫午睡、树果野餐与橘子海晚霞——点击任意插画可放大欣赏全图。
+            </p>
+          </div>
+        </div>
+
+        <div class="gallery-grid">
+          <button type="button" class="gallery-card wide reveal" data-gallery-idx="0">
+            <div class="gallery-media">
+              <img
+                src="assets/images/hero-cycling.jpg"
+                alt="湖畔小红车漫游插画"
+                width="1344"
+                height="756"
+                loading="lazy"
+              />
+              <span class="gallery-chip">10:30 · 晴空骑行</span>
+              <span class="gallery-zoom" aria-hidden="true">⤢</span>
+            </div>
+            <div class="gallery-caption">
+              <h3>湖畔小红车漫游</h3>
+              <p>哪怕体重 460 公斤、速度只有 30，迎着夏日晴空慢慢踩着小红车，也能把沿途云影和湖光都装进眼里。</p>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-card tall reveal" data-gallery-idx="1">
+            <div class="gallery-media">
+              <img
+                src="assets/images/scene-nap.jpg"
+                alt="三叶草草地树荫午睡插画"
+                width="1152"
+                height="864"
+                loading="lazy"
+              />
+              <span class="gallery-chip">13:30 · 树荫午睡</span>
+              <span class="gallery-zoom" aria-hidden="true">⤢</span>
+            </div>
+            <div class="gallery-caption">
+              <h3>三叶草草地大睡午觉</h3>
+              <p>斑驳树影洒在圆滚滚的肚皮上，小白蝶停在肚子上一起打盹，连夏风都放轻了脚步。</p>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-card half-left reveal" data-gallery-idx="2">
+            <div class="gallery-media">
+              <img
+                src="assets/images/scene-feast.jpg"
+                alt="湖畔树果野餐会插画"
+                width="1152"
+                height="864"
+                loading="lazy"
+              />
+              <span class="gallery-chip">16:30 · 树果野餐</span>
+              <span class="gallery-zoom" aria-hidden="true">⤢</span>
+            </div>
+            <div class="gallery-caption">
+              <h3>400 kg 湖畔树果野餐会</h3>
+              <p>红白格子野餐垫铺满鲜果与饱满饭团，一口脆甜红苹果，开启全天最幸福的干饭时刻。</p>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-card half-right reveal" data-gallery-idx="3">
+            <div class="gallery-media">
+              <img
+                src="assets/images/scene-sunset-flute.jpg"
+                alt="木栈桥橘子海日落与宝可梦之笛插画"
+                width="1152"
+                height="864"
+                loading="lazy"
+              />
+              <span class="gallery-chip">18:45 · 橘子海晚风</span>
+              <span class="gallery-zoom" aria-hidden="true">⤢</span>
+            </div>
+            <div class="gallery-caption">
+              <h3>木栈桥日落与宝可梦之笛</h3>
+              <p>小红车停在身旁，金色木笛安静躺在木板上。赤脚坐在湖边看橘子色晚霞沉入水面。</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 5: Live 24-Hour Lakeside Routine
+         ==================================================================== -->
+    <section class="section section-alt" id="routine">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">Slow-Life Schedule · 每日节奏</span>
+            <h2 class="section-title">卡比兽的 24 小时湖畔作息</h2>
+            <p class="section-subtitle">
+              根据你此刻的当地时间，看看湖畔卡比兽现在正在做什么；也可以点击任意时段预览它的日常心情。
+            </p>
+          </div>
+        </div>
+
+        <div class="now-banner reveal">
+          <div class="now-banner-left">
+            <span class="now-pulse" aria-hidden="true"></span>
+            <strong id="nowActivity">此刻卡比兽正在湖畔慢悠悠享受时光～</strong>
+          </div>
+          <span class="now-clock" id="nowClock">当前时间 --:--</span>
+        </div>
+
+        <div class="routine-grid reveal" id="routineGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="#hero" class="brand">
+            <img src="assets/favicon.svg" alt="卡比兽图标" class="brand-icon" width="34" height="34" />
+            <span class="brand-text">
+              <span class="brand-name">卡比兽的湖畔慢游</span>
+              <span class="brand-sub">IBLACKRABBIT.GITHUB.IO</span>
+            </span>
+          </a>
+          <p>愿你也能像卡比兽一样：吃得香甜、睡得踏实，在自己的节奏里慢慢向前骑行。</p>
+        </div>
+
+        <div class="footer-actions">
+          <a href="#playground" class="pill-btn">🫐 再喂一颗树果</a>
+          <a href="#hero" class="pill-btn">🚲 骑小车回到顶部</a>
+        </div>
+      </div>
+
+      <div class="footer-note">
+        <span>Snorlax Fan Theme Page · 晴空与晚风双模式 · 纯静态零依赖构建</span>
+        <span>Pokémon / Snorlax 角色版权归原版权方所有，本页仅作个人主题展示与互动体验</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Gallery Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-dialog">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="关闭大图">✕</button>
+      <div class="lightbox-media">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+      <div class="lightbox-footer">
+        <div>
+          <h3 id="lightboxTitle"></h3>
+          <p id="lightboxDesc"></p>
+        </div>
+        <div class="lightbox-nav">
+          <button type="button" class="pill-btn" id="lightboxPrev" aria-label="上一张">← 上一张</button>
+          <button type="button" class="pill-btn" id="lightboxNext" aria-label="下一张">下一张 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
