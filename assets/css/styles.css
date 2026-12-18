@@ -1233,6 +1233,941 @@ a {
 }
 
 /* ==========================================================================
+   Section 3: Snorlax's Friends Interactive Hangout (#friends)
+   ========================================================================== */
+.btn-party {
+  background: linear-gradient(135deg, #f2b63d 0%, #ea7c42 52%, #df4c43 100%);
+  color: #fffdf8;
+  box-shadow: 0 10px 24px rgba(234, 124, 66, 0.32);
+  padding: 0.78rem 1.35rem;
+  flex-shrink: 0;
+}
+
+.btn-party:hover {
+  box-shadow: 0 14px 32px rgba(234, 124, 66, 0.44);
+  filter: brightness(1.04);
+}
+
+.friends-roster {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.65rem;
+}
+
+.friend-chip-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 0.65rem 0.82rem;
+  border-radius: 22px;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--ink-primary);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease,
+    background-color 0.24s ease;
+}
+
+.friend-chip-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--friend-accent, var(--snorlax-teal));
+  box-shadow: var(--shadow-md);
+}
+
+.friend-chip-card.active {
+  border-color: var(--friend-accent, var(--snorlax-teal));
+  background: linear-gradient(165deg, var(--bg-card) 0%, var(--friend-soft, var(--snorlax-teal-soft)) 100%);
+  box-shadow: 0 14px 32px rgba(26, 55, 72, 0.12), 0 0 0 3px var(--friend-ring, rgba(42, 93, 118, 0.16));
+  transform: translateY(-3px);
+}
+
+.friend-chip-card.party-dance {
+  animation: friendPartyBounce 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) 2;
+}
+
+@keyframes friendPartyBounce {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  45% {
+    transform: translateY(-10px) scale(1.04);
+  }
+}
+
+.friend-chip-avatar {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2.5px solid var(--friend-accent, var(--snorlax-cream));
+  background: var(--sky-light);
+  box-shadow: 0 8px 18px rgba(26, 55, 72, 0.14);
+  flex-shrink: 0;
+}
+
+.friend-chip-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.friend-chip-card:hover .friend-chip-avatar img,
+.friend-chip-card.active .friend-chip-avatar img {
+  transform: scale(1.07);
+}
+
+.friend-chip-emoji {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.friend-chip-name {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.friend-chip-sub {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  line-height: 1.2;
+}
+
+.friend-chip-hearts {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.14rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.friend-chip-card.active .friend-chip-hearts {
+  background: var(--bg-card);
+  color: var(--ink-primary);
+}
+
+/* Friends Dual-Column Arena */
+.friends-arena {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 1.8rem;
+  align-items: stretch;
+}
+
+.friends-stage-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  padding: 1.7rem;
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  overflow: hidden;
+  min-height: 520px;
+  background: radial-gradient(circle at 30% 24%, #d7f1ff 0%, #eef9ff 48%, #e4f3ea 100%);
+  transition: background 0.5s ease;
+}
+
+.friends-stage-card[data-friend="blastoise"] {
+  --stage-accent: #2c82c9;
+  background: radial-gradient(circle at 26% 24%, #ccecff 0%, #eaf7ff 48%, #dff1f6 100%);
+}
+.friends-stage-card[data-friend="poliwhirl"] {
+  --stage-accent: #4c74d6;
+  background: radial-gradient(circle at 26% 24%, #d9e6ff 0%, #eef4ff 48%, #e2f5f2 100%);
+}
+.friends-stage-card[data-friend="pikachu"] {
+  --stage-accent: #e5a01d;
+  background: radial-gradient(circle at 26% 24%, #fff2c2 0%, #fff9e5 48%, #eef7e3 100%);
+}
+.friends-stage-card[data-friend="jigglypuff"] {
+  --stage-accent: #e06b99;
+  background: radial-gradient(circle at 26% 24%, #ffe0ee 0%, #fff2f8 48%, #f1edff 100%);
+}
+.friends-stage-card[data-friend="bulbasaur"] {
+  --stage-accent: #479c63;
+  background: radial-gradient(circle at 26% 24%, #d7f5df 0%, #effcf2 48%, #e7f6e1 100%);
+}
+.friends-stage-card[data-friend="slowpoke"] {
+  --stage-accent: #df778f;
+  background: radial-gradient(circle at 26% 24%, #ffe5df 0%, #fff4f0 48%, #e4f3fa 100%);
+}
+
+[data-theme="dusk"] .friends-stage-card[data-friend="blastoise"] {
+  background: radial-gradient(circle at 26% 24%, #1f446b 0%, #1b314d 52%, #172b3e 100%);
+}
+[data-theme="dusk"] .friends-stage-card[data-friend="poliwhirl"] {
+  background: radial-gradient(circle at 26% 24%, #273d70 0%, #1e2d52 52%, #192d3d 100%);
+}
+[data-theme="dusk"] .friends-stage-card[data-friend="pikachu"] {
+  background: radial-gradient(circle at 26% 24%, #4e4124 0%, #2d3247 52%, #1f2e3a 100%);
+}
+[data-theme="dusk"] .friends-stage-card[data-friend="jigglypuff"] {
+  background: radial-gradient(circle at 26% 24%, #4f2c48 0%, #2e2546 52%, #1d263d 100%);
+}
+[data-theme="dusk"] .friends-stage-card[data-friend="bulbasaur"] {
+  background: radial-gradient(circle at 26% 24%, #224a3e 0%, #1d3642 52%, #172a36 100%);
+}
+[data-theme="dusk"] .friends-stage-card[data-friend="slowpoke"] {
+  background: radial-gradient(circle at 26% 24%, #4f3142 0%, #2b2c47 52%, #1a2c3e 100%);
+}
+
+.friend-stage-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.friends-stage-card[data-fx="splash"] .friend-stage-ambient {
+  opacity: 1;
+  background: radial-gradient(circle at 50% 45%, rgba(79, 195, 247, 0.34), rgba(129, 212, 250, 0.08) 60%, transparent 75%);
+  animation: fxPulseGlow 0.9s ease-in-out 2;
+}
+
+.friends-stage-card[data-fx="hypnosis"] .friend-stage-ambient {
+  opacity: 1;
+  background: repeating-radial-gradient(
+    circle at 50% 46%,
+    rgba(116, 148, 240, 0.22) 0 12px,
+    rgba(190, 210, 255, 0.04) 12px 26px
+  );
+  animation: fxHypnoPulse 1.3s ease-in-out 2;
+}
+
+.friends-stage-card[data-fx="spark"] .friend-stage-ambient {
+  opacity: 1;
+  background: radial-gradient(circle at 50% 44%, rgba(255, 214, 71, 0.44), rgba(255, 183, 77, 0.1) 55%, transparent 74%);
+  animation: fxSparkFlash 0.32s ease-in-out 4;
+}
+
+.friends-stage-card[data-fx="lullaby"] .friend-stage-ambient {
+  opacity: 1;
+  background: radial-gradient(circle at 50% 42%, rgba(244, 143, 177, 0.32), rgba(186, 152, 245, 0.14) 58%, transparent 76%);
+  animation: fxPulseGlow 1.2s ease-in-out 2;
+}
+
+.friends-stage-card[data-fx="vines"] .friend-stage-ambient {
+  opacity: 1;
+  background: radial-gradient(circle at 50% 45%, rgba(102, 187, 106, 0.3), rgba(255, 224, 130, 0.12) 56%, transparent 75%);
+  animation: fxPulseGlow 1s ease-in-out 2;
+}
+
+.friends-stage-card[data-fx="zen"] .friend-stage-ambient {
+  opacity: 1;
+  background: radial-gradient(circle at 50% 48%, rgba(255, 178, 198, 0.28), rgba(130, 204, 221, 0.12) 60%, transparent 76%);
+  animation: fxPulseGlow 1.5s ease-in-out 2;
+}
+
+.friends-stage-card[data-fx="party"] .friend-stage-ambient {
+  opacity: 1;
+  background: conic-gradient(
+    from 0deg at 50% 46%,
+    rgba(255, 209, 102, 0.22),
+    rgba(239, 71, 111, 0.18),
+    rgba(17, 138, 178, 0.2),
+    rgba(6, 214, 160, 0.2),
+    rgba(255, 209, 102, 0.22)
+  );
+  animation: fxPartySpin 2.6s linear infinite;
+}
+
+@keyframes fxPulseGlow {
+  0%,
+  100% {
+    transform: scale(0.95);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes fxHypnoPulse {
+  0% {
+    transform: scale(0.9) rotate(0deg);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.08) rotate(12deg);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(0.95) rotate(0deg);
+    opacity: 0.4;
+  }
+}
+
+@keyframes fxSparkFlash {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes fxPartySpin {
+  from {
+    transform: rotate(0deg) scale(1.2);
+  }
+  to {
+    transform: rotate(360deg) scale(1.2);
+  }
+}
+
+.friend-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass-strong);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.friend-status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--stage-accent, var(--snorlax-teal));
+  box-shadow: 0 0 0 4px rgba(42, 93, 118, 0.14);
+}
+
+.stage-hint.is-synced {
+  background: var(--flute-gold-soft);
+  border-color: rgba(233, 169, 50, 0.48);
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+
+/* Dual Character Co-op Scene */
+.coop-scene {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  gap: 0.85rem;
+  padding: 0.8rem 0.25rem;
+}
+
+.coop-actor {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  background: transparent;
+  border: none;
+  padding: 0.35rem;
+  color: var(--ink-primary);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.coop-actor:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+
+.coop-actor:active {
+  transform: scale(0.96);
+}
+
+.actor-halo {
+  position: absolute;
+  top: 4px;
+  width: 154px;
+  height: 154px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--stage-accent, var(--sky-blue)) 0%, transparent 72%);
+  opacity: 0.22;
+  filter: blur(8px);
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.actor-halo.snorlax-halo {
+  background: radial-gradient(circle, var(--snorlax-teal) 0%, transparent 72%);
+}
+
+.actor-ring {
+  position: relative;
+  width: clamp(124px, 16vw, 152px);
+  height: clamp(124px, 16vw, 152px);
+  border-radius: 34px;
+  padding: 5px;
+  background: linear-gradient(145deg, #fffdf8, var(--stage-accent, var(--snorlax-teal)));
+  box-shadow: 0 16px 34px rgba(24, 58, 76, 0.2);
+  overflow: hidden;
+  display: block;
+  animation: coopIdleFloat 4.2s ease-in-out infinite;
+}
+
+.actor-ring.snorlax-ring {
+  background: linear-gradient(145deg, #fffdf8, var(--snorlax-teal));
+  animation-delay: -2.1s;
+}
+
+.actor-ring img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 29px;
+}
+
+.actor-badge {
+  padding: 0.25rem 0.78rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass-strong);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+}
+
+.actor-emote {
+  position: absolute;
+  top: -6px;
+  right: 2px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes coopIdleFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Actor Reaction Animations */
+.friends-stage-card.is-reacting .coop-friend-btn .actor-ring {
+  animation: actorJump 0.58s cubic-bezier(0.34, 1.56, 0.64, 1) 2;
+}
+
+.friends-stage-card.is-reacting .coop-snorlax-btn .actor-ring {
+  animation: actorSquishWiggle 0.64s cubic-bezier(0.34, 1.56, 0.64, 1) 2;
+}
+
+.friends-stage-card.is-reacting .actor-emote {
+  transform: scale(1.22) rotate(-8deg);
+}
+
+.friends-stage-card[data-fx="hypnosis"].is-reacting .coop-friend-btn .actor-ring {
+  animation: actorSwirlTilt 0.9s ease-in-out 2;
+}
+
+.friends-stage-card[data-fx="spark"].is-reacting .coop-friend-btn .actor-ring {
+  animation: actorSparkBuzz 0.24s ease-in-out 5;
+}
+
+@keyframes actorJump {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  45% {
+    transform: translateY(-16px) scale(1.06, 0.96);
+  }
+}
+
+@keyframes actorSquishWiggle {
+  0%,
+  100% {
+    transform: scale(1, 1) rotate(0deg);
+  }
+  30% {
+    transform: scale(1.08, 0.92) rotate(-3deg);
+  }
+  65% {
+    transform: scale(0.96, 1.05) rotate(3deg);
+  }
+}
+
+@keyframes actorSwirlTilt {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  30% {
+    transform: rotate(-8deg) scale(1.04);
+  }
+  70% {
+    transform: rotate(8deg) scale(1.04);
+  }
+}
+
+@keyframes actorSparkBuzz {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px) rotate(-2deg);
+  }
+  75% {
+    transform: translateX(5px) rotate(2deg);
+  }
+}
+
+/* Center Co-op Effect Bridge */
+.coop-bridge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 82px;
+}
+
+.bridge-fx-orb {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.55rem;
+  background: var(--bg-glass-strong);
+  border: 1.5px solid var(--border-subtle);
+  box-shadow: var(--shadow-md);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.friends-stage-card.is-reacting .bridge-fx-orb {
+  animation: orbBurst 0.68s cubic-bezier(0.34, 1.56, 0.64, 1) 2;
+}
+
+@keyframes orbBurst {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.28) rotate(14deg);
+  }
+}
+
+.bridge-waves {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.bridge-waves span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--stage-accent, var(--snorlax-teal));
+  opacity: 0.45;
+  animation: bridgeDotPulse 1.6s ease-in-out infinite;
+}
+
+.bridge-waves span:nth-child(2) {
+  animation-delay: 0.25s;
+}
+
+.bridge-waves span:nth-child(3) {
+  animation-delay: 0.5s;
+}
+
+@keyframes bridgeDotPulse {
+  0%,
+  100% {
+    transform: scale(0.85);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 0.95;
+  }
+}
+
+.bridge-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  background: var(--bg-glass);
+  padding: 0.2rem 0.62rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+/* Dual Dialogue Exchange */
+.coop-dialogue {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.dialogue-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.78rem 1rem;
+  border-radius: 18px;
+  background: var(--bg-glass-strong);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+}
+
+.dialogue-row.is-snorlax {
+  background: var(--bg-card);
+  border-left: 3.5px solid var(--snorlax-teal);
+}
+
+.dialogue-row.is-friend {
+  border-left: 3.5px solid var(--stage-accent, var(--sky-blue));
+}
+
+.dialogue-row.pop {
+  animation: bubblePop 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dialogue-speaker {
+  flex-shrink: 0;
+  padding: 0.16rem 0.6rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: var(--snorlax-teal-soft);
+  color: var(--snorlax-teal-deep);
+  margin-top: 0.08rem;
+}
+
+.dialogue-row.is-friend .dialogue-speaker {
+  background: var(--stage-accent, var(--snorlax-teal));
+  color: #fffdf8;
+}
+
+.dialogue-text {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  line-height: 1.5;
+}
+
+/* Right Column: Friend Dossier & Moves Panel */
+.friends-panel {
+  border-radius: var(--radius-lg);
+  padding: 1.7rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.friend-profile-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+
+.friend-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.25rem;
+}
+
+.friend-type-pill,
+.friend-role-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.62rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.friend-type-pill {
+  background: var(--snorlax-teal-soft);
+  color: var(--snorlax-teal-deep);
+}
+
+.friend-type-pill[data-type="water"] {
+  background: #dff2ff;
+  color: #1c5f94;
+}
+.friend-type-pill[data-type="electric"] {
+  background: #fff3c7;
+  color: #8f6000;
+}
+.friend-type-pill[data-type="fairy"] {
+  background: #ffe3f0;
+  color: #9e3564;
+}
+.friend-type-pill[data-type="grass"] {
+  background: #e1f6e5;
+  color: #266b3c;
+}
+.friend-type-pill[data-type="psychic"] {
+  background: #ffe7e2;
+  color: #9c3f58;
+}
+
+[data-theme="dusk"] .friend-type-pill[data-type="water"] {
+  background: rgba(79, 179, 246, 0.2);
+  color: #96d4ff;
+}
+[data-theme="dusk"] .friend-type-pill[data-type="electric"] {
+  background: rgba(246, 200, 76, 0.2);
+  color: #ffe082;
+}
+[data-theme="dusk"] .friend-type-pill[data-type="fairy"] {
+  background: rgba(244, 134, 178, 0.2);
+  color: #ffb8d6;
+}
+[data-theme="dusk"] .friend-type-pill[data-type="grass"] {
+  background: rgba(114, 209, 134, 0.2);
+  color: #9ce6ac;
+}
+[data-theme="dusk"] .friend-type-pill[data-type="psychic"] {
+  background: rgba(240, 146, 168, 0.2);
+  color: #ffc1cf;
+}
+
+.friend-role-tag {
+  background: var(--bg-card-soft);
+  color: var(--ink-secondary);
+}
+
+.friend-title {
+  margin: 0.1rem 0 0.15rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.18;
+  color: var(--ink-primary);
+}
+
+.friend-subnames {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.friend-bond-chip {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 0.48rem 0.8rem;
+  border-radius: 16px;
+  background: var(--flute-gold-soft);
+  border: 1px solid rgba(233, 169, 50, 0.34);
+}
+
+.bond-rank {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.bond-stars {
+  font-size: 0.88rem;
+  letter-spacing: 0.08em;
+  color: var(--flute-gold);
+}
+
+.friend-bio {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+  padding: 0.78rem 1rem;
+  border-radius: 16px;
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+}
+
+.friend-moves-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.68rem;
+}
+
+.friend-move-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 0.82rem 0.95rem;
+  border-radius: 18px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-page);
+  color: var(--ink-primary);
+  text-align: left;
+  transition: transform 0.18s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.friend-move-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--snorlax-teal);
+  background: var(--bg-card-soft);
+  box-shadow: var(--shadow-sm);
+}
+
+.friend-move-btn:active {
+  transform: scale(0.985);
+}
+
+.friend-move-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.friend-move-meta strong {
+  display: block;
+  font-size: 0.93rem;
+  line-height: 1.25;
+}
+
+.friend-move-meta span {
+  display: block;
+  font-size: 0.77rem;
+  color: var(--ink-muted);
+  margin-top: 0.12rem;
+}
+
+.friend-move-effect {
+  flex-shrink: 0;
+  padding: 0.24rem 0.62rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--snorlax-teal-soft);
+  color: var(--snorlax-teal-deep);
+}
+
+.friend-move-effect.is-food {
+  background: var(--bike-red-soft);
+  color: var(--bike-red);
+}
+
+.friend-move-effect.is-sleep {
+  background: var(--sky-light);
+  color: var(--snorlax-teal-deep);
+}
+
+.friend-move-effect.is-mood {
+  background: var(--meadow-green-soft);
+  color: var(--meadow-green);
+}
+
+/* Secret Memory Box */
+.friend-secret-box {
+  padding: 0.9rem 1rem;
+  border-radius: 16px;
+  background: var(--bg-card-soft);
+  border: 1px dashed var(--border-strong);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.friend-secret-box.unlocked {
+  border-style: solid;
+  border-color: rgba(233, 169, 50, 0.5);
+  background: linear-gradient(145deg, var(--bg-card-soft) 0%, var(--flute-gold-soft) 100%);
+}
+
+.secret-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin-bottom: 0.35rem;
+}
+
+.secret-progress {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--snorlax-teal);
+}
+
+.secret-content {
+  margin: 0;
+  font-size: 0.83rem;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+.friends-panel-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--border-strong);
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+}
+
+.friends-total-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.friends-total-stat strong {
+  font-family: var(--font-mono);
+  color: var(--snorlax-teal);
+}
+
+/* ==========================================================================
    Section 3: Pokédex Bento Dossier
    ========================================================================== */
 .pokedex-bento {
@@ -2051,6 +2986,18 @@ a {
     grid-template-columns: 1fr;
   }
 
+  .friends-roster {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .friends-arena {
+    grid-template-columns: 1fr;
+  }
+
+  .friends-stage-card {
+    min-height: 440px;
+  }
+
   .bento-profile,
   .bento-stats,
   .bento-evo,
@@ -2075,11 +3022,7 @@ a {
   }
 }
 
-@media (max-width: 760px) {
-  .container {
-    width: calc(100% - 1.6rem);
-  }
-
+@media (max-width: 900px) {
   .nav-links {
     position: absolute;
     top: calc(100% + 10px);
@@ -2106,6 +3049,12 @@ a {
 
   .nav-toggle {
     display: inline-flex;
+  }
+}
+
+@media (max-width: 760px) {
+  .container {
+    width: calc(100% - 1.6rem);
   }
 
   .icon-btn .btn-label {
@@ -2136,6 +3085,33 @@ a {
 
   .section {
     padding: 4rem 0;
+  }
+
+  .friends-roster {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .coop-scene {
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+  }
+
+  .coop-bridge {
+    flex-direction: row;
+    gap: 0.55rem;
+  }
+
+  .friend-profile-head {
+    flex-direction: column;
+  }
+
+  .friend-bond-chip {
+    align-items: flex-start;
+  }
+
+  .friend-move-btn {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .stat-row {

@@ -6,7 +6,7 @@
   <title>卡比兽的湖畔慢游 · Snorlax #0143</title>
   <meta
     name="description"
-    content="欢迎来到卡比兽（Snorlax #0143）的晴空湖畔治愈主题小站：互动投喂树果、吹响宝可梦之笛、翻阅图鉴档案与慢生活画廊。"
+    content="欢迎来到卡比兽（Snorlax #0143）的晴空湖畔治愈主题小站：互动投喂树果、吹响宝可梦之笛、与水箭龟、蚊香蛙、皮卡丘等湖畔朋友玩耍，翻阅图鉴档案与慢生活画廊。"
   />
   <meta property="og:title" content="卡比兽的湖畔慢游 · Snorlax #0143" />
   <meta
@@ -47,6 +47,7 @@
         <ul class="nav-links" id="navLinks">
           <li><a href="#hero" class="active">湖畔漫游</a></li>
           <li><a href="#playground">投喂互动</a></li>
+          <li><a href="#friends">卡比兽的朋友们</a></li>
           <li><a href="#pokedex">图鉴档案</a></li>
           <li><a href="#gallery">慢生活画廊</a></li>
           <li><a href="#routine">每日节奏</a></li>
@@ -524,9 +525,156 @@
     </section>
 
     <!-- ====================================================================
-         Section 3: Pokédex Bento Dossier
+         Section 3: Snorlax's Friends Interactive Hangout
          ==================================================================== -->
-    <section class="section section-alt" id="pokedex">
+    <section class="section section-alt" id="friends">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">Lakeside Companions · 湖畔挚友录</span>
+            <h2 class="section-title">卡比兽的朋友们</h2>
+            <p class="section-subtitle">
+              湖畔慢生活从不孤单！邀请水箭龟、蚊香蛙、皮卡丘等好朋友来到湖边一起乘凉、烤树果、听摇篮曲，解锁专属双人互动与隐藏回忆。
+            </p>
+          </div>
+          <button type="button" class="btn btn-party" id="friendsPartyBtn">
+            <span aria-hidden="true">🎉</span>
+            <span>召唤全员湖畔野餐</span>
+          </button>
+        </div>
+
+        <!-- Friend Roster Selector -->
+        <div class="friends-roster reveal" id="friendsRoster" role="tablist" aria-label="选择卡比兽的湖畔朋友"></div>
+
+        <!-- Dual-Column Interactive Hangout Stage & Move Controls -->
+        <div class="friends-arena reveal">
+          <!-- Left: Live Co-op Hangout Stage -->
+          <div class="friends-stage-card" id="friendStage" data-friend="blastoise" data-fx="idle">
+            <div class="friend-stage-ambient" aria-hidden="true"></div>
+            <div class="particle-layer" id="friendParticleLayer" aria-hidden="true"></div>
+
+            <div class="stage-top-bar">
+              <div class="friend-status-pill" id="friendStatusPill">
+                <span class="friend-status-dot" aria-hidden="true"></span>
+                <span id="friendStatusText">水箭龟已来到湖畔 · 准备互动</span>
+              </div>
+              <span class="stage-hint" id="friendSyncBadge">💡 点击好友头像可以打招呼</span>
+            </div>
+
+            <!-- Dual Character Live Interaction Visual -->
+            <div class="coop-scene" id="coopScene">
+              <button
+                type="button"
+                class="coop-actor coop-friend-btn"
+                id="activeFriendActor"
+                aria-label="点击和当前好友打招呼"
+              >
+                <span class="actor-halo" aria-hidden="true"></span>
+                <span class="actor-ring">
+                  <img
+                    id="stageFriendImg"
+                    src="assets/images/friend-blastoise.jpg"
+                    alt="水箭龟头像"
+                    width="512"
+                    height="512"
+                    loading="lazy"
+                  />
+                </span>
+                <span class="actor-badge" id="stageFriendBadge">水箭龟</span>
+                <span class="actor-emote" id="friendEmote" aria-hidden="true">🌊</span>
+              </button>
+
+              <div class="coop-bridge" id="coopBridge" aria-hidden="true">
+                <div class="bridge-fx-orb" id="bridgeFxOrb">✨</div>
+                <div class="bridge-waves">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="bridge-label" id="bridgeLabel">湖畔相聚</span>
+              </div>
+
+              <button
+                type="button"
+                class="coop-actor coop-snorlax-btn"
+                id="stageSnorlaxActor"
+                aria-label="点击和卡比兽击掌互动"
+              >
+                <span class="actor-halo snorlax-halo" aria-hidden="true"></span>
+                <span class="actor-ring snorlax-ring">
+                  <img
+                    src="assets/images/snorlax-avatar.jpg"
+                    alt="卡比兽头像"
+                    width="512"
+                    height="512"
+                    loading="lazy"
+                  />
+                </span>
+                <span class="actor-badge">卡比兽</span>
+                <span class="actor-emote" id="snorlaxCoopEmote" aria-hidden="true">😊</span>
+              </button>
+            </div>
+
+            <!-- Dual Dialogue Exchange -->
+            <div class="coop-dialogue" aria-live="polite">
+              <div class="dialogue-row is-friend" id="friendDialogueRow">
+                <span class="dialogue-speaker" id="friendSpeaker">水箭龟</span>
+                <p class="dialogue-text" id="friendLine">湖风吹得正舒服！卡比兽，今天要不要来一场清凉水雾降温？</p>
+              </div>
+              <div class="dialogue-row is-snorlax" id="snorlaxDialogueRow">
+                <span class="dialogue-speaker">卡比兽</span>
+                <p class="dialogue-text" id="snorlaxReply">呼哇～最喜欢水箭龟的喷泉了，要是再配个冰镇大西瓜就更完美啦！</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Friend Dossier, Bond Progress & Signature Interactions -->
+          <div class="friends-panel">
+            <div class="friend-profile-head">
+              <div>
+                <div class="friend-meta-row">
+                  <span class="dex-number" id="friendDexNo">NO. 0009</span>
+                  <span class="friend-type-pill" id="friendTypeBadge">属性 · 水</span>
+                  <span class="friend-role-tag" id="friendRoleTag">湖畔清凉喷泉担当</span>
+                </div>
+                <h3 class="friend-title" id="friendName">水箭龟</h3>
+                <p class="friend-subnames" id="friendSubnames">Blastoise · カメックス</p>
+              </div>
+              <div class="friend-bond-chip" id="friendBondChip" title="当前好友默契等级">
+                <span class="bond-rank" id="friendBondRank">Lv.1 湖畔新邻</span>
+                <span class="bond-stars" id="friendBondStars" aria-label="默契度星级">★☆☆☆☆</span>
+              </div>
+            </div>
+
+            <p class="friend-bio" id="friendBio"></p>
+
+            <div>
+              <h4 class="panel-group-title">专属互动招式（点击触发联动）</h4>
+              <div class="friend-moves-list" id="friendMovesList"></div>
+            </div>
+
+            <div class="friend-secret-box" id="friendSecretBox">
+              <div class="secret-head">
+                <span id="secretTitle">🔒 湖畔小秘密（互动 3 次解锁）</span>
+                <span class="secret-progress" id="secretProgress">0 / 3</span>
+              </div>
+              <p class="secret-content" id="secretContent"></p>
+            </div>
+
+            <div class="friends-panel-footer">
+              <div class="friends-total-stat">
+                <span>全员湖畔互动总计</span>
+                <strong id="totalFriendInteractions">0 次</strong>
+              </div>
+              <a href="#playground" class="reset-link" id="jumpToPlaygroundLink">去小屋看卡比兽 ↑</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 4: Pokédex Bento Dossier
+         ==================================================================== -->
+    <section class="section" id="pokedex">
       <div class="container">
         <div class="section-head reveal">
           <div>
@@ -725,9 +873,9 @@
     </section>
 
     <!-- ====================================================================
-         Section 4: Curated Slow-Life Gallery
+         Section 5: Curated Slow-Life Gallery
          ==================================================================== -->
-    <section class="section" id="gallery">
+    <section class="section section-alt" id="gallery">
       <div class="container">
         <div class="section-head reveal">
           <div>
@@ -816,9 +964,9 @@
     </section>
 
     <!-- ====================================================================
-         Section 5: Live 24-Hour Lakeside Routine
+         Section 6: Live 24-Hour Lakeside Routine
          ==================================================================== -->
-    <section class="section section-alt" id="routine">
+    <section class="section" id="routine">
       <div class="container">
         <div class="section-head reveal">
           <div>
@@ -860,6 +1008,7 @@
 
         <div class="footer-actions">
           <a href="#playground" class="pill-btn">🫐 再喂一颗树果</a>
+          <a href="#friends" class="pill-btn">🤝 找湖畔朋友们玩</a>
           <a href="#hero" class="pill-btn">🚲 骑小车回到顶部</a>
         </div>
       </div>
