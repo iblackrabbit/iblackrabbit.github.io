@@ -540,6 +540,7 @@
           <button type="button" class="btn btn-party" id="friendsPartyBtn">
             <span aria-hidden="true">🎉</span>
             <span>召唤全员湖畔野餐</span>
+            <span class="btn-party-arrow" aria-hidden="true">→</span>
           </button>
         </div>
 
@@ -1039,6 +1040,434 @@
       </div>
     </div>
   </div>
+
+  <!-- ====================================================================
+       Full-Viewport Summoning Ritual Overlay (Transition from #friends -> #picnic)
+       ==================================================================== -->
+  <div class="picnic-summon-overlay" id="picnicSummonOverlay" aria-hidden="true">
+    <div class="summon-portal-bg" aria-hidden="true"></div>
+    <div class="summon-sunburst" aria-hidden="true"></div>
+    <div class="summon-rings" aria-hidden="true">
+      <span class="summon-ring ring-1"></span>
+      <span class="summon-ring ring-2"></span>
+      <span class="summon-ring ring-3"></span>
+    </div>
+
+    <div class="summon-stage">
+      <div class="summon-orbit" id="summonOrbit" aria-hidden="true"></div>
+      <div class="summon-center-core">
+        <div class="summon-core-glow" aria-hidden="true"></div>
+        <img
+          src="assets/images/snorlax-avatar.jpg"
+          alt="卡比兽召唤中心"
+          width="160"
+          height="160"
+        />
+        <span class="summon-basket-tag" aria-hidden="true">🧺</span>
+      </div>
+      <div class="summon-copy">
+        <span class="summon-kicker">LAKESIDE GRAND PICNIC · 湖畔召集令</span>
+        <h2 class="summon-title">✨ 全员集合！前往湖畔野餐草地 ✨</h2>
+        <p class="summon-sub">水箭龟 · 蚊香蛙 · 妙蛙种子 · 皮卡丘 · 胖丁 · 呆呆兽 正带着美食与特效奔来…</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       Dedicated Full-Viewport Lakeside Group Picnic World (#picnic)
+       ==================================================================== -->
+  <div
+    class="picnic-view"
+    id="picnicView"
+    aria-hidden="true"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="picnicHeading"
+  >
+    <!-- Interactive 60fps Canvas FX Layer (Rainbow, Clickable Bubbles, Fireworks, Petals, Fireflies) -->
+    <canvas class="picnic-fx-canvas" id="picnicFxCanvas" aria-hidden="true"></canvas>
+
+    <!-- Sticky Frosted Picnic Topbar -->
+    <header class="picnic-topbar">
+      <div class="picnic-topbar-inner">
+        <button type="button" class="pill-btn picnic-back-btn" id="picnicBackBtn">
+          <span aria-hidden="true">←</span>
+          <span>返回朋友们</span>
+        </button>
+
+        <div class="picnic-live-badge">
+          <span class="picnic-live-dot" aria-hidden="true"></span>
+          <span>🧺 湖畔全员野餐会 · 7/7 已到齐</span>
+        </div>
+
+        <div class="picnic-topbar-actions">
+          <button type="button" class="icon-btn picnic-photo-top-btn" id="picnicPhotoTopBtn" title="拍张全员拍立得合影">
+            <span aria-hidden="true">📸</span>
+            <span class="btn-label">合影留念</span>
+          </button>
+          <button type="button" class="icon-btn" id="picnicToPlaygroundBtn" title="前往互动小屋查看卡比兽">
+            <span aria-hidden="true">🫐</span>
+            <span class="btn-label">回小屋看卡比兽</span>
+          </button>
+          <button type="button" class="icon-btn is-active" id="picnicSoundToggle" aria-pressed="true" title="开关野餐音效">
+            <span aria-hidden="true">🪈</span>
+            <span class="btn-label">音效已开</span>
+          </button>
+          <button type="button" class="icon-btn" id="picnicThemeToggle" aria-pressed="false" title="切换晴空与晚风模式">
+            <span aria-hidden="true">☀️</span>
+            <span class="btn-label">晴空模式</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="picnic-shell">
+      <div class="picnic-header-row">
+        <div>
+          <span class="section-kicker">Lakeside Grand Picnic · 全员特别场景</span>
+          <h2 class="picnic-title" id="picnicHeading">卡比兽与湖畔挚友的盛夏大野餐</h2>
+        </div>
+        <p class="picnic-subtitle">
+          点击画中任意宝可梦打招呼、戳破漫天飘浮的彩虹泡泡，或触发六位好友的专属全屏联动特效！
+        </p>
+      </div>
+
+      <!-- Panoramic Group Picnic Artwork + Interactive Hotspots + Live Chatter -->
+      <div class="picnic-panorama-card" id="picnicStageCard" data-fx="welcome">
+        <div class="picnic-media-frame">
+          <img
+            src="assets/images/scene-group-picnic.jpg"
+            alt="晴空湖畔全员野餐全景插画：卡比兽、水箭龟、蚊香蛙、妙蛙种子、皮卡丘、胖丁与呆呆兽围坐在红白格子野餐垫旁欢聚"
+            class="picnic-panorama-img"
+            id="picnicPanoramaImg"
+            width="1344"
+            height="756"
+          />
+
+          <!-- Atmospheric Overlays synced with Day/Dusk & Active FX -->
+          <div class="picnic-sunbeams" aria-hidden="true"></div>
+          <div class="picnic-dusk-glow" aria-hidden="true"></div>
+          <div class="picnic-fx-aura" aria-hidden="true"></div>
+          <div class="picnic-stage-particles" id="picnicStageParticles" aria-hidden="true"></div>
+
+          <!-- Top HUD Pills -->
+          <div class="picnic-hud-top">
+            <div class="picnic-fx-pill" id="picnicFxStatusPill">
+              <span class="picnic-fx-dot" aria-hidden="true"></span>
+              <span id="picnicFxStatusText">🎉 全员已就座！红白格子野餐垫铺好啦</span>
+            </div>
+            <div class="picnic-hud-hint" id="picnicHudHint">✨ 点画中角色打招呼 · 飘过的泡泡可戳破</div>
+          </div>
+
+          <!-- Subtle Direct Character Hotspots on the Panoramic Artwork -->
+          <div class="picnic-hotspots" id="picnicHotspots" aria-label="画中宝可梦互动点">
+            <button
+              type="button"
+              class="picnic-hotspot"
+              data-picnic-actor="blastoise"
+              style="left: 16.5%; top: 72%;"
+              aria-label="点击画中的水箭龟互动"
+            >
+              <span class="hotspot-ping" aria-hidden="true"></span>
+              <span class="hotspot-tip">🌊 水箭龟</span>
+            </button>
+            <button
+              type="button"
+              class="picnic-hotspot"
+              data-picnic-actor="poliwhirl"
+              style="left: 29.5%; top: 64%;"
+              aria-label="点击画中的蚊香蛙互动"
+            >
+              <span class="hotspot-ping" aria-hidden="true"></span>
+              <span class="hotspot-tip">🌀 蚊香蛙</span>
+            </button>
+            <button
+              type="button"
+              class="picnic-hotspot"
+              data-picnic-actor="bulbasaur"
+              style="left: 30%; top: 86%;"
+              aria-label="点击画中的妙蛙种子互动"
+            >
+              <span class="hotspot-ping" aria-hidden="true"></span>
+              <span class="hotspot-tip">🌿 妙蛙种子</span>
+            </button>
+            <button
+              type="button"
+              class="picnic-hotspot is-snorlax"
+              data-picnic-actor="snorlax"
+              style="left: 49%; top: 58%;"
+              aria-label="点击画中的卡比兽互动"
+            >
+              <span class="hotspot-ping" aria-hidden="true"></span>
+              <span class="hotspot-tip">🍎 卡比兽</span>
+            </button>
+            <button
+              type="button"
+              class="picnic-hotspot"
+              data-picnic-actor="pikachu"
+              style="left: 65.5%; top: 68%;"
+              aria-label="点击画中的皮卡丘互动"
+            >
+              <span class="hotspot-ping" aria-hidden="true"></span>
+              <span class="hotspot-tip">⚡ 皮卡丘</span>
+            </button>
+            <button
+              type="button"
+              class="picnic-hotspot"
+              data-picnic-actor="jigglypuff"
+              style="left: 77.5%; top: 68%;"
+              aria-label="点击画中的胖丁互动"
+            >
+              <span class="hotspot-ping" aria-hidden="true"></span>
+              <span class="hotspot-tip">🎤 胖丁</span>
+            </button>
+            <button
+              type="button"
+              class="picnic-hotspot"
+              data-picnic-actor="slowpoke"
+              style="left: 86.5%; top: 79%;"
+              aria-label="点击画中的呆呆兽互动"
+            >
+              <span class="hotspot-ping" aria-hidden="true"></span>
+              <span class="hotspot-tip">🎣 呆呆兽</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Floating Live Comic Chatter Bar (overlaid bottom on desktop, stacked cleanly below on mobile) -->
+        <div class="picnic-chatter-bar" id="picnicChatterBar" role="status" aria-live="polite">
+          <img
+            id="picnicChatterAvatar"
+            class="chatter-avatar"
+            src="assets/images/snorlax-avatar.jpg"
+            alt="当前发言角色头像"
+            width="44"
+            height="44"
+          />
+          <div class="chatter-content">
+            <span class="chatter-speaker" id="picnicChatterSpeaker">卡比兽</span>
+            <p class="chatter-text" id="picnicChatterText">
+              哇——大家都来湖畔草地啦！冰镇西瓜、烤苹果和特大饭团全都在闪闪发光呢！
+            </p>
+          </div>
+          <button type="button" class="chatter-next-btn" id="picnicNextChatterBtn" title="听听大家下一句悄悄话">
+            换一句 💬
+          </button>
+        </div>
+      </div>
+
+      <!-- 7-Character Interactive Cast Strip -->
+      <div class="picnic-cast-strip" id="picnicCastStrip" aria-label="全员野餐成员列表"></div>
+
+      <!-- Bottom 2-Column Picnic Special Effects & Feast Deck -->
+      <div class="picnic-deck">
+        <!-- Left Card: Signature Fullscreen Special Effects Console -->
+        <section class="picnic-card">
+          <div class="picnic-card-head">
+            <div>
+              <h3>✨ 全员特殊效果舞台</h3>
+              <p>每项招式都会在全屏湖畔绽放专属动态视听特效</p>
+            </div>
+            <span class="pill-tag" id="picnicActiveFxTag">全员已就绪</span>
+          </div>
+
+          <button type="button" class="picnic-encore-btn" id="picnicEncoreBtn">
+            <span class="encore-emoji" aria-hidden="true">🎆</span>
+            <span class="encore-copy">
+              <strong>触发「全员终极合奏 · 超级野餐派对」</strong>
+              <span>彩虹水雾 + 七彩泡泡 + 电光烟花 + 花瓣树果雨同步绽放！</span>
+            </span>
+            <span class="encore-badge">+60 kg</span>
+          </button>
+
+          <div class="picnic-fx-grid">
+            <button type="button" class="picnic-fx-btn" data-picnic-fx="rainbow">
+              <span class="fx-btn-icon" aria-hidden="true">🌈</span>
+              <span class="fx-btn-meta">
+                <strong>彩虹水雾喷泉</strong>
+                <span>水箭龟 · 湖畔清凉双彩虹</span>
+              </span>
+              <span class="fx-btn-tag">清凉特效</span>
+            </button>
+
+            <button type="button" class="picnic-fx-btn" data-picnic-fx="bubbles">
+              <span class="fx-btn-icon" aria-hidden="true">🫧</span>
+              <span class="fx-btn-meta">
+                <strong>七彩泡泡漫天飞</strong>
+                <span>蚊香蛙 · 点击泡泡可戳破</span>
+              </span>
+              <span class="fx-btn-tag">可互动戳破</span>
+            </button>
+
+            <button type="button" class="picnic-fx-btn" data-picnic-fx="fireworks">
+              <span class="fx-btn-icon" aria-hidden="true">⚡</span>
+              <span class="fx-btn-meta">
+                <strong>焦糖电光烟花</strong>
+                <span>皮卡丘 · 金色电花与烤果</span>
+              </span>
+              <span class="fx-btn-tag is-food">+30 kg</span>
+            </button>
+
+            <button type="button" class="picnic-fx-btn" data-picnic-fx="concert">
+              <span class="fx-btn-icon" aria-hidden="true">🎤</span>
+              <span class="fx-btn-meta">
+                <strong>星空音符演唱会</strong>
+                <span>胖丁 · 全员律动梦幻音波</span>
+              </span>
+              <span class="fx-btn-tag">旋律合唱</span>
+            </button>
+
+            <button type="button" class="picnic-fx-btn" data-picnic-fx="petals">
+              <span class="fx-btn-icon" aria-hidden="true">🌸</span>
+              <span class="fx-btn-meta">
+                <strong>阳光花瓣树果雨</strong>
+                <span>妙蛙种子 · 漫天鲜花与鲜果</span>
+              </span>
+              <span class="fx-btn-tag is-food">+40 kg</span>
+            </button>
+
+            <button type="button" class="picnic-fx-btn" data-picnic-fx="zen">
+              <span class="fx-btn-icon" aria-hidden="true">🪷</span>
+              <span class="fx-btn-meta">
+                <strong>湖畔极慢星风波</strong>
+                <span>呆呆兽 · 治愈蒲公英慢时光</span>
+              </span>
+              <span class="fx-btn-tag">禅意治愈</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Right Card: Picnic Feast Platter & Live Synced Stats -->
+        <section class="picnic-card picnic-feast-card">
+          <div class="picnic-card-head">
+            <div>
+              <h3>🧺 野餐大餐盘 & 派对战绩</h3>
+              <p>所有投喂与默契度实时同步至卡比兽小屋与挚友录</p>
+            </div>
+          </div>
+
+          <div class="feast-meter-box">
+            <div class="feast-meter-head">
+              <span class="feast-label">卡比兽今日美食进度</span>
+              <span class="feast-value" id="picnicFeastValue">0 / 400 kg</span>
+            </div>
+            <div class="progress-shell" aria-hidden="true">
+              <div class="progress-fill" id="picnicFeastBar"></div>
+            </div>
+            <div class="feast-subnote">
+              <span id="picnicFeastStatus">全员野餐大开吃！今天一定能吃得超满足～</span>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="panel-group-title">野餐垫加餐投喂（美食飞向卡比兽）</h4>
+            <div class="picnic-treat-grid">
+              <button
+                type="button"
+                class="picnic-treat-btn"
+                data-picnic-treat
+                data-kg="40"
+                data-emoji="🍉"
+                data-label="泉眼冰镇西瓜"
+              >
+                <span aria-hidden="true">🍉</span>
+                <strong>冰镇西瓜</strong>
+                <span>+40 kg</span>
+              </button>
+              <button
+                type="button"
+                class="picnic-treat-btn"
+                data-picnic-treat
+                data-kg="50"
+                data-emoji="🍎"
+                data-label="皮卡丘焦糖苹果"
+              >
+                <span aria-hidden="true">🍎</span>
+                <strong>焦糖烤苹果</strong>
+                <span>+50 kg</span>
+              </button>
+              <button
+                type="button"
+                class="picnic-treat-btn"
+                data-picnic-treat
+                data-kg="80"
+                data-emoji="🍙"
+                data-label="全员特大饭团"
+              >
+                <span aria-hidden="true">🍙</span>
+                <strong>特大饭团</strong>
+                <span>+80 kg</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="picnic-stats-row">
+            <div class="picnic-stat-chip">
+              <span>湖畔亲密度</span>
+              <strong id="picnicAffectionVal">❤️ 3</strong>
+            </div>
+            <div class="picnic-stat-chip">
+              <span>本次野餐投喂</span>
+              <strong id="picnicSessionKgVal">🍽️ +0 kg</strong>
+            </div>
+            <div class="picnic-stat-chip">
+              <span>特效连击</span>
+              <strong id="picnicFxComboVal">✨ 0 次</strong>
+            </div>
+            <div class="picnic-stat-chip">
+              <span>戳破泡泡</span>
+              <strong id="picnicBubblePopVal">🫧 0 个</strong>
+            </div>
+          </div>
+
+          <div class="picnic-card-actions">
+            <button type="button" class="btn btn-primary picnic-photo-cta" id="picnicPhotoBtn">
+              <span aria-hidden="true">📸</span>
+              <span>拍一张全员拍立得合影</span>
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Polaroid Souvenir Snapshot Modal -->
+  <div
+    class="polaroid-modal"
+    id="polaroidModal"
+    aria-hidden="true"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="polaroidCaption"
+  >
+    <div class="polaroid-card-wrap">
+      <div class="polaroid-frame">
+        <div class="polaroid-photo-box">
+          <img
+            src="assets/images/scene-group-picnic.jpg"
+            alt="卡比兽与湖畔六位好友的野餐拍立得纪念合影"
+            id="polaroidPreviewImg"
+          />
+          <span class="polaroid-weather-stamp" id="polaroidWeatherStamp">☀️ 晴空湖畔</span>
+          <span class="polaroid-date-stamp" id="polaroidDateStamp">2026.12.20</span>
+        </div>
+        <div class="polaroid-caption-area">
+          <h3 id="polaroidCaption">卡比兽与湖畔挚友的慢游野餐纪念 ✨</h3>
+          <p id="polaroidSubCaption">今日全员相聚 · 已享用 0 kg 湖畔美食</p>
+        </div>
+      </div>
+      <div class="polaroid-actions">
+        <button type="button" class="btn btn-primary" id="polaroidDownloadBtn">
+          <span aria-hidden="true">⬇️</span>
+          <span>保存拍立得留念 (PNG)</span>
+        </button>
+        <button type="button" class="pill-btn polaroid-close-btn" id="polaroidCloseBtn">继续享受野餐</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Camera Flash Overlay -->
+  <div class="picnic-camera-flash" id="picnicCameraFlash" aria-hidden="true"></div>
 
   <!-- Toast Feedback -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

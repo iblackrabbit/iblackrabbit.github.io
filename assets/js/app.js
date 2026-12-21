@@ -993,6 +993,109 @@
     });
   }
 
+  function playGrandSummonFanfareSfx() {
+    const ctx = ensureAudioContext();
+    if (!ctx) return;
+    const now = ctx.currentTime + 0.02;
+    // Sparkling rising summoning phrase + nostalgic lakeside triumph chord
+    const lead = [
+      { f: 523.25, t: 0.0, d: 0.16 },
+      { f: 659.25, t: 0.11, d: 0.16 },
+      { f: 783.99, t: 0.22, d: 0.18 },
+      { f: 1046.5, t: 0.36, d: 0.32 },
+      { f: 987.77, t: 0.62, d: 0.18 },
+      { f: 1046.5, t: 0.78, d: 0.22 },
+      { f: 1318.51, t: 0.96, d: 0.58 },
+    ];
+    lead.forEach((n) => {
+      playTone({ freq: n.f, startTime: now + n.t, duration: n.d, type: "triangle", gainPeak: 0.11, vibrato: true });
+      playTone({ freq: n.f * 0.5, startTime: now + n.t, duration: n.d, type: "sine", gainPeak: 0.055 });
+    });
+    // Final warm major triad shimmer
+    [523.25, 659.25, 783.99, 1046.5].forEach((f) => {
+      playTone({ freq: f, startTime: now + 0.98, duration: 0.68, type: "sine", gainPeak: 0.055 });
+    });
+  }
+
+  function playFireworkSfx() {
+    const ctx = ensureAudioContext();
+    if (!ctx) return;
+    const now = ctx.currentTime + 0.01;
+    // Whistle lift
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(420, now);
+    osc.frequency.exponentialRampToValueAtTime(1480, now + 0.24);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.065, now + 0.05);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.26);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.28);
+
+    // Sparkling burst crackle + golden chimes
+    const bufferSize = Math.floor(ctx.sampleRate * 0.26);
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.34));
+    }
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+    const filter = ctx.createBiquadFilter();
+    filter.type = "highpass";
+    filter.frequency.setValueAtTime(1600, now + 0.24);
+    const ng = ctx.createGain();
+    ng.gain.setValueAtTime(0.001, now + 0.24);
+    ng.gain.linearRampToValueAtTime(0.1, now + 0.26);
+    ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.5);
+    noise.connect(filter);
+    filter.connect(ng);
+    ng.connect(ctx.destination);
+    noise.start(now + 0.24);
+
+    [1046.5, 1318.51, 1567.98, 2093.0].forEach((f, idx) => {
+      playTone({ freq: f, startTime: now + 0.26 + idx * 0.05, duration: 0.26, type: "sine", gainPeak: 0.075 });
+    });
+  }
+
+  function playCameraShutterSfx() {
+    const ctx = ensureAudioContext();
+    if (!ctx) return;
+    const now = ctx.currentTime + 0.01;
+    // Short crisp mechanical click burst
+    const bufferSize = Math.floor(ctx.sampleRate * 0.07);
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.2));
+    }
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+    const filter = ctx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.setValueAtTime(2200, now);
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.16, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.07);
+    noise.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    noise.start(now);
+
+    // Cute Polaroid ready chime
+    playTone({ freq: 783.99, startTime: now + 0.09, duration: 0.14, type: "sine", gainPeak: 0.08 });
+    playTone({ freq: 1046.5, startTime: now + 0.18, duration: 0.24, type: "sine", gainPeak: 0.09 });
+  }
+
+  function playGrandEncoreMedleySfx() {
+    playGrandSummonFanfareSfx();
+    setTimeout(() => playFireworkSfx(), 380);
+    setTimeout(() => playBubblePopSfx(), 760);
+  }
+
   function playFriendSfx(kind) {
     switch (kind) {
       case "splash":
@@ -1006,6 +1109,9 @@
         break;
       case "spark":
         playSparkSfx();
+        break;
+      case "firework":
+        playFireworkSfx();
         break;
       case "lullabySong":
         playJigglyLullabySfx();
@@ -1030,6 +1136,12 @@
         break;
       case "party":
         playPartyFanfareSfx();
+        break;
+      case "summon":
+        playGrandSummonFanfareSfx();
+        break;
+      case "encore":
+        playGrandEncoreMedleySfx();
         break;
       default:
         playBoingSfx();
@@ -1058,28 +1170,56 @@
   const htmlEl = document.documentElement;
   const themeToggleBtn = document.getElementById("themeToggle");
   const soundToggleBtn = document.getElementById("soundToggle");
+  const picnicThemeToggleBtn = document.getElementById("picnicThemeToggle");
+  const picnicSoundToggleBtn = document.getElementById("picnicSoundToggle");
   const siteHeader = document.getElementById("siteHeader");
   const scrollProgress = document.getElementById("scrollProgress");
   const navToggle = document.getElementById("navToggle");
   const navLinks = document.getElementById("navLinks");
 
   function applyTheme(theme) {
-    if (theme === "dusk") {
+    const isDusk = theme === "dusk";
+    const markup = isDusk
+      ? '<span aria-hidden="true">🌙</span><span class="btn-label">晚风模式</span>'
+      : '<span aria-hidden="true">☀️</span><span class="btn-label">晴空模式</span>';
+    if (isDusk) {
       htmlEl.setAttribute("data-theme", "dusk");
-      if (themeToggleBtn) {
-        themeToggleBtn.innerHTML = '<span aria-hidden="true">🌙</span><span class="btn-label">晚风模式</span>';
-        themeToggleBtn.setAttribute("aria-pressed", "true");
-      }
     } else {
       htmlEl.removeAttribute("data-theme");
-      if (themeToggleBtn) {
-        themeToggleBtn.innerHTML = '<span aria-hidden="true">☀️</span><span class="btn-label">晴空模式</span>';
-        themeToggleBtn.setAttribute("aria-pressed", "false");
-      }
+    }
+    [themeToggleBtn, picnicThemeToggleBtn].forEach((btn) => {
+      if (!btn) return;
+      btn.innerHTML = markup;
+      btn.setAttribute("aria-pressed", String(isDusk));
+    });
+    const weatherStamp = document.getElementById("polaroidWeatherStamp");
+    if (weatherStamp) {
+      weatherStamp.textContent = isDusk ? "🌙 晚风星夜" : "☀️ 晴空湖畔";
     }
     try {
       localStorage.setItem(STORAGE_KEYS.theme, theme);
     } catch (_) {}
+  }
+
+  function toggleThemePreference() {
+    const isDusk = htmlEl.getAttribute("data-theme") === "dusk";
+    const next = isDusk ? "day" : "dusk";
+    applyTheme(next);
+    showToast(next === "dusk" ? "已切换至晚风日落模式 🌅" : "已切换至晴空湖畔模式 ☀️");
+  }
+
+  function toggleSoundPreference() {
+    soundEnabled = !soundEnabled;
+    const markup = soundEnabled
+      ? '<span aria-hidden="true">🪈</span><span class="btn-label">音效已开</span>'
+      : '<span aria-hidden="true">🔇</span><span class="btn-label">已静音</span>';
+    [soundToggleBtn, picnicSoundToggleBtn].forEach((btn) => {
+      if (!btn) return;
+      btn.classList.toggle("is-active", soundEnabled);
+      btn.setAttribute("aria-pressed", String(soundEnabled));
+      btn.innerHTML = markup;
+    });
+    showToast(soundEnabled ? "宝可梦之笛与互动音效已开启 🎵" : "已切换为静音模式");
   }
 
   // Init Theme
@@ -1092,22 +1232,10 @@
   })();
   applyTheme(savedTheme === "dusk" ? "dusk" : "day");
 
-  themeToggleBtn?.addEventListener("click", () => {
-    const isDusk = htmlEl.getAttribute("data-theme") === "dusk";
-    const next = isDusk ? "day" : "dusk";
-    applyTheme(next);
-    showToast(next === "dusk" ? "已切换至晚风日落模式 🌅" : "已切换至晴空湖畔模式 ☀️");
-  });
-
-  soundToggleBtn?.addEventListener("click", () => {
-    soundEnabled = !soundEnabled;
-    soundToggleBtn.classList.toggle("is-active", soundEnabled);
-    soundToggleBtn.setAttribute("aria-pressed", String(soundEnabled));
-    soundToggleBtn.innerHTML = soundEnabled
-      ? '<span aria-hidden="true">🪈</span><span class="btn-label">音效已开</span>'
-      : '<span aria-hidden="true">🔇</span><span class="btn-label">已静音</span>';
-    showToast(soundEnabled ? "宝可梦之笛与互动音效已开启 🎵" : "已切换为静音模式");
-  });
+  themeToggleBtn?.addEventListener("click", toggleThemePreference);
+  picnicThemeToggleBtn?.addEventListener("click", toggleThemePreference);
+  soundToggleBtn?.addEventListener("click", toggleSoundPreference);
+  picnicSoundToggleBtn?.addEventListener("click", toggleSoundPreference);
 
   navToggle?.addEventListener("click", () => {
     const expanded = navLinks.classList.toggle("open");
@@ -1223,17 +1351,26 @@
     if (feastBarEl) feastBarEl.style.width = `${pct}%`;
     if (affectionCountEl) affectionCountEl.textContent = `${affection}`;
 
-    if (feastStatusEl) {
-      if (foodKg === 0) {
-        feastStatusEl.textContent = "肚子咕噜咕噜响，还没开饭呢～";
-      } else if (foodKg < 200) {
-        feastStatusEl.textContent = `才刚垫了个底，距离心满意足还差 ${400 - foodKg} kg！`;
-      } else if (foodKg < 400) {
-        feastStatusEl.textContent = `越吃越开心啦！再喂 ${400 - foodKg} kg 就能安稳午睡～`;
-      } else {
-        feastStatusEl.textContent = "今日 400 kg 达标！卡比兽露出了全世界最安详的笑容 ✨";
-      }
+    let statusMsg = "肚子咕噜咕噜响，还没开饭呢～";
+    if (foodKg > 0 && foodKg < 200) {
+      statusMsg = `才刚垫了个底，距离心满意足还差 ${400 - foodKg} kg！`;
+    } else if (foodKg >= 200 && foodKg < 400) {
+      statusMsg = `越吃越开心啦！再喂 ${400 - foodKg} kg 就能安稳午睡～`;
+    } else if (foodKg >= 400) {
+      statusMsg = "今日 400 kg 达标！卡比兽露出了全世界最安详的笑容 ✨";
     }
+
+    if (feastStatusEl) feastStatusEl.textContent = statusMsg;
+
+    // Live-sync Dedicated Lakeside Picnic View meters
+    const pFeastVal = document.getElementById("picnicFeastValue");
+    const pFeastBar = document.getElementById("picnicFeastBar");
+    const pFeastStatus = document.getElementById("picnicFeastStatus");
+    const pAffection = document.getElementById("picnicAffectionVal");
+    if (pFeastVal) pFeastVal.textContent = `${foodKg} / 400 kg`;
+    if (pFeastBar) pFeastBar.style.width = `${pct}%`;
+    if (pFeastStatus) pFeastStatus.textContent = statusMsg;
+    if (pAffection) pAffection.textContent = `❤️ ${affection}`;
 
     try {
       localStorage.setItem(STORAGE_KEYS.foodKg, String(foodKg));
@@ -1803,57 +1940,1540 @@
     updateFriendSyncHint("🐾 友谊击掌完成！亲密度 +1", true);
   });
 
-  friendsPartyBtn?.addEventListener("click", () => {
-    playFriendSfx("party");
-    setFriendStageFx("party", 2600);
-    spawnFriendParticles(["🌊", "🌀", "⚡", "🎤", "🌿", "🎣", "🍉", "🍙", "✨", "🎉"], 16);
+  /* ------------------------------------------------------------------------
+     Dedicated Full-Viewport Lakeside Group Picnic World (#picnic)
+     Summoning Ritual + 60fps Canvas FX Engine + Interactive Cast + Polaroid
+     ------------------------------------------------------------------------ */
+  const picnicSummonOverlay = document.getElementById("picnicSummonOverlay");
+  const summonOrbitEl = document.getElementById("summonOrbit");
+  const picnicViewEl = document.getElementById("picnicView");
+  const picnicFxCanvas = document.getElementById("picnicFxCanvas");
+  const picnicStageCard = document.getElementById("picnicStageCard");
+  const picnicStageParticles = document.getElementById("picnicStageParticles");
+  const picnicFxStatusText = document.getElementById("picnicFxStatusText");
+  const picnicActiveFxTag = document.getElementById("picnicActiveFxTag");
+  const picnicChatterBar = document.getElementById("picnicChatterBar");
+  const picnicChatterAvatar = document.getElementById("picnicChatterAvatar");
+  const picnicChatterSpeaker = document.getElementById("picnicChatterSpeaker");
+  const picnicChatterText = document.getElementById("picnicChatterText");
+  const picnicCastStripEl = document.getElementById("picnicCastStrip");
+  const picnicSessionKgEl = document.getElementById("picnicSessionKgVal");
+  const picnicFxComboEl = document.getElementById("picnicFxComboVal");
+  const picnicBubblePopEl = document.getElementById("picnicBubblePopVal");
+  const picnicCameraFlash = document.getElementById("picnicCameraFlash");
+  const polaroidModal = document.getElementById("polaroidModal");
+  const polaroidWeatherStamp = document.getElementById("polaroidWeatherStamp");
+  const polaroidDateStamp = document.getElementById("polaroidDateStamp");
+  const polaroidSubCaption = document.getElementById("polaroidSubCaption");
+  const picnicPanoramaImg = document.getElementById("picnicPanoramaImg");
 
-    FRIENDS_DATA.forEach((f) => {
-      friendBonds[f.id] = (friendBonds[f.id] || 0) + 1;
+  const PICNIC_CAST = [
+    {
+      id: "blastoise",
+      name: "水箭龟",
+      role: "冰镇西瓜",
+      emoji: "🌊",
+      avatar: "assets/images/friend-blastoise.jpg",
+      accent: "#2c82c9",
+      ring: "rgba(44, 130, 201, 0.25)",
+      pos: { x: 16.5, y: 72 },
+      fx: "rainbow",
+      sfx: "splash",
+      foodDelta: 15,
+      lines: [
+        "哈哈！从湖心泉眼刚冰透的大西瓜切好啦，配上清凉彩虹水雾，夏日降温 100 分！",
+        "水炮已锁定「微风加湿档」，全员野餐垫绝不会被淋湿，尽管安心开吃！",
+      ],
+    },
+    {
+      id: "poliwhirl",
+      name: "蚊香蛙",
+      role: "彩虹泡泡",
+      emoji: "🫧",
+      avatar: "assets/images/friend-poliwhirl.jpg",
+      accent: "#4c74d6",
+      ring: "rgba(76, 116, 214, 0.25)",
+      pos: { x: 29.5, y: 64 },
+      fx: "bubbles",
+      sfx: "bubbles",
+      foodDelta: 0,
+      lines: [
+        "咕哇咕哇！我吹了好多七彩大泡泡飘在湖面上，快伸手把它们一个一个啪啪戳破吧！",
+        "野餐吃饱了要是犯困，盯着我的肚皮旋涡看三秒就能原地开启豪华午睡哦～",
+      ],
+    },
+    {
+      id: "bulbasaur",
+      name: "妙蛙种子",
+      role: "树果鲜花",
+      emoji: "🌿",
+      avatar: "assets/images/friend-bulbasaur.jpg",
+      accent: "#479c63",
+      ring: "rgba(71, 156, 99, 0.25)",
+      pos: { x: 30, y: 86 },
+      fx: "petals",
+      sfx: "vines",
+      foodDelta: 20,
+      lines: [
+        "种子种子！藤鞭刚摘下最甜的橙橙果、文柚果和红草莓，满满三篮都摆在野餐垫上啦！",
+        "晒着太阳吹着湖风，连三叶草都开出小白花了，大家今天一定要吃到心满意足哦～",
+      ],
+    },
+    {
+      id: "snorlax",
+      name: "卡比兽",
+      role: "野餐主角",
+      emoji: "🍎",
+      avatar: "assets/images/snorlax-avatar.jpg",
+      accent: "#2a5d76",
+      ring: "rgba(233, 169, 50, 0.34)",
+      pos: { x: 49, y: 58 },
+      isCenter: true,
+      fx: "encore",
+      sfx: "munch",
+      foodDelta: 25,
+      lines: [
+        "啊呜啊呜～红苹果脆甜多汁！有大家一起在湖边铺野餐垫、放烟花、吹泡泡，真的太幸福啦！",
+        "今天的目标是和全员一起挑战 400 公斤湖畔美食，吃饱之后大家靠着我软绵绵的肚皮午睡吧～",
+      ],
+    },
+    {
+      id: "pikachu",
+      name: "皮卡丘",
+      role: "电烤苹果",
+      emoji: "⚡",
+      avatar: "assets/images/friend-pikachu.jpg",
+      accent: "#e5a01d",
+      ring: "rgba(229, 160, 29, 0.28)",
+      pos: { x: 65.5, y: 68 },
+      fx: "fireworks",
+      sfx: "spark",
+      foodDelta: 15,
+      lines: [
+        "皮卡皮卡！我用温柔微电流烤好了焦糖红苹果，还准备了电光小烟花助兴！",
+        "皮卡～饭团上我也悄悄挤了最爱的番茄酱笑脸，卡比兽快尝一口！",
+      ],
+    },
+    {
+      id: "jigglypuff",
+      name: "胖丁",
+      role: "湖畔歌姬",
+      emoji: "🎤",
+      avatar: "assets/images/friend-jigglypuff.jpg",
+      accent: "#e06b99",
+      ring: "rgba(224, 107, 153, 0.28)",
+      pos: { x: 77.5, y: 68 },
+      fx: "concert",
+      sfx: "lullabySong",
+      foodDelta: 0,
+      lines: [
+        "波波利～♪ 湖畔野餐演唱会开唱啦！今天唱的是轻快夏日特辑，大家可不许听一半睡着哦！",
+        "哼哼，麦克风已经握紧啦！只要大家跟着音符一起摇摆，我就先不画小胡子～",
+      ],
+    },
+    {
+      id: "slowpoke",
+      name: "呆呆兽",
+      role: "慢游禅师",
+      emoji: "🎣",
+      avatar: "assets/images/friend-slowpoke.jpg",
+      accent: "#df778f",
+      ring: "rgba(223, 119, 143, 0.28)",
+      pos: { x: 86.5, y: 79 },
+      fx: "zen",
+      sfx: "zen",
+      foodDelta: 0,
+      lines: [
+        "呆……（三秒后）……大家野餐好热闹呀……我刚顺着湖风漂过来，刚好赶上第一口西瓜～",
+        "微风吹过水面一圈又一圈……慢一点也没关系，幸福会像蒲公英一样慢慢飘过来的。",
+      ],
+    },
+  ];
+
+  const PICNIC_CHATTER_SCRIPT = [
+    {
+      speakerId: "snorlax",
+      text: "哇——大家都来湖畔草地啦！冰镇西瓜、烤苹果和特大饭团全都在闪闪发光呢！",
+    },
+    {
+      speakerId: "blastoise",
+      text: "来场清凉水雾彩虹！把夏日闷热通通吹走，顺便再切半颗冰镇大西瓜！",
+    },
+    {
+      speakerId: "poliwhirl",
+      text: "咕哇！漫天七彩泡泡放出——听说戳破漂浮的泡泡还能让卡比兽更开心哦！",
+    },
+    {
+      speakerId: "pikachu",
+      text: "皮卡皮！滋啦✨ 黄金 3 秒焦糖烤苹果出炉，晚风模式下看电光烟花更美哦！",
+    },
+    {
+      speakerId: "bulbasaur",
+      text: "种子种子～今天的蓝莓、柑橘和红草莓都吸饱了阳光，草地上还飘着三叶草花香！",
+    },
+    {
+      speakerId: "jigglypuff",
+      text: "波波～♪ 湖畔野餐主题曲安可时间！快点击「星空音符演唱会」听我一展歌喉吧！",
+    },
+    {
+      speakerId: "slowpoke",
+      text: "呆……刚才那颗草莓好甜……（又过了五秒）……欸，已经开饭啦？那我也慢慢吃一颗～",
+    },
+  ];
+
+  const PICNIC_FX_PRESETS = {
+    rainbow: {
+      tag: "🌈 彩虹水雾中",
+      status: "🌈 水箭龟水炮全开！一道七色彩虹横跨在湖畔晴空上！",
+      speakerId: "blastoise",
+      line: "水炮雾化全开！阳光穿过细密水雾，给全员野餐搭起了一座闪闪发光的湖畔双彩虹！",
+      sfx: "splash",
+      foodDelta: 0,
+      affectionDelta: 2,
+      castMotion: "dance",
+    },
+    bubbles: {
+      tag: "🫧 泡泡漫天飞",
+      status: "🫧 蚊香蛙吹起漫天七彩大泡泡！点击漂浮的泡泡可以啪啪戳破～",
+      speakerId: "poliwhirl",
+      line: "咕哇咕哇！七彩泡沫光线游园会开启！快试试伸手点破飘在空中的透明大泡泡！",
+      sfx: "bubbles",
+      foodDelta: 0,
+      affectionDelta: 2,
+      castMotion: "dance",
+    },
+    fireworks: {
+      tag: "⚡ 电光烟花秀",
+      status: "⚡ 皮卡丘点燃焦糖电光烟花！香甜烤苹果飞向卡比兽 (+30 kg)",
+      speakerId: "pikachu",
+      line: "皮卡——滋啦🎆 金色电光烟花在湖畔天空绽放啦！顺手送出三颗焦糖烤红苹果！(+30 kg)",
+      sfx: "firework",
+      foodDelta: 30,
+      affectionDelta: 2,
+      treatEmoji: "🍎",
+      castMotion: "dance",
+    },
+    concert: {
+      tag: "🎤 音符演唱会",
+      status: "🎤 胖丁开唱湖畔星空演唱会！全员跟着音符一起摇摆～",
+      speakerId: "jigglypuff",
+      line: "波波利～♪ 音符在湖面上跳跃起来啦！全员一起左右摇摆，今晚我是湖畔超级巨星！",
+      sfx: "lullabySong",
+      foodDelta: 0,
+      affectionDelta: 2,
+      castMotion: "sway",
+    },
+    petals: {
+      tag: "🌸 花瓣树果雨",
+      status: "🌸 妙蛙种子挥动藤鞭！漫天花瓣与饱满树果从橡树枝头飘落 (+40 kg)",
+      speakerId: "bulbasaur",
+      line: "种子种子！藤鞭轻轻一晃，漫天三叶草花瓣和熟透的橙橙果像下雨一样落进野餐篮！(+40 kg)",
+      sfx: "vines",
+      foodDelta: 40,
+      affectionDelta: 2,
+      treatEmoji: "🫐",
+      castMotion: "dance",
+    },
+    zen: {
+      tag: "🪷 湖畔慢时光",
+      status: "🪷 呆呆兽释放极慢时间波！湖畔飘起发光蒲公英与治愈涟漪～",
+      speakerId: "slowpoke",
+      line: "呆……微风慢下来了……蒲公英飘起来了……这一刻的湖畔时光真想永远留住呀……",
+      sfx: "zen",
+      foodDelta: 0,
+      affectionDelta: 2,
+      castMotion: "sway",
+    },
+    encore: {
+      tag: "🎆 全员终极合奏",
+      status: "🎆 全员终极合奏爆发！彩虹 + 泡泡 + 烟花 + 花瓣 + 美食大丰收 (+60 kg)",
+      speakerId: "snorlax",
+      line: "哇啊啊——彩虹、烟花、泡泡和漫天树果同时出现啦！谢谢最棒的湖畔挚友们！(+60 kg)",
+      sfx: "encore",
+      foodDelta: 60,
+      affectionDelta: 4,
+      treatEmoji: "🍙",
+      castMotion: "dance",
+    },
+  };
+
+  /* 60fps Interactive Canvas Special Effects Engine */
+  const picnicCanvasEngine = (() => {
+    let ctx = null;
+    let width = 0;
+    let height = 0;
+    let rafId = null;
+    let running = false;
+    let lastTime = 0;
+
+    const ambientMotes = [];
+    const bubbles = [];
+    const particles = [];
+    const ripples = [];
+    const popLabels = [];
+    let rainbowAlpha = 0;
+    let rainbowTarget = 0;
+    let rainbowHoldUntil = 0;
+
+    function isDuskTheme() {
+      return htmlEl.getAttribute("data-theme") === "dusk";
+    }
+
+    function resize() {
+      if (!picnicFxCanvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      picnicFxCanvas.width = Math.floor(width * dpr);
+      picnicFxCanvas.height = Math.floor(height * dpr);
+      picnicFxCanvas.style.width = `${width}px`;
+      picnicFxCanvas.style.height = `${height}px`;
+      ctx = picnicFxCanvas.getContext("2d");
+      if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function seedAmbient() {
+      ambientMotes.length = 0;
+      const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      const count = reduced ? 12 : 34;
+      for (let i = 0; i < count; i++) {
+        ambientMotes.push({
+          x: Math.random() * (width || window.innerWidth),
+          y: Math.random() * (height || window.innerHeight),
+          r: 2 + Math.random() * 3.8,
+          vx: (Math.random() - 0.5) * 20,
+          vy: -8 - Math.random() * 18,
+          phase: Math.random() * Math.PI * 2,
+          kind: i % 7 === 0 ? "lantern" : "mote",
+        });
+      }
+    }
+
+    function triggerRainbow(durationMs = 5600) {
+      rainbowTarget = 1;
+      rainbowHoldUntil = performance.now() + durationMs;
+      // Cool mist spray from bottom corners
+      for (let i = 0; i < 42; i++) {
+        const fromLeft = i % 2 === 0;
+        const speed = 140 + Math.random() * 220;
+        const angle = fromLeft ? -Math.PI * (0.18 + Math.random() * 0.28) : -Math.PI * (0.54 + Math.random() * 0.28);
+        particles.push({
+          kind: "droplet",
+          x: fromLeft ? width * 0.06 : width * 0.94,
+          y: height * 0.88,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          g: 230,
+          size: 3 + Math.random() * 4.5,
+          life: 1.2 + Math.random() * 0.9,
+          maxLife: 2.1,
+          color: i % 3 === 0 ? "#ffffff" : "#7cd4ff",
+        });
+      }
+    }
+
+    function spawnBubbles(count = 24, originX = null, originY = null) {
+      const cap = 56;
+      for (let i = 0; i < count; i++) {
+        if (bubbles.length >= cap) bubbles.shift();
+        const r = 16 + Math.random() * 22;
+        bubbles.push({
+          x: originX !== null ? originX + (Math.random() - 0.5) * 140 : width * (0.08 + Math.random() * 0.84),
+          y: originY !== null ? originY + (Math.random() - 0.5) * 60 : height + 20 + Math.random() * 160,
+          r,
+          vy: -(38 + Math.random() * 48),
+          swayAmp: 18 + Math.random() * 26,
+          swayFreq: 1.2 + Math.random() * 1.4,
+          phase: Math.random() * Math.PI * 2,
+          hue: Math.floor(Math.random() * 360),
+          alpha: 0.9,
+        });
+      }
+    }
+
+    function spawnFireworkAt(cx, cy) {
+      const palette = ["#ffd166", "#ff9f43", "#ff6b6b", "#fff3b0", "#70d6ff", "#c77dff"];
+      const baseColor = palette[Math.floor(Math.random() * palette.length)];
+      const count = 34;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
+        const speed = 75 + Math.random() * 210;
+        particles.push({
+          kind: "spark",
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          g: 120,
+          size: 2.5 + Math.random() * 3,
+          life: 0.95 + Math.random() * 0.65,
+          maxLife: 1.6,
+          color: i % 3 === 0 ? "#fffdf5" : baseColor,
+        });
+      }
+      ripples.push({
+        x: cx,
+        y: cy,
+        r: 8,
+        maxR: 110,
+        life: 0.65,
+        maxLife: 0.65,
+        color: baseColor,
+      });
+    }
+
+    function spawnFireworksShow() {
+      const spots = [
+        [0.24, 0.24],
+        [0.52, 0.18],
+        [0.76, 0.25],
+        [0.38, 0.3],
+        [0.66, 0.22],
+      ];
+      spots.forEach(([rx, ry], idx) => {
+        setTimeout(() => {
+          if (!running) return;
+          spawnFireworkAt(width * rx, height * ry);
+        }, idx * 240);
+      });
+    }
+
+    function spawnMusicNotes(count = 26) {
+      const symbols = ["♪", "♫", "♬", "♩", "✨"];
+      const colors = ["#ff7eb6", "#ffd166", "#a78bfa", "#60d394", "#70d6ff"];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          kind: "glyph",
+          glyph: symbols[i % symbols.length],
+          x: width * (0.14 + Math.random() * 0.72),
+          y: height * (0.58 + Math.random() * 0.34),
+          vx: (Math.random() - 0.5) * 48,
+          vy: -(65 + Math.random() * 75),
+          g: -8,
+          size: 20 + Math.random() * 14,
+          life: 2.1 + Math.random() * 1.1,
+          maxLife: 3.2,
+          color: colors[i % colors.length],
+          phase: Math.random() * Math.PI * 2,
+        });
+      }
+      // Soundwave rings from Jigglypuff's side
+      [0, 260, 520].forEach((delay) => {
+        setTimeout(() => {
+          if (!running) return;
+          ripples.push({
+            x: width * 0.72,
+            y: height * 0.44,
+            r: 18,
+            maxR: Math.min(width, height) * 0.42,
+            life: 1.5,
+            maxLife: 1.5,
+            color: "#f48fb1",
+          });
+        }, delay);
+      });
+    }
+
+    function spawnPetalsAndBerries(count = 46) {
+      const petalColors = ["#ffb3c6", "#fff4f7", "#ffe082", "#8ce09a", "#a8e6cf"];
+      const emojis = ["🫐", "🍓", "🍀", "🌼", "🍋"];
+      for (let i = 0; i < count; i++) {
+        const isBerry = i % 5 === 0;
+        particles.push({
+          kind: isBerry ? "glyph" : "petal",
+          glyph: emojis[i % emojis.length],
+          x: Math.random() * width,
+          y: -24 - Math.random() * height * 0.35,
+          vx: 22 + Math.random() * 48,
+          vy: 62 + Math.random() * 72,
+          g: 12,
+          size: isBerry ? 22 : 7 + Math.random() * 7,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 4,
+          life: 3.6 + Math.random() * 1.8,
+          maxLife: 5.4,
+          color: petalColors[i % petalColors.length],
+          phase: Math.random() * Math.PI * 2,
+        });
+      }
+    }
+
+    function spawnZenWaves() {
+      const colors = ["#f8a5c2", "#78e08f", "#82ccdd", "#ffeaa7"];
+      [0, 320, 640, 960].forEach((delay, idx) => {
+        setTimeout(() => {
+          if (!running) return;
+          ripples.push({
+            x: width * (0.25 + idx * 0.18),
+            y: height * (0.36 + (idx % 2) * 0.16),
+            r: 14,
+            maxR: Math.min(width, height) * 0.38,
+            life: 2.2,
+            maxLife: 2.2,
+            color: colors[idx % colors.length],
+          });
+        }, delay);
+      });
+      for (let i = 0; i < 28; i++) {
+        particles.push({
+          kind: "dandelion",
+          x: width * (0.1 + Math.random() * 0.8),
+          y: height * (0.25 + Math.random() * 0.65),
+          vx: 16 + Math.random() * 24,
+          vy: -(12 + Math.random() * 20),
+          g: 0,
+          size: 5 + Math.random() * 5,
+          life: 3.4 + Math.random() * 1.4,
+          maxLife: 4.8,
+          color: "#fffdf8",
+          phase: Math.random() * Math.PI * 2,
+        });
+      }
+    }
+
+    function spawnConfettiBurst(count = 54) {
+      const colors = ["#ffd166", "#ef476f", "#06d6a0", "#118ab2", "#ff9f1c", "#c77dff"];
+      for (let i = 0; i < count; i++) {
+        const fromLeft = i % 2 === 0;
+        const speed = 220 + Math.random() * 340;
+        const angle = fromLeft ? -Math.PI * (0.16 + Math.random() * 0.3) : -Math.PI * (0.54 + Math.random() * 0.3);
+        particles.push({
+          kind: "confetti",
+          x: fromLeft ? width * 0.04 : width * 0.96,
+          y: height * 0.86,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          g: 260,
+          size: 7 + Math.random() * 6,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 9,
+          life: 2.2 + Math.random() * 1.2,
+          maxLife: 3.4,
+          color: colors[i % colors.length],
+        });
+      }
+    }
+
+    function spawnTapSparkles(x, y, accent = "#ffd166") {
+      const colors = [accent, "#fffdf8", "#ffd166", "#70d6ff"];
+      for (let i = 0; i < 14; i++) {
+        const angle = (Math.PI * 2 * i) / 14 + Math.random() * 0.3;
+        const speed = 45 + Math.random() * 115;
+        particles.push({
+          kind: "spark",
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          g: 95,
+          size: 2.2 + Math.random() * 2.6,
+          life: 0.65 + Math.random() * 0.35,
+          maxLife: 1.0,
+          color: colors[i % colors.length],
+        });
+      }
+      ripples.push({ x, y, r: 6, maxR: 54, life: 0.45, maxLife: 0.45, color: accent });
+    }
+
+    function tryPopBubbleAt(clientX, clientY) {
+      for (let i = bubbles.length - 1; i >= 0; i--) {
+        const b = bubbles[i];
+        const dx = clientX - b.x;
+        const dy = clientY - b.y;
+        if (dx * dx + dy * dy <= (b.r + 14) * (b.r + 14)) {
+          bubbles.splice(i, 1);
+          ripples.push({
+            x: b.x,
+            y: b.y,
+            r: b.r * 0.7,
+            maxR: b.r * 2.1,
+            life: 0.36,
+            maxLife: 0.36,
+            color: `hsl(${b.hue}, 90%, 78%)`,
+          });
+          for (let j = 0; j < 10; j++) {
+            const ang = (Math.PI * 2 * j) / 10;
+            particles.push({
+              kind: "droplet",
+              x: b.x,
+              y: b.y,
+              vx: Math.cos(ang) * (70 + Math.random() * 60),
+              vy: Math.sin(ang) * (70 + Math.random() * 60),
+              g: 160,
+              size: 2.5 + Math.random() * 2.5,
+              life: 0.55,
+              maxLife: 0.55,
+              color: `hsl(${b.hue}, 95%, 82%)`,
+            });
+          }
+          popLabels.push({
+            x: b.x,
+            y: b.y,
+            text: "啪! +1 💛",
+            life: 0.95,
+            maxLife: 0.95,
+          });
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function drawRainbow(now) {
+      if (now > rainbowHoldUntil) {
+        rainbowTarget = 0;
+      }
+      rainbowAlpha += (rainbowTarget - rainbowAlpha) * 0.04;
+      if (rainbowAlpha < 0.01) return;
+
+      const cx = width * 0.5;
+      const cy = height * 0.76;
+      const baseR = Math.min(width * 0.56, height * 0.74);
+      const bands = [
+        "rgba(255, 99, 132, 0.24)",
+        "rgba(255, 169, 77, 0.23)",
+        "rgba(255, 230, 109, 0.22)",
+        "rgba(105, 219, 124, 0.22)",
+        "rgba(77, 171, 247, 0.23)",
+        "rgba(151, 117, 250, 0.2)",
+      ];
+
+      ctx.save();
+      ctx.globalAlpha = rainbowAlpha;
+      bands.forEach((col, idx) => {
+        ctx.beginPath();
+        ctx.arc(cx, cy, baseR - idx * 14, Math.PI * 1.08, Math.PI * 1.92);
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 15;
+        ctx.lineCap = "round";
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    function frame(now) {
+      if (!running || !ctx) return;
+      const dt = Math.min(0.05, (now - lastTime) / 1000 || 0.016);
+      lastTime = now;
+
+      ctx.clearRect(0, 0, width, height);
+
+      // 1. Rainbow arc (when triggered)
+      drawRainbow(now);
+
+      // 2. Ambient theme-aware lakeside motes / fireflies / lanterns
+      const dusk = isDuskTheme();
+      for (const m of ambientMotes) {
+        m.phase += dt * (dusk ? 2.6 : 1.5);
+        m.x += (m.vx + Math.sin(m.phase) * 14) * dt;
+        m.y += m.vy * dt;
+        if (m.y < -25) {
+          m.y = height + 20;
+          m.x = Math.random() * width;
+        }
+        if (m.x < -25) m.x = width + 20;
+        if (m.x > width + 25) m.x = -20;
+
+        const pulse = 0.45 + 0.55 * Math.sin(m.phase * 1.4);
+        ctx.save();
+        if (dusk && m.kind === "lantern") {
+          // Warm glowing lakeside paper lantern in Dusk mode
+          const grad = ctx.createRadialGradient(m.x, m.y, 1, m.x, m.y, 16);
+          grad.addColorStop(0, "rgba(255, 232, 150, 0.92)");
+          grad.addColorStop(0.5, "rgba(255, 164, 78, 0.35)");
+          grad.addColorStop(1, "rgba(255, 164, 78, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, 16, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#ffe599";
+          ctx.fillRect(m.x - 4.5, m.y - 6, 9, 12);
+        } else if (dusk) {
+          // Glowing golden firefly
+          const grad = ctx.createRadialGradient(m.x, m.y, 0.5, m.x, m.y, m.r * 3.4);
+          grad.addColorStop(0, `rgba(255, 244, 170, ${0.85 * pulse})`);
+          grad.addColorStop(1, "rgba(255, 214, 90, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r * 3.4, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          // Sunny sunlit pollen / sparkling breeze mote
+          ctx.fillStyle = `rgba(255, 250, 224, ${0.52 * pulse})`;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r * 0.95, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // 3. Expanding ripples (zen waves, music waves, bubble pops)
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i];
+        rp.life -= dt;
+        if (rp.life <= 0) {
+          ripples.splice(i, 1);
+          continue;
+        }
+        const t = 1 - rp.life / rp.maxLife;
+        const currR = rp.r + (rp.maxR - rp.r) * (1 - Math.pow(1 - t, 3));
+        ctx.save();
+        ctx.globalAlpha = (1 - t) * 0.62;
+        ctx.strokeStyle = rp.color;
+        ctx.lineWidth = 2.5 * (1 - t) + 1;
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, currR, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 4. Interactive glossy iridescent soap bubbles
+      for (let i = bubbles.length - 1; i >= 0; i--) {
+        const b = bubbles[i];
+        b.phase += dt * b.swayFreq;
+        b.y += b.vy * dt;
+        b.x += Math.sin(b.phase) * b.swayAmp * dt;
+        if (b.y < -b.r * 2) {
+          bubbles.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        const grad = ctx.createRadialGradient(
+          b.x - b.r * 0.32,
+          b.y - b.r * 0.32,
+          b.r * 0.1,
+          b.x,
+          b.y,
+          b.r
+        );
+        grad.addColorStop(0, "rgba(255, 255, 255, 0.78)");
+        grad.addColorStop(0.45, `hsla(${b.hue}, 90%, 82%, 0.16)`);
+        grad.addColorStop(0.84, `hsla(${(b.hue + 65) % 360}, 92%, 75%, 0.34)`);
+        grad.addColorStop(1, `hsla(${(b.hue + 140) % 360}, 95%, 86%, 0.62)`);
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = `hsla(${b.hue}, 90%, 88%, 0.68)`;
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        // Crisp curved specular shine
+        ctx.fillStyle = "rgba(255, 255, 255, 0.82)";
+        ctx.beginPath();
+        ctx.ellipse(b.x - b.r * 0.34, b.y - b.r * 0.34, b.r * 0.24, b.r * 0.13, -Math.PI / 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 5. Burst particles (confetti, firework sparks, petals, musical notes, droplets, dandelion)
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.life -= dt;
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        p.vy += (p.g || 0) * dt;
+        if (p.kind === "petal" || p.kind === "dandelion" || p.kind === "glyph") {
+          p.phase = (p.phase || 0) + dt * 2.4;
+          p.x += (p.vx + Math.sin(p.phase) * 28) * dt;
+        } else {
+          p.x += p.vx * dt;
+        }
+        p.y += p.vy * dt;
+        if (p.rot !== undefined) p.rot += (p.vrot || 0) * dt;
+
+        const alpha = Math.min(1, p.life / Math.min(0.65, p.maxLife));
+        ctx.save();
+        ctx.globalAlpha = alpha;
+
+        if (p.kind === "confetti") {
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size * 0.5, -p.size * 0.28, p.size, p.size * 0.56);
+        } else if (p.kind === "petal") {
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size, p.size * 0.58, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (p.kind === "glyph") {
+          ctx.font = `700 ${Math.round(p.size)}px "Fredoka", "Noto Sans SC", sans-serif`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillStyle = p.color;
+          ctx.shadowColor = "rgba(18, 41, 60, 0.35)";
+          ctx.shadowBlur = 8;
+          ctx.fillText(p.glyph, p.x, p.y);
+        } else if (p.kind === "dandelion") {
+          ctx.strokeStyle = "rgba(255, 253, 245, 0.9)";
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p.x - 4, p.y + 10);
+          ctx.stroke();
+          ctx.fillStyle = "#fffdf8";
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size * 0.45, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          // Spark or droplet
+          ctx.fillStyle = p.color;
+          ctx.shadowColor = p.color;
+          ctx.shadowBlur = p.kind === "spark" ? 10 : 4;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // 6. Floating bubble pop feedback labels
+      for (let i = popLabels.length - 1; i >= 0; i--) {
+        const lb = popLabels[i];
+        lb.life -= dt;
+        lb.y -= 44 * dt;
+        if (lb.life <= 0) {
+          popLabels.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, lb.life / 0.45);
+        ctx.font = '800 16px "Fredoka", "Noto Sans SC", sans-serif';
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#fffdf8";
+        ctx.strokeStyle = "rgba(20, 44, 62, 0.72)";
+        ctx.lineWidth = 4;
+        ctx.strokeText(lb.text, lb.x, lb.y);
+        ctx.fillText(lb.text, lb.x, lb.y);
+        ctx.restore();
+      }
+
+      rafId = requestAnimationFrame(frame);
+    }
+
+    function start() {
+      resize();
+      if (ambientMotes.length === 0) seedAmbient();
+      if (running) return;
+      running = true;
+      lastTime = performance.now();
+      rafId = requestAnimationFrame(frame);
+    }
+
+    function stop() {
+      running = false;
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      bubbles.length = 0;
+      particles.length = 0;
+      ripples.length = 0;
+      popLabels.length = 0;
+      rainbowAlpha = 0;
+      rainbowTarget = 0;
+      if (ctx) ctx.clearRect(0, 0, width, height);
+    }
+
+    window.addEventListener("resize", () => {
+      if (running) resize();
     });
-    saveFriendBonds();
-    syncFriendsRosterState();
-    renderActiveFriendDetails(getFriendById(activeFriendId));
 
-    // Make all 6 roster cards bounce in a joyful wave
-    friendsRosterEl?.querySelectorAll(".friend-chip-card").forEach((card, idx) => {
-      card.classList.remove("party-dance");
+    return {
+      start,
+      stop,
+      triggerRainbow,
+      spawnBubbles,
+      spawnFireworksShow,
+      spawnFireworkAt,
+      spawnMusicNotes,
+      spawnPetalsAndBerries,
+      spawnZenWaves,
+      spawnConfettiBurst,
+      spawnTapSparkles,
+      tryPopBubbleAt,
+    };
+  })();
+
+  let isPicnicOpen = false;
+  let isSummoning = false;
+  let summonFinishTimer = null;
+  let picnicChatterIdx = 0;
+  let picnicChatterTimer = null;
+  let picnicStageFxTimer = null;
+  let picnicSessionKg = 0;
+  let picnicFxCombos = 0;
+  let picnicBubblePops = 0;
+  const picnicActorTapIdx = {};
+
+  function getPicnicMember(id) {
+    return PICNIC_CAST.find((m) => m.id === id) || PICNIC_CAST[3];
+  }
+
+  function updatePicnicSessionCounters() {
+    if (picnicSessionKgEl) picnicSessionKgEl.textContent = `🍽️ +${picnicSessionKg} kg`;
+    if (picnicFxComboEl) picnicFxComboEl.textContent = `✨ ${picnicFxCombos} 次`;
+    if (picnicBubblePopEl) picnicBubblePopEl.textContent = `🫧 ${picnicBubblePops} 个`;
+  }
+
+  function renderPicnicCastStrip() {
+    if (!picnicCastStripEl) return;
+    picnicCastStripEl.innerHTML = PICNIC_CAST.map((member) => {
+      return `
+        <button
+          type="button"
+          class="picnic-cast-card ${member.isCenter ? "is-center" : ""}"
+          data-picnic-cast="${member.id}"
+          style="--cast-accent: ${member.accent}; --cast-ring: ${member.ring};"
+        >
+          <span class="cast-emote-badge" aria-hidden="true">${member.emoji}</span>
+          <span class="cast-avatar-ring">
+            <img src="${member.avatar}" alt="${member.name}头像" width="116" height="116" loading="lazy" />
+          </span>
+          <span class="cast-name">${member.name}</span>
+          <span class="cast-role">${member.role}</span>
+        </button>
+      `;
+    }).join("");
+
+    picnicCastStripEl.querySelectorAll("[data-picnic-cast]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-picnic-cast");
+        if (id) interactWithPicnicMember(id);
+      });
+    });
+  }
+
+  function setPicnicChatter(speakerId, text) {
+    const member = getPicnicMember(speakerId);
+    if (picnicChatterAvatar) {
+      picnicChatterAvatar.src = member.avatar;
+      picnicChatterAvatar.alt = `${member.name}头像`;
+      picnicChatterAvatar.style.borderColor = member.accent;
+    }
+    if (picnicChatterSpeaker) {
+      picnicChatterSpeaker.textContent = `${member.emoji} ${member.name}`;
+      picnicChatterSpeaker.style.background = member.accent;
+      picnicChatterSpeaker.style.color = "#fffdf8";
+    }
+    if (picnicChatterText) picnicChatterText.textContent = text;
+    if (picnicChatterBar) {
+      picnicChatterBar.classList.remove("pop");
+      void picnicChatterBar.offsetWidth;
+      picnicChatterBar.classList.add("pop");
+    }
+
+    picnicCastStripEl?.querySelectorAll("[data-picnic-cast]").forEach((card) => {
+      card.classList.toggle("is-speaking", card.getAttribute("data-picnic-cast") === member.id);
+    });
+  }
+
+  function animatePicnicCast(mode = "dance", singleId = null) {
+    if (!picnicCastStripEl) return;
+    const cls = mode === "sway" ? "is-swaying" : "is-dancing";
+    const cards = singleId
+      ? picnicCastStripEl.querySelectorAll(`[data-picnic-cast="${singleId}"]`)
+      : picnicCastStripEl.querySelectorAll("[data-picnic-cast]");
+    cards.forEach((card, idx) => {
+      card.classList.remove("is-dancing", "is-swaying");
       void card.offsetWidth;
       setTimeout(() => {
-        card.classList.add("party-dance");
-        setTimeout(() => card.classList.remove("party-dance"), 1400);
-      }, idx * 90);
+        card.classList.add(cls);
+        setTimeout(() => card.classList.remove(cls), mode === "sway" ? 3600 : 1400);
+      }, singleId ? 0 : idx * 75);
+    });
+  }
+
+  function spawnPicnicFlyingTreat(emoji, startX = 24, startY = 82) {
+    if (!picnicStageParticles) return;
+    const el = document.createElement("span");
+    el.className = "picnic-flying-treat";
+    el.textContent = emoji;
+    el.style.setProperty("--start-x", `${startX}%`);
+    el.style.setProperty("--start-y", `${startY}%`);
+    picnicStageParticles.appendChild(el);
+    setTimeout(() => el.remove(), 820);
+  }
+
+  function spawnPicnicStagePop(xPct, yPct, text) {
+    if (!picnicStageParticles) return;
+    const el = document.createElement("span");
+    el.className = "picnic-pop-float";
+    el.textContent = text;
+    el.style.left = `${xPct}%`;
+    el.style.top = `${yPct}%`;
+    picnicStageParticles.appendChild(el);
+    setTimeout(() => el.remove(), 1150);
+  }
+
+  function triggerPicnicSpecialFx(fxKey) {
+    const preset = PICNIC_FX_PRESETS[fxKey];
+    if (!preset) return;
+
+    picnicFxCombos += 1;
+    playFriendSfx(preset.sfx);
+
+    if (picnicStageCard) {
+      clearTimeout(picnicStageFxTimer);
+      picnicStageCard.setAttribute("data-fx", fxKey);
+      picnicStageCard.classList.add("is-pulsing");
+      setTimeout(() => picnicStageCard.classList.remove("is-pulsing"), 650);
+      picnicStageFxTimer = setTimeout(() => {
+        picnicStageCard.setAttribute("data-fx", "welcome");
+      }, 5400);
+    }
+
+    if (picnicFxStatusText) picnicFxStatusText.textContent = preset.status;
+    if (picnicActiveFxTag) picnicActiveFxTag.textContent = preset.tag;
+    setPicnicChatter(preset.speakerId, preset.line);
+    animatePicnicCast(preset.castMotion || "dance");
+
+    document.querySelectorAll("[data-picnic-fx]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.getAttribute("data-picnic-fx") === fxKey);
     });
 
-    if (friendStatusTextEl) friendStatusTextEl.textContent = "🎉 全员湖畔野餐派对进行中！";
-    if (friendEmoteEl) friendEmoteEl.textContent = "🎉";
-    if (snorlaxCoopEmoteEl) snorlaxCoopEmoteEl.textContent = "🥳";
-    if (bridgeFxOrbEl) bridgeFxOrbEl.textContent = "🧺";
-    if (bridgeLabelEl) bridgeLabelEl.textContent = "全员大野餐";
-    if (friendSpeakerEl) friendSpeakerEl.textContent = "湖畔全员";
-    if (friendLineEl) {
-      friendLineEl.textContent =
-        "水箭龟冰好了西瓜，妙蛙种子摘满树果，皮卡丘烤香了苹果，蚊香蛙吹起彩虹泡泡，胖丁开嗓，呆呆兽也带着微笑赶到啦！";
+    // Launch Canvas visual effects
+    if (fxKey === "rainbow") {
+      picnicCanvasEngine.triggerRainbow(5800);
+    } else if (fxKey === "bubbles") {
+      picnicCanvasEngine.spawnBubbles(26);
+    } else if (fxKey === "fireworks") {
+      picnicCanvasEngine.spawnFireworksShow();
+      spawnPicnicFlyingTreat("🍎", 66, 68);
+      setTimeout(() => spawnPicnicFlyingTreat("🍎", 62, 74), 220);
+    } else if (fxKey === "concert") {
+      picnicCanvasEngine.spawnMusicNotes(28);
+    } else if (fxKey === "petals") {
+      picnicCanvasEngine.spawnPetalsAndBerries(48);
+      spawnPicnicFlyingTreat("🫐", 30, 84);
+      setTimeout(() => spawnPicnicFlyingTreat("🍓", 36, 86), 240);
+    } else if (fxKey === "zen") {
+      picnicCanvasEngine.spawnZenWaves();
+    } else if (fxKey === "encore") {
+      picnicCanvasEngine.triggerRainbow(6800);
+      picnicCanvasEngine.spawnConfettiBurst(64);
+      picnicCanvasEngine.spawnBubbles(20);
+      picnicCanvasEngine.spawnFireworksShow();
+      picnicCanvasEngine.spawnPetalsAndBerries(32);
+      ["🍉", "🍎", "🫐", "🍙"].forEach((em, idx) => {
+        setTimeout(() => spawnPicnicFlyingTreat(em, 18 + idx * 20, 80), idx * 140);
+      });
+      FRIENDS_DATA.forEach((f) => {
+        friendBonds[f.id] = (friendBonds[f.id] || 0) + 1;
+      });
+      saveFriendBonds();
+      syncFriendsRosterState();
+      renderActiveFriendDetails(getFriendById(activeFriendId));
     }
-    if (snorlaxReplyEl) {
-      snorlaxReplyEl.textContent =
-        "哇——谢谢大家！有你们一起在湖边吹风、野餐、睡午觉，真是全世界最棒的一天！(+40 kg)";
+
+    if (preset.foodDelta > 0) {
+      picnicSessionKg += preset.foodDelta;
+      spawnPicnicStagePop(49, 44, `+${preset.foodDelta} kg ✨`);
     }
-    triggerDialoguePop();
 
     syncFriendInteractionWithSnorlax({
-      foodDelta: 40,
-      affectionDelta: 3,
-      snorlaxState: "happy",
-      snorlaxSpeech: "全员湖畔野餐派对太快乐啦！谢谢水箭龟、蚊香蛙、皮卡丘和大家～(+40 kg)",
+      foodDelta: preset.foodDelta || 0,
+      affectionDelta: preset.affectionDelta || 2,
+      snorlaxState: preset.foodDelta > 0 ? "munching" : "happy",
+      snorlaxSpeech: preset.status,
     });
-    updateFriendSyncHint("🎉 全员默契 +1 · 卡比兽野餐 +40 kg！", true);
-    showToast("🎉 湖畔全员野餐开始！全员默契 +1，卡比兽收获 +40 kg 美食！");
+    updatePicnicSessionCounters();
+  }
+
+  function interactWithPicnicMember(memberId) {
+    const member = getPicnicMember(memberId);
+    const idx = picnicActorTapIdx[member.id] || 0;
+    const line = member.lines[idx % member.lines.length];
+    picnicActorTapIdx[member.id] = idx + 1;
+
+    playFriendSfx(member.sfx);
+    setPicnicChatter(member.id, line);
+    animatePicnicCast("dance", member.id);
+
+    // Highlight hotspot briefly
+    const spot = document.querySelector(`.picnic-hotspot[data-picnic-actor="${member.id}"]`);
+    if (spot) {
+      spot.classList.add("is-active");
+      setTimeout(() => spot.classList.remove("is-active"), 1300);
+      const rect = spot.getBoundingClientRect();
+      picnicCanvasEngine.spawnTapSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, member.accent);
+    }
+
+    spawnPicnicStagePop(member.pos.x, Math.max(18, member.pos.y - 12), `${member.emoji} +1 💛`);
+
+    if (member.id === "poliwhirl") {
+      picnicCanvasEngine.spawnBubbles(10, window.innerWidth * 0.34, window.innerHeight * 0.55);
+    } else if (member.id === "pikachu") {
+      picnicCanvasEngine.spawnFireworkAt(window.innerWidth * 0.65, window.innerHeight * 0.28);
+    } else if (member.id === "blastoise") {
+      picnicCanvasEngine.triggerRainbow(3600);
+    } else if (member.id === "jigglypuff") {
+      picnicCanvasEngine.spawnMusicNotes(12);
+    } else if (member.id === "bulbasaur") {
+      picnicCanvasEngine.spawnPetalsAndBerries(18);
+    } else if (member.id === "slowpoke") {
+      picnicCanvasEngine.spawnZenWaves();
+    } else if (member.id === "snorlax") {
+      picnicCanvasEngine.spawnConfettiBurst(26);
+    }
+
+    if (member.id !== "snorlax") {
+      const friendObj = FRIENDS_DATA.find((f) => f.id === member.id);
+      if (friendObj) incrementFriendBond(friendObj, 1);
+    }
+
+    if (member.foodDelta > 0) {
+      picnicSessionKg += member.foodDelta;
+      spawnPicnicFlyingTreat(member.emoji === "🌊" ? "🍉" : member.emoji === "🌿" ? "🫐" : "🍎", member.pos.x, member.pos.y);
+    }
+
+    syncFriendInteractionWithSnorlax({
+      foodDelta: member.foodDelta || 0,
+      affectionDelta: 1,
+      snorlaxState: member.foodDelta > 0 ? "munching" : "happy",
+      snorlaxSpeech: `在全员湖畔野餐会上和${member.name}互动超开心！`,
+    });
+    if (picnicFxStatusText) {
+      picnicFxStatusText.textContent = `${member.emoji} ${member.name}在湖畔野餐中向你挥手互动！${
+        member.foodDelta > 0 ? ` (+${member.foodDelta} kg)` : ""
+      }`;
+    }
+    updatePicnicSessionCounters();
+  }
+
+  function startPicnicChatterAutoCycle() {
+    clearInterval(picnicChatterTimer);
+    picnicChatterTimer = setInterval(() => {
+      if (!isPicnicOpen || polaroidModal?.classList.contains("open")) return;
+      picnicChatterIdx = (picnicChatterIdx + 1) % PICNIC_CHATTER_SCRIPT.length;
+      const item = PICNIC_CHATTER_SCRIPT[picnicChatterIdx];
+      setPicnicChatter(item.speakerId, item.text);
+    }, 6800);
+  }
+
+  function populateSummonOrbit() {
+    if (!summonOrbitEl) return;
+    const radius = Math.min(182, Math.max(108, window.innerWidth * 0.28));
+    summonOrbitEl.innerHTML = FRIENDS_DATA.map((f, idx) => {
+      const angle = (Math.PI * 2 * idx) / FRIENDS_DATA.length - Math.PI / 2;
+      const toX = Math.round(Math.cos(angle) * radius);
+      const toY = Math.round(Math.sin(angle) * (radius * 0.72));
+      const fromX = Math.round(Math.cos(angle) * (radius * 2.8));
+      const fromY = Math.round(Math.sin(angle) * (radius * 2.4));
+      return `
+        <div
+          class="summon-orbit-item"
+          style="--from-x: ${fromX}px; --from-y: ${fromY}px; --to-x: ${toX}px; --to-y: ${toY}px; --delay: ${idx * 75}ms; --orbit-accent: ${f.accent};"
+        >
+          <img src="${f.avatar}" alt="${f.name}" width="72" height="72" />
+          <span class="summon-orbit-emoji">${f.emoji}</span>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function enterPicnicView({ pushHash = true, awardWelcome = true } = {}) {
+    if (!picnicViewEl) return;
+    isPicnicOpen = true;
+    document.body.classList.add("picnic-open");
+    picnicViewEl.classList.add("open");
+    picnicViewEl.setAttribute("aria-hidden", "false");
+    picnicViewEl.scrollTop = 0;
+
+    if (pushHash && window.location.hash !== "#picnic") {
+      try {
+        history.pushState({ view: "picnic" }, "", "#picnic");
+      } catch (_) {
+        window.location.hash = "#picnic";
+      }
+    }
+
+    if (awardWelcome) {
+      FRIENDS_DATA.forEach((f) => {
+        friendBonds[f.id] = (friendBonds[f.id] || 0) + 1;
+      });
+      saveFriendBonds();
+      syncFriendsRosterState();
+      renderActiveFriendDetails(getFriendById(activeFriendId));
+
+      // Also update #friends stage in background so returning feels cohesive
+      if (friendStatusTextEl) friendStatusTextEl.textContent = "🎉 全员刚刚结束了超快乐的湖畔大野餐！";
+      if (friendEmoteEl) friendEmoteEl.textContent = "🎉";
+      if (snorlaxCoopEmoteEl) snorlaxCoopEmoteEl.textContent = "🥳";
+      if (bridgeFxOrbEl) bridgeFxOrbEl.textContent = "🧺";
+      if (bridgeLabelEl) bridgeLabelEl.textContent = "野餐归来";
+      if (friendSpeakerEl) friendSpeakerEl.textContent = "湖畔全员";
+      if (friendLineEl) {
+        friendLineEl.textContent =
+          "水箭龟冰好了西瓜，妙蛙种子摘满树果，皮卡丘烤香了苹果，蚊香蛙吹起彩虹泡泡，胖丁开嗓，呆呆兽也带着微笑赴约啦！";
+      }
+      if (snorlaxReplyEl) {
+        snorlaxReplyEl.textContent =
+          "哇——谢谢大家！刚刚的全员湖畔野餐真是全世界最幸福的一天！(+40 kg)";
+      }
+      updateFriendSyncHint("🎉 全员野餐已集结 · 全员默契 +1 · 卡比兽 +40 kg！", true);
+
+      picnicSessionKg += 40;
+      syncFriendInteractionWithSnorlax({
+        foodDelta: 40,
+        affectionDelta: 3,
+        snorlaxState: "happy",
+        snorlaxSpeech: "全员湖畔野餐派对太快乐啦！谢谢水箭龟、蚊香蛙、皮卡丘和大家～(+40 kg)",
+      });
+    }
+
+    updateMeters();
+    updatePicnicSessionCounters();
+
+    picnicCanvasEngine.start();
+    // Grand welcome visual burst
+    setTimeout(() => {
+      if (!isPicnicOpen) return;
+      picnicCanvasEngine.triggerRainbow(4600);
+      picnicCanvasEngine.spawnConfettiBurst(52);
+      picnicCanvasEngine.spawnBubbles(16);
+      animatePicnicCast("dance");
+    }, 120);
+
+    picnicChatterIdx = 0;
+    setPicnicChatter(PICNIC_CHATTER_SCRIPT[0].speakerId, PICNIC_CHATTER_SCRIPT[0].text);
+    if (picnicFxStatusText) picnicFxStatusText.textContent = "🎉 全员已就座！红白格子野餐垫铺好啦 (+40 kg)";
+    if (picnicActiveFxTag) picnicActiveFxTag.textContent = "全员已到齐";
+    startPicnicChatterAutoCycle();
+
+    if (awardWelcome) {
+      showToast("🧺 欢迎来到全员湖畔野餐会！全员默契 +1，卡比兽收获 +40 kg 美食！");
+    }
+  }
+
+  function launchLakesidePicnic({ skipSummon = false, pushHash = true, awardWelcome = true } = {}) {
+    if (isSummoning) return;
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+    if (skipSummon || reducedMotion || !picnicSummonOverlay) {
+      enterPicnicView({ pushHash, awardWelcome });
+      return;
+    }
+
+    isSummoning = true;
+    playGrandSummonFanfareSfx();
+    populateSummonOrbit();
+
+    picnicSummonOverlay.classList.remove("exiting");
+    picnicSummonOverlay.classList.add("active");
+    picnicSummonOverlay.setAttribute("aria-hidden", "false");
+
+    const finishSummon = () => {
+      if (!isSummoning) return;
+      clearTimeout(summonFinishTimer);
+      isSummoning = false;
+      enterPicnicView({ pushHash, awardWelcome });
+      picnicSummonOverlay.classList.add("exiting");
+      setTimeout(() => {
+        picnicSummonOverlay.classList.remove("active", "exiting");
+        picnicSummonOverlay.setAttribute("aria-hidden", "true");
+      }, 460);
+    };
+
+    summonFinishTimer = setTimeout(finishSummon, 1450);
+    picnicSummonOverlay.onclick = finishSummon;
+  }
+
+  function closeLakesidePicnic({ targetHash = "#friends", updateUrl = true } = {}) {
+    if (!isPicnicOpen) return;
+    isPicnicOpen = false;
+    clearInterval(picnicChatterTimer);
+    closePolaroidModal();
+    picnicCanvasEngine.stop();
+
+    picnicViewEl?.classList.remove("open");
+    picnicViewEl?.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("picnic-open");
+
+    if (updateUrl && window.location.hash === "#picnic") {
+      try {
+        history.replaceState(null, "", targetHash);
+      } catch (_) {
+        window.location.hash = targetHash;
+      }
+    }
+
+    if (targetHash === "#playground") {
+      setTimeout(() => {
+        document.getElementById("playground")?.scrollIntoView({ behavior: "smooth", block: "center" });
+        spawnParticles(["🍉", "🍎", "🍙", "✨", "💛"], 10, 50, 44);
+        showToast("回到互动小屋啦！看看吃得圆滚滚的卡比兽吧 🫐");
+      }, 140);
+    } else if (targetHash === "#friends") {
+      friendsPartyBtn?.focus?.({ preventScroll: true });
+    }
+  }
+
+  /* Polaroid Souvenir Snapshot & PNG Export */
+  function formatTodayDot() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}.${m}.${day}`;
+  }
+
+  function openPolaroidSnapshot() {
+    if (!polaroidModal) return;
+    playCameraShutterSfx();
+
+    if (picnicCameraFlash) {
+      picnicCameraFlash.classList.remove("flash");
+      void picnicCameraFlash.offsetWidth;
+      picnicCameraFlash.classList.add("flash");
+    }
+
+    const isDusk = htmlEl.getAttribute("data-theme") === "dusk";
+    if (polaroidWeatherStamp) polaroidWeatherStamp.textContent = isDusk ? "🌙 晚风星夜" : "☀️ 晴空湖畔";
+    if (polaroidDateStamp) polaroidDateStamp.textContent = formatTodayDot();
+    if (polaroidSubCaption) {
+      polaroidSubCaption.textContent = `今日全员 7/7 相聚 · 卡比兽已享用 ${foodKg} kg 湖畔美食 · 亲密度 ❤️ ${affection}`;
+    }
+
+    setTimeout(() => {
+      polaroidModal.classList.add("open");
+      polaroidModal.setAttribute("aria-hidden", "false");
+    }, 170);
+  }
+
+  function closePolaroidModal() {
+    if (!polaroidModal) return;
+    polaroidModal.classList.remove("open");
+    polaroidModal.setAttribute("aria-hidden", "true");
+  }
+
+  function downloadPolaroidPng() {
+    const img = picnicPanoramaImg;
+    if (!img || !img.complete) {
+      showToast("插画仍在加载中，请稍候再试～");
+      return;
+    }
+    try {
+      const canvas = document.createElement("canvas");
+      const W = 1280;
+      const H = 940;
+      canvas.width = W;
+      canvas.height = H;
+      const c = canvas.getContext("2d");
+      if (!c) return;
+
+      // Polaroid cream card frame
+      c.fillStyle = "#fffdf7";
+      c.fillRect(0, 0, W, H);
+      c.strokeStyle = "#e6decb";
+      c.lineWidth = 4;
+      c.strokeRect(2, 2, W - 4, H - 4);
+
+      const pad = 44;
+      const photoW = W - pad * 2;
+      const photoH = Math.round((photoW * 9) / 16);
+
+      c.save();
+      c.beginPath();
+      c.roundRect ? c.roundRect(pad, pad, photoW, photoH, 18) : c.rect(pad, pad, photoW, photoH);
+      c.clip();
+      c.drawImage(img, pad, pad, photoW, photoH);
+
+      const isDusk = htmlEl.getAttribute("data-theme") === "dusk";
+      if (isDusk) {
+        const duskGrad = c.createLinearGradient(0, pad, 0, pad + photoH);
+        duskGrad.addColorStop(0, "rgba(28, 38, 76, 0.36)");
+        duskGrad.addColorStop(0.55, "rgba(182, 102, 114, 0.16)");
+        duskGrad.addColorStop(1, "rgba(18, 28, 48, 0.34)");
+        c.fillStyle = duskGrad;
+        c.fillRect(pad, pad, photoW, photoH);
+      }
+      c.restore();
+
+      // Corner stamps inside photo
+      const dateStr = formatTodayDot();
+      const weatherStr = isDusk ? "🌙 晚风星夜" : "☀️ 晴空湖畔";
+
+      c.font = '700 22px "Noto Sans SC", sans-serif';
+      c.fillStyle = "rgba(16, 35, 50, 0.74)";
+      c.beginPath();
+      c.roundRect ? c.roundRect(pad + 22, pad + photoH - 64, 174, 42, 21) : c.rect(pad + 22, pad + photoH - 64, 174, 42);
+      c.fill();
+      c.fillStyle = "#fffdf8";
+      c.textAlign = "left";
+      c.textBaseline = "middle";
+      c.fillText(weatherStr, pad + 40, pad + photoH - 42);
+
+      c.fillStyle = "rgba(16, 35, 50, 0.74)";
+      c.beginPath();
+      c.roundRect ? c.roundRect(pad + photoW - 186, pad + photoH - 64, 164, 42, 21) : c.rect(pad + photoW - 186, pad + photoH - 64, 164, 42);
+      c.fill();
+      c.font = '700 22px "JetBrains Mono", monospace';
+      c.fillStyle = "#ffe29a";
+      c.textAlign = "right";
+      c.fillText(dateStr, pad + photoW - 40, pad + photoH - 42);
+
+      // Polaroid Caption Area
+      c.textAlign = "center";
+      c.fillStyle = "#1a3748";
+      c.font = '800 34px "Fredoka", "Noto Sans SC", sans-serif';
+      c.fillText("卡比兽与湖畔挚友的慢游野餐纪念 ✨", W / 2, pad + photoH + 74);
+
+      c.fillStyle = "#527182";
+      c.font = '600 23px "Noto Sans SC", sans-serif';
+      c.fillText(
+        `今日全员 7/7 相聚 · 已享用 ${foodKg} kg 湖畔树果大餐 · 亲密度 ❤️ ${affection}`,
+        W / 2,
+        pad + photoH + 124
+      );
+
+      c.fillStyle = "#8da3b0";
+      c.font = '600 18px "JetBrains Mono", monospace';
+      c.fillText("IBLACKRABBIT.GITHUB.IO · SNORLAX #0143 LAKESIDE PICNIC", W / 2, H - 36);
+
+      const dataUrl = canvas.toDataURL("image/png");
+      const a = document.createElement("a");
+      a.href = dataUrl;
+      a.download = `snorlax-lakeside-picnic-${dateStr.replace(/\./g, "")}.png`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast("📸 拍立得纪念合影已保存到本地！");
+    } catch (_) {
+      showToast("📸 合影已就绪！在浏览器线上地址访问可一键导出 PNG 哦～");
+    }
+  }
+
+  // Bind Summon & Picnic Controls
+  friendsPartyBtn?.addEventListener("click", () => {
+    launchLakesidePicnic({ skipSummon: false, pushHash: true, awardWelcome: true });
   });
 
-  // Initialize Friends Module
+  document.getElementById("picnicBackBtn")?.addEventListener("click", () => {
+    closeLakesidePicnic({ targetHash: "#friends", updateUrl: true });
+  });
+
+  document.getElementById("picnicToPlaygroundBtn")?.addEventListener("click", () => {
+    closeLakesidePicnic({ targetHash: "#playground", updateUrl: true });
+  });
+
+  document.getElementById("picnicEncoreBtn")?.addEventListener("click", () => {
+    triggerPicnicSpecialFx("encore");
+    showToast("🎆 全员终极合奏绽放！全员默契 +1，卡比兽收获 +60 kg 美食！");
+  });
+
+  document.querySelectorAll("[data-picnic-fx]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const fxKey = btn.getAttribute("data-picnic-fx");
+      if (fxKey) triggerPicnicSpecialFx(fxKey);
+    });
+  });
+
+  document.querySelectorAll("[data-picnic-actor]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.getAttribute("data-picnic-actor");
+      if (id) interactWithPicnicMember(id);
+    });
+  });
+
+  document.querySelectorAll("[data-picnic-treat]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const kg = Number(btn.getAttribute("data-kg")) || 40;
+      const emoji = btn.getAttribute("data-emoji") || "🍉";
+      const label = btn.getAttribute("data-label") || "湖畔野餐美食";
+      const startX = emoji === "🍉" ? 18 : emoji === "🍎" ? 66 : 58;
+      const startY = 82;
+
+      playMunchSfx();
+      spawnPicnicFlyingTreat(emoji, startX, startY);
+      setTimeout(() => {
+        spawnPicnicStagePop(49, 44, `${emoji} +${kg} kg`);
+      }, 420);
+
+      picnicSessionKg += kg;
+      animatePicnicCast("dance", "snorlax");
+      setPicnicChatter("snorlax", `啊呜啊呜！${label}好香甜呀，全员野餐就是越吃越开心！(+${kg} kg)`);
+      if (picnicFxStatusText) {
+        picnicFxStatusText.textContent = `${emoji} 成功投喂卡比兽「${label}」(+${kg} kg)`;
+      }
+
+      syncFriendInteractionWithSnorlax({
+        foodDelta: kg,
+        affectionDelta: 1,
+        snorlaxState: "munching",
+        snorlaxSpeech: `在全员湖畔野餐上吃到了${label}！(+${kg} kg)`,
+      });
+      updatePicnicSessionCounters();
+    });
+  });
+
+  document.getElementById("picnicNextChatterBtn")?.addEventListener("click", () => {
+    picnicChatterIdx = (picnicChatterIdx + 1) % PICNIC_CHATTER_SCRIPT.length;
+    const item = PICNIC_CHATTER_SCRIPT[picnicChatterIdx];
+    playBoingSfx();
+    setPicnicChatter(item.speakerId, item.text);
+  });
+
+  document.getElementById("picnicPhotoBtn")?.addEventListener("click", openPolaroidSnapshot);
+  document.getElementById("picnicPhotoTopBtn")?.addEventListener("click", openPolaroidSnapshot);
+  document.getElementById("polaroidCloseBtn")?.addEventListener("click", closePolaroidModal);
+  document.getElementById("polaroidDownloadBtn")?.addEventListener("click", downloadPolaroidPng);
+
+  polaroidModal?.addEventListener("click", (e) => {
+    if (e.target === polaroidModal) closePolaroidModal();
+  });
+
+  // Interactive Bubble Popping & Tap Sparkles anywhere in Picnic View
+  picnicViewEl?.addEventListener("pointerdown", (e) => {
+    if (!isPicnicOpen || polaroidModal?.classList.contains("open")) return;
+    if (picnicCanvasEngine.tryPopBubbleAt(e.clientX, e.clientY)) {
+      picnicBubblePops += 1;
+      affection += 1;
+      playBubblePopSfx();
+      updateMeters();
+      updatePicnicSessionCounters();
+      return;
+    }
+    if (!e.target.closest("button, a")) {
+      picnicCanvasEngine.spawnTapSparkles(e.clientX, e.clientY);
+    }
+  });
+
+  // Keyboard Escape Support for Picnic & Polaroid Modal
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (polaroidModal?.classList.contains("open")) {
+      closePolaroidModal();
+    } else if (isPicnicOpen) {
+      closeLakesidePicnic({ targetHash: "#friends", updateUrl: true });
+    }
+  });
+
+  // URL Hash Routing Support (#picnic direct link & browser Back button)
+  window.addEventListener("hashchange", () => {
+    if (window.location.hash === "#picnic" && !isPicnicOpen) {
+      launchLakesidePicnic({ skipSummon: true, pushHash: false, awardWelcome: false });
+    } else if (window.location.hash !== "#picnic" && isPicnicOpen) {
+      closeLakesidePicnic({ targetHash: window.location.hash || "#friends", updateUrl: false });
+    }
+  });
+
+  // Initialize Friends Module & Picnic Cast
   renderFriendsRoster();
   selectFriend(FRIENDS_DATA[0].id, false);
+  renderPicnicCastStrip();
+  updateMeters();
+  updatePicnicSessionCounters();
+
+  if (window.location.hash === "#picnic") {
+    launchLakesidePicnic({ skipSummon: true, pushHash: false, awardWelcome: false });
+  }
 
   /* ------------------------------------------------------------------------
      Section 4: Pokédex Interactive Abilities, Stats, Evolutions & Trivia
