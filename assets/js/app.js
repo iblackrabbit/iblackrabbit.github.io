@@ -598,21 +598,125 @@
     },
   };
 
+  const EVO_ORDER = ["munchlax", "snorlax", "gmax"];
+
   const EVOLUTIONS = {
     munchlax: {
+      id: "munchlax",
+      kind: "baby",
       title: "小卡比兽 · #0446",
+      name: "小卡比兽",
+      subnames: "Munchlax · ゴンベ · Gonbe",
+      dex: "NATIONAL DEX #0446",
+      stageBadge: "STAGE 01 · #0446",
+      figureBadge: "形态图例 · #0446",
+      gen: "第四世代 · 神奥",
+      category: "大胃王宝可梦",
       method: "初始形态 · 大胃王宝可梦",
-      desc: "身高 0.6 m，体重 105.0 kg。喜欢把食物藏在长长的体毛里，但常常自己忘掉藏在哪里。每天至少要吃掉和自己体重一样多的食物，与训练家亲密度足够高后就会进化成卡比兽。",
+      image: "assets/images/evo-munchlax.jpg",
+      imageAlt: "小卡比兽在湖畔草地抱着红苹果与橙橙果的形态图例",
+      height: "0.6 m",
+      weight: "105.0 kg",
+      scalePct: 16,
+      scaleLabel: "0.6 m · 小巧团子",
+      quickSpecs: ["📏 身高 0.6 m", "⚖️ 体重 105.0 kg", "🍎 日食量 = 自身体重"],
+      condition: "卡比兽携带「满腹薰香」培育孵化；亲密度达标后升级进化为卡比兽",
+      specs: [
+        { label: "身高 Height", value: "0.6 m" },
+        { label: "体重 Weight", value: "105.0 kg" },
+        { label: "每日食量", value: "105+ kg" },
+        { label: "代表特性", value: "捡拾 / 厚脂肪" },
+      ],
+      bstLabel: "总和 BST 390",
+      stats: [
+        { name: "HP 体力", val: 135, width: 78, tone: "high" },
+        { name: "攻击 ATK", val: 85, width: 56, tone: "strong" },
+        { name: "防御 DEF", val: 40, width: 30, tone: "mid" },
+        { name: "特攻 SPA", val: 40, width: 30, tone: "mid" },
+        { name: "特防 SPD", val: 85, width: 56, tone: "strong" },
+        { name: "速度 SPE", val: 5, width: 8, tone: "slow" },
+      ],
+      desc: "喜欢把食物藏在长长的体毛里，但常常自己忘掉藏在哪里。每天至少要吃掉和自己体重一样多的食物，几乎不咀嚼就会一口吞下，与训练家亲密度足够高后就会进化成卡比兽。",
+      fieldNote:
+        "🌿 湖畔观察笔记：小卡比兽在三叶草草地小跑时，毛茸茸的怀里偶尔会咕噜噜滚出昨天藏起来却忘了吃的脆苹果，连路过的皮卡丘都会笑着帮它捡回来。",
     },
     snorlax: {
+      id: "snorlax",
+      kind: "classic",
       title: "卡比兽 · #0143",
+      name: "卡比兽",
+      subnames: "Snorlax · カビゴン · Kabigon",
+      dex: "NATIONAL DEX #0143",
+      stageBadge: "STAGE 02 · #0143",
+      figureBadge: "形态图例 · #0143",
+      gen: "第一世代 · 关都",
+      category: "瞌睡宝可梦",
       method: "亲密度进化 · 瞌睡宝可梦",
-      desc: "身高 2.1 m，体重 460.0 kg。只要一天不吃够 400 公斤食物就不会满足；吃饱之后立刻进入梦乡。平时温顺懒散，骑着小红车在湖边慢慢悠悠晃荡也是它的拿手好戏。",
+      image: "assets/images/evo-snorlax.jpg",
+      imageAlt: "卡比兽坐在阳光湖畔草地挥手微笑的经典形态图例",
+      height: "2.1 m",
+      weight: "460.0 kg",
+      scalePct: 44,
+      scaleLabel: "2.1 m · 圆滚滚巨人",
+      quickSpecs: ["📏 身高 2.1 m", "⚖️ 体重 460.0 kg", "🍽️ 日食量 400+ kg"],
+      condition: "由小卡比兽通过高亲密度升级进化而成（亲密度达标即进化）",
+      specs: [
+        { label: "身高 Height", value: "2.1 m" },
+        { label: "体重 Weight", value: "460.0 kg" },
+        { label: "每日食量", value: "400+ kg" },
+        { label: "代表特性", value: "免疫 / 厚脂肪" },
+      ],
+      bstLabel: "总和 BST 540",
+      stats: [
+        { name: "HP 体力", val: 160, width: 92, tone: "high" },
+        { name: "攻击 ATK", val: 110, width: 72, tone: "strong" },
+        { name: "防御 DEF", val: 65, width: 46, tone: "mid" },
+        { name: "特攻 SPA", val: 65, width: 46, tone: "mid" },
+        { name: "特防 SPD", val: 110, width: 72, tone: "strong" },
+        { name: "速度 SPE", val: 30, width: 22, tone: "slow" },
+      ],
+      desc: "只要一天不吃够 400 公斤食物就不会满足；吃饱之后立刻进入梦乡。拥有连发霉树果也能安心消化的强健肠胃，平时温顺懒散，骑着小红车在湖边慢慢悠悠晃荡也是它的拿手好戏。",
+      fieldNote:
+        "🚲 湖畔观察笔记：平时不管怎么推都纹丝不动，只有吹响「宝可梦之笛」或者端出刚烤好的树果饭团时，才会慢悠悠睁开眯眯眼向你招手。",
     },
     gmax: {
+      id: "gmax",
+      kind: "gmax",
       title: "超极巨化卡比兽 · Gigantamax",
+      name: "超极巨卡比兽",
+      subnames: "Gigantamax Snorlax · キョダイマックス カビゴン",
+      dex: "GALAR G-MAX · #0143",
+      stageBadge: "SPECIAL · G-MAX",
+      figureBadge: "形态图例 · G-MAX",
+      gen: "第八世代 · 伽勒尔",
+      category: "移动生态山丘",
       method: "超极巨化形态 · 身高 35.0 m+",
-      desc: "仰面躺着就能化身一座长满参天大树与小草的移动生态山丘！连肚皮上的树果种子都跟着超极巨化能量一起发芽成长，宛如一座会呼吸的绿色孤岛。",
+      image: "assets/images/evo-gmax.jpg",
+      imageAlt: "超极巨卡比兽仰卧化作长满果树与草地山丘的特别形态图例",
+      height: "35.0 m+",
+      weight: "???.? kg",
+      scalePct: 100,
+      scaleLabel: "35.0 m+ · 移动山丘",
+      quickSpecs: ["📏 身高 35.0 m+", "🌳 肚皮自带果树生态", "✨ 专属：超极巨资源再生"],
+      condition: "拥有超极巨化因子的卡比兽，在伽勒尔能量点通过极巨腕带触发（持续 3 回合）",
+      specs: [
+        { label: "身高 Height", value: "35.0 m+" },
+        { label: "体重 Weight", value: "???.? kg" },
+        { label: "专属招式", value: "超极巨资源再生" },
+        { label: "极巨体力", value: "HP 最高 ×2" },
+      ],
+      bstLabel: "极巨形态 · HP 翻倍",
+      stats: [
+        { name: "HP 极巨", val: "×2", width: 100, tone: "high" },
+        { name: "攻击 ATK", val: 110, width: 72, tone: "strong" },
+        { name: "防御 DEF", val: 65, width: 46, tone: "mid" },
+        { name: "特攻 SPA", val: 65, width: 46, tone: "mid" },
+        { name: "特防 SPD", val: 110, width: 72, tone: "strong" },
+        { name: "速度 SPE", val: 30, width: 22, tone: "slow" },
+      ],
+      desc: "仰面躺着就能化身一座长满参天大树与青草的移动生态山丘！粘在肚皮上的树果种子与小石子跟着超极巨化能量一同爆发成长，施展专属招式「超极巨资源再生」时还能高概率回收全队吃掉的树果。",
+      fieldNote:
+        "☁️ 湖畔观察笔记：虽然巨大得宛如一座生机勃勃的绿色孤岛，但超极巨化后它依然懒得挪动半步——小鸟、蝴蝶和树果全都安心地栖息在它温暖的圆肚皮山坡上。",
     },
   };
 
@@ -1876,23 +1980,252 @@
     });
   });
 
+  // Evolution Form Switcher, Figure Showcase & Full Dossier Modal
+  const evoCardEl = document.getElementById("evoCard");
   const evoDetailEl = document.getElementById("evoDetail");
+  const evoFigureBtn = document.getElementById("evoFigureBtn");
+  const evoFigureImgEl = document.getElementById("evoFigureImg");
+  const evoFigureBadgeEl = document.getElementById("evoFigureBadge");
+  const evoDetailTitleEl = document.getElementById("evoDetailTitle");
+  const evoDetailMethodEl = document.getElementById("evoDetailMethod");
+  const evoQuickSpecsEl = document.getElementById("evoQuickSpecs");
+  const evoDetailDescEl = document.getElementById("evoDetailDesc");
+  const openEvoArchiveBtn = document.getElementById("openEvoArchiveBtn");
+
+  const evoArchiveModal = document.getElementById("evoArchiveModal");
+  const evoModalDialog = document.getElementById("evoModalDialog");
+  const evoModalCloseBtn = document.getElementById("evoModalClose");
+  const evoModalImgEl = document.getElementById("evoModalImg");
+  const evoModalStageBadgeEl = document.getElementById("evoModalStageBadge");
+  const evoModalScaleNoteEl = document.getElementById("evoModalScaleNote");
+  const evoModalScaleBarsEl = document.getElementById("evoModalScaleBars");
+  const evoModalDexEl = document.getElementById("evoModalDex");
+  const evoModalGenEl = document.getElementById("evoModalGen");
+  const evoModalCategoryEl = document.getElementById("evoModalCategory");
+  const evoModalTitleEl = document.getElementById("evoModalTitle");
+  const evoModalSubnamesEl = document.getElementById("evoModalSubnames");
+  const evoModalConditionEl = document.getElementById("evoModalCondition");
+  const evoModalSpecsEl = document.getElementById("evoModalSpecs");
+  const evoModalBstEl = document.getElementById("evoModalBst");
+  const evoModalStatsEl = document.getElementById("evoModalStats");
+  const evoModalDescEl = document.getElementById("evoModalDesc");
+  const evoModalFieldNoteEl = document.getElementById("evoModalFieldNote");
+  const evoModalPrevBtn = document.getElementById("evoModalPrev");
+  const evoModalNextBtn = document.getElementById("evoModalNext");
+
+  let activeEvoKey = "snorlax";
+  let lastEvoModalOpener = null;
+
+  function renderEvoArchiveModal(key) {
+    const info = EVOLUTIONS[key];
+    if (!info) return;
+
+    if (evoModalDialog) evoModalDialog.setAttribute("data-evo", key);
+
+    document.querySelectorAll("[data-evo-modal-tab]").forEach((tab) => {
+      const isMatch = tab.getAttribute("data-evo-modal-tab") === key;
+      tab.classList.toggle("active", isMatch);
+      tab.setAttribute("aria-selected", String(isMatch));
+    });
+
+    if (evoModalImgEl) {
+      evoModalImgEl.src = info.image;
+      evoModalImgEl.alt = info.imageAlt;
+    }
+    if (evoModalStageBadgeEl) evoModalStageBadgeEl.textContent = info.stageBadge;
+    if (evoModalScaleNoteEl) evoModalScaleNoteEl.textContent = `当前：${info.height}`;
+    if (evoModalDexEl) evoModalDexEl.textContent = info.dex;
+    if (evoModalGenEl) evoModalGenEl.textContent = info.gen;
+    if (evoModalCategoryEl) evoModalCategoryEl.textContent = info.category;
+    if (evoModalTitleEl) evoModalTitleEl.textContent = info.name;
+    if (evoModalSubnamesEl) evoModalSubnamesEl.textContent = info.subnames;
+    if (evoModalConditionEl) evoModalConditionEl.textContent = info.condition;
+    if (evoModalBstEl) evoModalBstEl.textContent = info.bstLabel;
+    if (evoModalDescEl) evoModalDescEl.textContent = info.desc;
+    if (evoModalFieldNoteEl) evoModalFieldNoteEl.textContent = info.fieldNote;
+
+    if (evoModalScaleBarsEl) {
+      evoModalScaleBarsEl.innerHTML = EVO_ORDER.map((id) => {
+        const item = EVOLUTIONS[id];
+        const isCurrent = id === key;
+        return `
+          <button
+            type="button"
+            class="evo-scale-row is-${item.kind} ${isCurrent ? "is-active" : ""}"
+            data-scale-evo="${id}"
+            aria-label="切换查看${item.name}档案"
+          >
+            <span class="evo-scale-name">${item.name}</span>
+            <span class="evo-scale-track" aria-hidden="true">
+              <span class="evo-scale-fill" style="width: ${item.scalePct}%"></span>
+            </span>
+            <span class="evo-scale-val">${item.height}</span>
+          </button>
+        `;
+      }).join("");
+
+      evoModalScaleBarsEl.querySelectorAll("[data-scale-evo]").forEach((rowBtn) => {
+        rowBtn.addEventListener("click", () => {
+          const nextKey = rowBtn.getAttribute("data-scale-evo");
+          if (nextKey) selectEvolution(nextKey, { playSfx: true });
+        });
+      });
+    }
+
+    if (evoModalSpecsEl) {
+      evoModalSpecsEl.innerHTML = info.specs
+        .map(
+          (spec) => `
+          <div class="evo-modal-spec-item">
+            <span>${spec.label}</span>
+            <strong>${spec.value}</strong>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    if (evoModalStatsEl) {
+      evoModalStatsEl.innerHTML = info.stats
+        .map(
+          (stat) => `
+          <div class="evo-modal-stat-row">
+            <span class="evo-modal-stat-name">${stat.name}</span>
+            <span class="evo-modal-stat-val">${stat.val}</span>
+            <div class="stat-track">
+              <div class="stat-bar ${stat.tone}" data-modal-stat-width="${stat.width}"></div>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      requestAnimationFrame(() => {
+        evoModalStatsEl.querySelectorAll("[data-modal-stat-width]").forEach((bar) => {
+          bar.style.width = `${bar.getAttribute("data-modal-stat-width")}%`;
+        });
+      });
+    }
+  }
+
+  function selectEvolution(key, { playSfx = false, animate = true } = {}) {
+    const info = EVOLUTIONS[key];
+    if (!info) return;
+    activeEvoKey = key;
+
+    if (evoCardEl) evoCardEl.setAttribute("data-active-evo", key);
+
+    document.querySelectorAll("[data-evo]").forEach((b) => {
+      const isMatch = b.getAttribute("data-evo") === key;
+      b.classList.toggle("active", isMatch);
+      b.setAttribute("aria-pressed", String(isMatch));
+      b.setAttribute("aria-selected", String(isMatch));
+    });
+
+    document.querySelectorAll("[data-legend-evo]").forEach((item) => {
+      item.classList.toggle("is-active", item.getAttribute("data-legend-evo") === key);
+    });
+
+    if (evoFigureImgEl) {
+      evoFigureImgEl.src = info.image;
+      evoFigureImgEl.alt = info.imageAlt;
+    }
+    if (evoFigureBadgeEl) evoFigureBadgeEl.textContent = info.figureBadge;
+    if (evoDetailTitleEl) evoDetailTitleEl.textContent = info.title;
+    if (evoDetailMethodEl) evoDetailMethodEl.textContent = info.method;
+    if (evoDetailDescEl) evoDetailDescEl.textContent = info.desc;
+
+    if (evoQuickSpecsEl) {
+      evoQuickSpecsEl.innerHTML = info.quickSpecs
+        .map((chip) => `<span class="evo-spec-chip">${chip}</span>`)
+        .join("");
+    }
+
+    if (animate && evoDetailEl) {
+      evoDetailEl.classList.remove("is-switching");
+      void evoDetailEl.offsetWidth;
+      evoDetailEl.classList.add("is-switching");
+    }
+
+    if (evoArchiveModal?.classList.contains("open")) {
+      renderEvoArchiveModal(key);
+    }
+
+    if (playSfx) {
+      playZenBellSfx();
+    }
+  }
+
+  function openEvoArchiveModal(key = activeEvoKey, opener = null) {
+    if (!evoArchiveModal) return;
+    lastEvoModalOpener = opener || document.activeElement;
+    selectEvolution(key, { playSfx: false, animate: false });
+    renderEvoArchiveModal(key);
+    evoArchiveModal.classList.add("open");
+    evoArchiveModal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    playZenBellSfx();
+    setTimeout(() => {
+      evoModalCloseBtn?.focus();
+    }, 60);
+  }
+
+  function closeEvoArchiveModal() {
+    if (!evoArchiveModal || !evoArchiveModal.classList.contains("open")) return;
+    evoArchiveModal.classList.remove("open");
+    evoArchiveModal.setAttribute("aria-hidden", "true");
+    if (!document.getElementById("lightbox")?.classList.contains("open")) {
+      document.body.style.overflow = "";
+    }
+    if (lastEvoModalOpener && typeof lastEvoModalOpener.focus === "function") {
+      lastEvoModalOpener.focus();
+    }
+  }
+
+  function stepEvolution(delta) {
+    const idx = EVO_ORDER.indexOf(activeEvoKey);
+    const nextIdx = (idx + delta + EVO_ORDER.length) % EVO_ORDER.length;
+    selectEvolution(EVO_ORDER[nextIdx], { playSfx: true });
+  }
+
   document.querySelectorAll("[data-evo]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const key = btn.getAttribute("data-evo");
-      const info = EVOLUTIONS[key];
-      if (!info) return;
-      document.querySelectorAll("[data-evo]").forEach((b) => {
-        b.classList.remove("active");
-        b.setAttribute("aria-pressed", "false");
-      });
-      btn.classList.add("active");
-      btn.setAttribute("aria-pressed", "true");
-      if (evoDetailEl) {
-        evoDetailEl.innerHTML = `<strong>${info.title} · ${info.method}</strong><br>${info.desc}`;
-      }
+      if (key) selectEvolution(key, { playSfx: true });
     });
   });
+
+  document.querySelectorAll("[data-evo-modal-tab]").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const key = tab.getAttribute("data-evo-modal-tab");
+      if (key) selectEvolution(key, { playSfx: true });
+    });
+  });
+
+  openEvoArchiveBtn?.addEventListener("click", () => {
+    openEvoArchiveModal(activeEvoKey, openEvoArchiveBtn);
+  });
+
+  evoFigureBtn?.addEventListener("click", () => {
+    openEvoArchiveModal(activeEvoKey, evoFigureBtn);
+  });
+
+  evoModalCloseBtn?.addEventListener("click", closeEvoArchiveModal);
+  evoModalPrevBtn?.addEventListener("click", () => stepEvolution(-1));
+  evoModalNextBtn?.addEventListener("click", () => stepEvolution(1));
+
+  evoArchiveModal?.addEventListener("click", (e) => {
+    if (e.target === evoArchiveModal) closeEvoArchiveModal();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (!evoArchiveModal?.classList.contains("open")) return;
+    if (e.key === "Escape") closeEvoArchiveModal();
+    if (e.key === "ArrowLeft") stepEvolution(-1);
+    if (e.key === "ArrowRight") stepEvolution(1);
+  });
+
+  selectEvolution("snorlax", { playSfx: false, animate: false });
 
   // Trivia Deck
   let triviaIndex = 0;
@@ -1987,7 +2320,9 @@
     if (!lightbox) return;
     lightbox.classList.remove("open");
     lightbox.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
+    if (!evoArchiveModal?.classList.contains("open")) {
+      document.body.style.overflow = "";
+    }
   }
 
   document.querySelectorAll("[data-gallery-idx]").forEach((card) => {

@@ -815,35 +815,155 @@
           </article>
 
           <!-- Card C: Evolution & Forms -->
-          <article class="bento-card bento-evo reveal">
+          <article class="bento-card bento-evo reveal" id="evoCard" data-active-evo="snorlax">
             <div class="card-head-row">
               <h3 class="card-title">进化脉络与特别形态</h3>
-              <span class="pill-tag">点击查看档案</span>
-            </div>
-
-            <div class="evo-stages">
-              <button type="button" class="evo-btn" data-evo="munchlax" aria-pressed="false">
-                <span class="evo-step">STAGE 01 · #0446</span>
-                <strong>小卡比兽</strong>
-                <span>亲密度进化前</span>
-              </button>
-
-              <button type="button" class="evo-btn active" data-evo="snorlax" aria-pressed="true">
-                <span class="evo-step">STAGE 02 · #0143</span>
-                <strong>卡比兽</strong>
-                <span>经典瞌睡形态</span>
-              </button>
-
-              <button type="button" class="evo-btn" data-evo="gmax" aria-pressed="false">
-                <span class="evo-step">SPECIAL · G-MAX</span>
-                <strong>超极巨卡比兽</strong>
-                <span>移动森林山丘</span>
+              <button
+                type="button"
+                class="pill-tag evo-archive-trigger"
+                id="openEvoArchiveBtn"
+                aria-haspopup="dialog"
+                aria-controls="evoArchiveModal"
+              >
+                <span aria-hidden="true">📖</span>
+                <span>点击查看档案</span>
+                <span class="trigger-arrow" aria-hidden="true">↗</span>
               </button>
             </div>
 
-            <div class="evo-detail-box" id="evoDetail">
-              <strong>卡比兽 · #0143 · 亲密度进化 · 瞌睡宝可梦</strong><br />
-              身高 2.1 m，体重 460.0 kg。只要一天不吃够 400 公斤食物就不会满足；吃饱之后立刻进入梦乡。平时温顺懒散，骑着小红车在湖边慢慢悠悠晃荡也是它的拿手好戏。
+            <!-- Visual Evolution Legend -->
+            <div class="evo-legend-bar" aria-label="进化与特别形态图例说明">
+              <span class="evo-legend-item is-baby" data-legend-evo="munchlax">
+                <span class="evo-legend-dot" aria-hidden="true"></span>
+                <span>初始形态 · 幼年期</span>
+              </span>
+              <span class="evo-legend-arrow" aria-hidden="true">→</span>
+              <span class="evo-legend-item is-classic is-active" data-legend-evo="snorlax">
+                <span class="evo-legend-dot" aria-hidden="true"></span>
+                <span>亲密度进化 · 经典形态</span>
+              </span>
+              <span class="evo-legend-arrow" aria-hidden="true">→</span>
+              <span class="evo-legend-item is-gmax" data-legend-evo="gmax">
+                <span class="evo-legend-dot" aria-hidden="true"></span>
+                <span>特殊形态 · 超极巨化</span>
+              </span>
+            </div>
+
+            <!-- Stage Selector Buttons with Form Thumbnails -->
+            <div class="evo-stages" role="tablist" aria-label="切换卡比兽进化与特别形态">
+              <button
+                type="button"
+                class="evo-btn is-baby"
+                role="tab"
+                data-evo="munchlax"
+                aria-selected="false"
+                aria-pressed="false"
+              >
+                <span class="evo-btn-top">
+                  <span class="evo-thumb">
+                    <img
+                      src="assets/images/evo-munchlax.jpg"
+                      alt="小卡比兽图例缩略图"
+                      width="120"
+                      height="120"
+                      loading="lazy"
+                    />
+                  </span>
+                  <span class="evo-step">STAGE 01<br />#0446</span>
+                </span>
+                <span class="evo-btn-text">
+                  <strong>小卡比兽</strong>
+                  <span class="evo-sub">亲密度进化前</span>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                class="evo-btn is-classic active"
+                role="tab"
+                data-evo="snorlax"
+                aria-selected="true"
+                aria-pressed="true"
+              >
+                <span class="evo-btn-top">
+                  <span class="evo-thumb">
+                    <img
+                      src="assets/images/evo-snorlax.jpg"
+                      alt="卡比兽图例缩略图"
+                      width="120"
+                      height="120"
+                      loading="lazy"
+                    />
+                  </span>
+                  <span class="evo-step">STAGE 02<br />#0143</span>
+                </span>
+                <span class="evo-btn-text">
+                  <strong>卡比兽</strong>
+                  <span class="evo-sub">经典瞌睡形态</span>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                class="evo-btn is-gmax"
+                role="tab"
+                data-evo="gmax"
+                aria-selected="false"
+                aria-pressed="false"
+              >
+                <span class="evo-btn-top">
+                  <span class="evo-thumb">
+                    <img
+                      src="assets/images/evo-gmax.jpg"
+                      alt="超极巨卡比兽图例缩略图"
+                      width="120"
+                      height="120"
+                      loading="lazy"
+                    />
+                  </span>
+                  <span class="evo-step">SPECIAL<br />G-MAX</span>
+                </span>
+                <span class="evo-btn-text">
+                  <strong>超极巨卡比兽</strong>
+                  <span class="evo-sub">移动森林山丘</span>
+                </span>
+              </button>
+            </div>
+
+            <!-- Active Form Showcase Figure & Summary -->
+            <div class="evo-detail-box" id="evoDetail" aria-live="polite">
+              <button
+                type="button"
+                class="evo-figure-card"
+                id="evoFigureBtn"
+                aria-label="放大查看当前形态完整档案与高清图例"
+              >
+                <img
+                  id="evoFigureImg"
+                  src="assets/images/evo-snorlax.jpg"
+                  alt="卡比兽经典瞌睡形态插画图例"
+                  width="512"
+                  height="512"
+                  loading="lazy"
+                />
+                <span class="evo-figure-badge" id="evoFigureBadge">形态图例 · #0143</span>
+                <span class="evo-figure-zoom" aria-hidden="true">⤢</span>
+              </button>
+
+              <div class="evo-detail-content">
+                <div class="evo-detail-head">
+                  <strong class="evo-detail-title" id="evoDetailTitle">卡比兽 · #0143</strong>
+                  <span class="evo-detail-method" id="evoDetailMethod">亲密度进化 · 瞌睡宝可梦</span>
+                </div>
+                <div class="evo-quick-specs" id="evoQuickSpecs">
+                  <span class="evo-spec-chip">📏 身高 2.1 m</span>
+                  <span class="evo-spec-chip">⚖️ 体重 460.0 kg</span>
+                  <span class="evo-spec-chip">🍽️ 日食量 400+ kg</span>
+                </div>
+                <p class="evo-detail-desc" id="evoDetailDesc">
+                  只要一天不吃够 400 公斤食物就不会满足；吃饱之后立刻进入梦乡。平时温顺懒散，骑着小红车在湖边慢慢悠悠晃荡也是它的拿手好戏。
+                </p>
+              </div>
             </div>
           </article>
 
@@ -1035,6 +1155,101 @@
         <div class="lightbox-nav">
           <button type="button" class="pill-btn" id="lightboxPrev" aria-label="上一张">← 上一张</button>
           <button type="button" class="pill-btn" id="lightboxNext" aria-label="下一张">下一张 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Evolution Form Dossier Modal -->
+  <div
+    class="evo-modal"
+    id="evoArchiveModal"
+    aria-hidden="true"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="evoModalTitle"
+  >
+    <div class="evo-modal-dialog" id="evoModalDialog" data-evo="snorlax">
+      <div class="evo-modal-topbar">
+        <div class="evo-modal-tabs" role="tablist" aria-label="在档案中切换形态">
+          <button type="button" class="evo-modal-tab" role="tab" data-evo-modal-tab="munchlax" aria-selected="false">
+            <span class="evo-legend-dot is-baby" aria-hidden="true"></span>
+            <span>小卡比兽 #0446</span>
+          </button>
+          <button type="button" class="evo-modal-tab active" role="tab" data-evo-modal-tab="snorlax" aria-selected="true">
+            <span class="evo-legend-dot is-classic" aria-hidden="true"></span>
+            <span>卡比兽 #0143</span>
+          </button>
+          <button type="button" class="evo-modal-tab" role="tab" data-evo-modal-tab="gmax" aria-selected="false">
+            <span class="evo-legend-dot is-gmax" aria-hidden="true"></span>
+            <span>超极巨卡比兽</span>
+          </button>
+        </div>
+        <button type="button" class="evo-modal-close" id="evoModalClose" aria-label="关闭形态档案">✕</button>
+      </div>
+
+      <div class="evo-modal-body">
+        <!-- Left Column: High-Res Form Illustration + Height Comparison Legend -->
+        <div class="evo-modal-visual">
+          <div class="evo-modal-figure">
+            <img
+              id="evoModalImg"
+              src="assets/images/evo-snorlax.jpg"
+              alt="卡比兽高清形态图例"
+              width="1024"
+              height="1024"
+            />
+            <span class="evo-modal-stage-badge" id="evoModalStageBadge">STAGE 02 · #0143</span>
+          </div>
+
+          <div class="evo-scale-legend" aria-label="三形态体型高度对照图例">
+            <div class="evo-scale-head">
+              <span>📐 形态体型高度图例</span>
+              <span class="evo-scale-highlight" id="evoModalScaleNote">当前：2.1 m</span>
+            </div>
+            <div class="evo-scale-bars" id="evoModalScaleBars"></div>
+          </div>
+        </div>
+
+        <!-- Right Column: Complete Pokédex Archive Details -->
+        <div class="evo-modal-info">
+          <div class="evo-modal-kicker-row">
+            <span class="dex-number" id="evoModalDex">NATIONAL DEX #0143</span>
+            <span class="pill-tag" id="evoModalGen">第一世代 · 关都</span>
+            <span class="pill-tag category-tag" id="evoModalCategory">瞌睡宝可梦</span>
+          </div>
+
+          <h3 class="evo-modal-title" id="evoModalTitle">卡比兽</h3>
+          <p class="evo-modal-subnames" id="evoModalSubnames">Snorlax · カビゴン · Kabigon</p>
+
+          <div class="evo-modal-condition">
+            <span class="condition-label">进化 / 形态触发</span>
+            <strong id="evoModalCondition">由小卡比兽亲密度达标后升级进化</strong>
+          </div>
+
+          <div class="evo-modal-specs" id="evoModalSpecs"></div>
+
+          <div class="evo-modal-section">
+            <div class="evo-modal-sec-head">
+              <h4>形态种族值与能力</h4>
+              <span class="bst-badge" id="evoModalBst">总和 BST 540</span>
+            </div>
+            <div class="evo-modal-stats" id="evoModalStats"></div>
+          </div>
+
+          <div class="evo-modal-section">
+            <h4>图鉴档案与湖畔笔记</h4>
+            <p class="evo-modal-desc" id="evoModalDesc"></p>
+            <div class="evo-modal-fieldnote" id="evoModalFieldNote"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="evo-modal-footer">
+        <span class="evo-modal-hint">💡 键盘 ← / → 可切换形态，Esc 关闭档案</span>
+        <div class="lightbox-nav">
+          <button type="button" class="pill-btn" id="evoModalPrev" aria-label="查看上一形态">← 上一形态</button>
+          <button type="button" class="pill-btn" id="evoModalNext" aria-label="查看下一形态">下一形态 →</button>
         </div>
       </div>
     </div>
