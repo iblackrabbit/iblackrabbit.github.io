@@ -153,6 +153,10 @@ a {
   text-decoration: none;
 }
 
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
 :focus-visible {
   outline: 3px solid var(--flute-gold);
   outline-offset: 3px;
@@ -783,6 +787,8 @@ a {
   place-items: center;
   margin-top: 0.4rem;
   user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .snorlax-svg {
@@ -790,12 +796,24 @@ a {
   height: auto;
   overflow: visible;
   cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
   filter: drop-shadow(0 18px 24px rgba(24, 58, 76, 0.16));
-  transition: transform 0.25s ease;
+  transition: transform 0.25s ease, filter 0.25s ease;
 }
 
 .snorlax-svg:hover {
   transform: scale(1.015);
+}
+
+.snorlax-svg:focus {
+  outline: none;
+}
+
+.snorlax-svg:focus-visible {
+  outline: none;
+  filter: drop-shadow(0 0 14px rgba(233, 169, 50, 0.72))
+    drop-shadow(0 18px 24px rgba(24, 58, 76, 0.16));
 }
 
 /* Interactive Snorlax SVG Animations */
