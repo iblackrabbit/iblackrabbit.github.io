@@ -581,6 +581,100 @@
         },
       ],
     },
+    {
+      id: "wailmer",
+      dex: "NO. 0320",
+      name: "吼吼鲸",
+      subnames: "Wailmer · ホエルコ",
+      type: "water",
+      typeLabel: "属性 · 水",
+      role: "湖心弹跳大水球",
+      emoji: "🐳",
+      accent: "#1f9bc8",
+      soft: "rgba(31, 155, 200, 0.15)",
+      ring: "rgba(31, 155, 200, 0.25)",
+      avatar: "assets/images/friend-wailmer.jpg",
+      bio: "圆滚滚得像一颗超大号海蓝沙滩球！每天在湖心畅饮清甜湖水后就会蹦跳到草地边，从眼上方的喷水孔喷出带着阳光彩虹的清凉水柱，和卡比兽堪称湖畔「双圆球」黄金搭档。",
+      greetFriend: "吼呜——！卡比兽，今天的湖水凉丝丝的超舒服，要不要一起在湖心当漂浮大圆球呀？",
+      greetSnorlax: "哇是吼吼鲸！你笑起来白白的牙齿好治愈呀，快帮我喷一场清凉小喷泉吧～",
+      tapLines: [
+        {
+          friend: "吼呜♪ 喝饱湖水之后身体会变得超级有弹性——咚！咚！像沙滩球一样弹来弹去超好玩！",
+          snorlax: "嘿嘿，我的圆肚皮也超有弹性，咱们俩碰碰肚皮一定能弹起彩虹！",
+        },
+        {
+          friend: "听说你每天要吃 400 公斤树果？我每天也要喝掉好多湖水呢，大胃王之间最有默契啦！",
+          snorlax: "同道中人握手！等会儿野餐我分你一半最甜的冰镇西瓜！",
+        },
+      ],
+      secret:
+        "每逢盛夏最热的午后，吼吼鲸都会悄悄把清凉湖水含在嘴里，精准地给仰浮在湖面午睡的卡比兽头顶降下一场带小彩虹的细密降温雨，自己则在一旁眯着眼咯咯笑。",
+      moves: [
+        {
+          id: "geyser",
+          emoji: "⛲",
+          title: "湖心彩虹大喷泉",
+          desc: "从头顶喷水孔喷出高高水柱，阳光下绽放闪亮弧形水花",
+          badge: "清凉 +2 亲密",
+          badgeKind: "mood",
+          fx: "splash",
+          sfx: "geyser",
+          bridgeIcon: "⛲",
+          bridgeLabel: "鲸跃喷泉",
+          friendEmote: "🐳",
+          snorlaxEmote: "🌈",
+          particles: ["🐳", "💦", "🌈", "🫧", "✨"],
+          foodDelta: 0,
+          affectionDelta: 2,
+          snorlaxState: "happy",
+          snorlaxStageSpeech: "哇啊！吼吼鲸喷出的彩虹水泉又高又凉快，整片湖岸都在闪闪发光！",
+          friendLine: "吼呜——深吸一口湖水，预备喷水！看，太阳光刚好穿过水花画出一整道七色彩虹！",
+          snorlaxLine: "呼哇～细细凉凉的水雾落在肚皮上，比吹空调还要舒服一百倍呀！",
+        },
+        {
+          id: "beachball",
+          emoji: "🏐",
+          title: "双圆球弹跳碰碰乐",
+          desc: "吼吼鲸化身巨型弹力沙滩球蹦上草地，和卡比兽肚皮对碰！",
+          badge: "弹跳 +2 亲密",
+          badgeKind: "mood",
+          fx: "bounce",
+          sfx: "boing",
+          bridgeIcon: "🏐",
+          bridgeLabel: "弹力碰碰",
+          friendEmote: "😆",
+          snorlaxEmote: "😄",
+          particles: ["🏐", "💦", "💛", "✨", "🐾"],
+          foodDelta: 0,
+          affectionDelta: 2,
+          snorlaxState: "happy",
+          snorlaxStageSpeech: "咚——！和圆滚滚的吼吼鲸碰肚皮弹跳，笑得眼泪都要出来啦！",
+          friendLine: "咕噜咚！一、二、弹跳冲刺——圆滚滚球鲸与圆滚滚卡比兽的世纪弹力碰撞！",
+          snorlaxLine: "哈哈哈哈好弹呀！咱们俩简直是湖畔最圆润、最解压的治愈拍档！",
+        },
+        {
+          id: "driftbasket",
+          emoji: "🍉",
+          title: "浪花漂流鲜果船",
+          desc: "拍起温柔小浪花，把满载冰镇树果与饭团的小木船推到身旁",
+          badge: "+55 kg 食量",
+          badgeKind: "food",
+          fx: "splash",
+          sfx: "munch",
+          bridgeIcon: "⛵",
+          bridgeLabel: "鲜果漂流",
+          friendEmote: "🍉",
+          snorlaxEmote: "😋",
+          particles: ["🍉", "🫐", "🍙", "🌊", "✨"],
+          foodDelta: 55,
+          affectionDelta: 2,
+          snorlaxState: "munching",
+          snorlaxStageSpeech: "吼吼鲸用温柔浪花送来一满船冰镇鲜果与大饭团！超幸福！(+55 kg)",
+          friendLine: "吼呜♪ 浪花快递准时靠岸！满船刚冰透的西瓜、橙橙果和特大饭团，请慢用！",
+          snorlaxLine: "啊呜啊呜！冰爽鲜果配软糯饭团，吼吼鲸的湖畔直送服务满分五星！(+55 kg)",
+        },
+      ],
+    },
   ];
 
   const ABILITIES = {
@@ -757,91 +851,187 @@
 
   const GALLERY_ITEMS = [
     {
+      src: "assets/images/scene-dawn-mist.jpg",
+      tag: "06:15 · 春晨薄雾",
+      category: "day",
+      title: "樱花湖畔清晨伸懒腰",
+      desc: "粉白樱花瓣随金色晨雾缓缓飘落，卡比兽坐在露水三叶草上舒展双臂，小红车安静停在木栏旁等待出发。",
+    },
+    {
+      src: "assets/images/scene-morning-breakfast.jpg",
+      tag: "08:30 · 晨光早茶",
+      category: "day",
+      title: "湖畔晨光树果早餐",
+      desc: "迎着通透的清晨阳光，大口咬下热气腾腾的三角饭团，配满篮挂露橙橙果、文柚果与温热果茶，元气启程。",
+    },
+    {
       src: "assets/images/hero-cycling.jpg",
       tag: "10:30 · 晴空骑行",
+      category: "day",
       title: "湖畔小红车漫游",
       desc: "哪怕体重 460 公斤、速度只有 30，迎着夏日晴空和微风慢慢踩着小红车，也能把沿途的云和湖光都看个够。",
     },
     {
       src: "assets/images/scene-nap.jpg",
       tag: "13:30 · 树荫午睡",
+      category: "day",
       title: "三叶草草地大睡午觉",
       desc: "大橡树的树荫刚好洒在圆滚滚的肚皮上，小白蝶停在肚子上打盹，连风都放轻了脚步。",
     },
     {
+      src: "assets/images/scene-lake-float.jpg",
+      tag: "15:15 · 盛夏戏水",
+      category: "day",
+      title: "湖心浮岛与吼吼鲸彩虹喷泉",
+      desc: "盛夏午后仰浮在澄澈湖面化身温柔小岛，身旁的新朋友吼吼鲸喷出带小彩虹的清凉水雾，舒爽到眯起眼睛。",
+    },
+    {
       src: "assets/images/scene-feast.jpg",
       tag: "16:30 · 树果野餐",
+      category: "day",
       title: "400 kg 湖畔树果野餐会",
       desc: "红白格子野餐垫已经铺好！冰甜的橙橙果、多汁的文柚果、红苹果和刚捏好的大饭团，一个都不能少。",
     },
     {
       src: "assets/images/scene-sunset-flute.jpg",
       tag: "18:45 · 橘子海晚风",
+      category: "night",
       title: "木栈桥日落与宝可梦之笛",
       desc: "把小红车停在身旁，赤着脚坐在湖畔木栈桥上看橘子色的晚霞落进水面，等待下一首悠扬的笛声。",
+    },
+    {
+      src: "assets/images/scene-autumn-lantern.jpg",
+      tag: "20:45 · 秋夜萤灯",
+      category: "night",
+      title: "红枫栈桥暖茶与萤火虫",
+      desc: "秋夜点起温暖的黄铜提灯，红枫叶与金色萤火虫在木栈桥边轻舞，喝一口热茶配烤栗子，满心都是踏实。",
+    },
+    {
+      src: "assets/images/scene-winter-starlight.jpg",
+      tag: "23:30 · 冬夜星河",
+      category: "night",
+      title: "初雪湖畔与银河美梦",
+      desc: "系上软糯红白条纹围巾，伴着木桩上温暖的营地提灯与漫天银河流星，在初雪覆盖的静谧湖岸沉入美梦。",
     },
   ];
 
   const ROUTINE_SLOTS = [
     {
-      id: "morning",
-      startHour: 6,
-      endHour: 10,
-      time: "06:00 – 10:00",
+      id: "dawn",
+      startMin: 5 * 60 + 30,
+      endMin: 7 * 60 + 30,
+      time: "05:30 – 07:30",
+      seasonTag: "春 · 晨雾初醒",
+      icon: "🌸",
+      title: "春晨薄雾 & 湖畔伸懒腰",
+      desc: "在飘着樱花瓣的金色晨雾里自然苏醒，揉揉眯眯眼高举双臂伸个大懒腰，闻闻露水青草香。",
+      moodText: "正在樱花湖畔的金色晨雾中舒舒服服地伸懒腰苏醒～",
+      image: "assets/images/scene-dawn-mist.jpg",
+      galleryIdx: 0,
+    },
+    {
+      id: "breakfast",
+      startMin: 7 * 60 + 30,
+      endMin: 10 * 60,
+      time: "07:30 – 10:00",
+      seasonTag: "晨光 · 树果早茶",
       icon: "🍙",
-      title: "自然醒 & 晨间树果早餐",
-      desc: "揉揉眼睛闻着露水香气醒来，先吃掉今日份的前 120 公斤早餐补充元气。",
-      moodText: "正在湖边慢慢享用早安饭团与新鲜露水树果～",
+      title: "晨光早茶 & 树果饭团早餐",
+      desc: "坐到阳光木桌前，先吃掉今日份的前 120 公斤热腾腾三角饭团与露水橙橙果，配一杯暖心果茶。",
+      moodText: "正在湖边阳光下大口享用热腾腾的早安饭团与露水树果～",
+      image: "assets/images/scene-morning-breakfast.jpg",
+      galleryIdx: 1,
     },
     {
       id: "cycling",
-      startHour: 10,
-      endHour: 13,
-      time: "10:00 – 13:00",
+      startMin: 10 * 60,
+      endMin: 12 * 60 + 30,
+      time: "10:00 – 12:30",
+      seasonTag: "夏 · 晴空骑行",
       icon: "🚲",
-      title: "骑上小红车湖畔兜风",
+      title: "骑上小红车环湖兜风",
       desc: "沿着晴空下的环湖步道慢悠悠骑行，看云朵倒映在水面，给路过的小镇居民挥手打招呼。",
       moodText: "正在晴空下骑着小红车沿湖吹风兜风中！",
+      image: "assets/images/hero-cycling.jpg",
+      galleryIdx: 2,
     },
     {
       id: "nap",
-      startHour: 13,
-      endHour: 16,
-      time: "13:00 – 16:00",
+      startMin: 12 * 60 + 30,
+      endMin: 15 * 60,
+      time: "12:30 – 15:00",
+      seasonTag: "夏 · 树荫午睡",
       icon: "💤",
       title: "大橡树下的黄金午睡",
-      desc: "一天中最神圣的三小时！躺在柔软的三叶草草地上，让蝴蝶落在肚皮上一起打盹。",
+      desc: "一天中最神圣的午睡时光！躺在柔软的三叶草草地上，让小白蝶落在肚皮上一起安稳打盹。",
       moodText: "正在三叶草草地的大树荫下发出安心的呼噜声……Zzz",
+      image: "assets/images/scene-nap.jpg",
+      galleryIdx: 3,
+    },
+    {
+      id: "lake-float",
+      startMin: 15 * 60,
+      endMin: 16 * 60 + 30,
+      time: "15:00 – 16:30",
+      seasonTag: "夏 · 湖心戏水",
+      icon: "🐳",
+      title: "湖心漂浮 & 吼吼鲸降温时刻",
+      desc: "睡醒热乎乎的正好下湖仰浮成圆滚滚小岛，让新朋友吼吼鲸在身旁喷起清凉彩虹水雾！",
+      moodText: "正在澄澈湖面仰浮乘凉，享受吼吼鲸专属彩虹喷泉！",
+      image: "assets/images/scene-lake-float.jpg",
+      galleryIdx: 4,
     },
     {
       id: "feast",
-      startHour: 16,
-      endHour: 18,
-      time: "16:00 – 18:00",
+      startMin: 16 * 60 + 30,
+      endMin: 18 * 60 + 30,
+      time: "16:30 – 18:30",
+      seasonTag: "午后 · 400kg 野餐",
       icon: "🍓",
       title: "400kg 目标冲刺野餐会",
-      desc: "铺开格子野餐布，一次性扫光橙橙果、文柚果、苹果与饭团篮，幸福感直接拉满！",
-      moodText: "正在红白格子野餐垫上大口炫树果与饭团！",
+      desc: "铺开红白格子野餐布，一口气扫光橙橙果、文柚果、脆红苹果与特大饭团篮，幸福感直接拉满！",
+      moodText: "正在红白格子野餐垫上大口炫树果与饭团，冲刺 400 kg！",
+      image: "assets/images/scene-feast.jpg",
+      galleryIdx: 5,
     },
     {
       id: "sunset",
-      startHour: 18,
-      endHour: 21,
-      time: "18:00 – 21:00",
+      startMin: 18 * 60 + 30,
+      endMin: 20 * 60 + 30,
+      time: "18:30 – 20:30",
+      seasonTag: "暮色 · 橘子海晚风",
       icon: "🌅",
       title: "木栈桥晚风与日落发呆",
-      desc: "坐在湖畔木栈桥边晃着脚丫看夕阳染红云层，听微风和远处飘来的宝可梦之笛旋律。",
+      desc: "坐在湖畔木栈桥边晃着脚丫看夕阳染红云层，听微风和身旁宝可梦之笛带来的温柔余韵。",
       moodText: "正在木栈桥边晃着圆脚丫看橘子海晚霞～",
+      image: "assets/images/scene-sunset-flute.jpg",
+      galleryIdx: 6,
     },
     {
-      id: "night",
-      startHour: 21,
-      endHour: 6,
-      time: "21:00 – 06:00",
-      icon: "🌙",
-      title: "星空下的深沉美梦",
-      desc: "心满意足吃够 400 公斤后，伴着湖畔虫鸣与晚风沉入甜美梦乡。晚安，明天见！",
-      moodText: "已经吃饱喝足，伴着湖畔星光沉沉入睡啦……Zzz",
+      id: "autumn-lantern",
+      startMin: 20 * 60 + 30,
+      endMin: 22 * 60 + 30,
+      time: "20:30 – 22:30",
+      seasonTag: "秋 · 萤灯暖茶",
+      icon: "🏮",
+      title: "红枫萤灯 & 湖畔晚安暖茶",
+      desc: "点亮温暖提灯，在纷飞红枫与点点萤火虫之间慢品热茶与烤栗子，给充实的一天温柔收尾。",
+      moodText: "正在红枫栈桥的暖黄提灯下伴着萤火虫喝晚安暖茶～",
+      image: "assets/images/scene-autumn-lantern.jpg",
+      galleryIdx: 7,
+    },
+    {
+      id: "winter-starlight",
+      startMin: 22 * 60 + 30,
+      endMin: 5 * 60 + 30,
+      time: "22:30 – 05:30",
+      seasonTag: "冬 · 银河好眠",
+      icon: "🌌",
+      title: "初雪银河下的深沉美梦",
+      desc: "心满意足吃够 400 公斤后，系上暖围巾伴着湖畔营灯与璀璨银河沉入甜美梦乡。晚安，明天见！",
+      moodText: "已经吃饱喝足，伴着湖畔银河星光与暖灯沉沉入睡啦……Zzz",
+      image: "assets/images/scene-winter-starlight.jpg",
+      galleryIdx: 8,
     },
   ];
 
@@ -1200,10 +1390,48 @@
     setTimeout(() => playBubblePopSfx(), 760);
   }
 
+  function playGeyserSfx() {
+    const ctx = ensureAudioContext();
+    if (!ctx) return;
+    const now = ctx.currentTime + 0.02;
+    // Buoyant whale fountain whoosh + joyful rising splash arpeggio
+    const bufferSize = Math.floor(ctx.sampleRate * 0.42);
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.sin((Math.PI * i) / bufferSize) * 0.85;
+    }
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+    const filter = ctx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.setValueAtTime(680, now);
+    filter.frequency.exponentialRampToValueAtTime(2200, now + 0.36);
+    filter.Q.setValueAtTime(1.4, now);
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.13, now + 0.12);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+    noise.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    noise.start(now);
+
+    [440.0, 554.37, 659.25, 880.0, 1174.66].forEach((f, idx) => {
+      playTone({ freq: f, startTime: now + 0.05 + idx * 0.065, duration: 0.22, type: "sine", gainPeak: 0.085 });
+    });
+  }
+
   function playFriendSfx(kind) {
     switch (kind) {
       case "splash":
         playSplashSfx();
+        break;
+      case "geyser":
+        playGeyserSfx();
+        break;
+      case "flute":
+        playPokeFluteMelody();
         break;
       case "hypnosis":
         playHypnosisSfx();
@@ -2192,6 +2420,23 @@
         "微风吹过水面一圈又一圈……慢一点也没关系，幸福会像蒲公英一样慢慢飘过来的。",
       ],
     },
+    {
+      id: "wailmer",
+      name: "吼吼鲸",
+      role: "湖心喷泉",
+      emoji: "🐳",
+      avatar: "assets/images/friend-wailmer.jpg",
+      accent: "#1f9bc8",
+      ring: "rgba(31, 155, 200, 0.28)",
+      pos: { x: 76.8, y: 51 },
+      fx: "geyser",
+      sfx: "geyser",
+      foodDelta: 15,
+      lines: [
+        "吼呜——！我从湖心一路弹跳游过来赴约啦，快看我的双彩虹清凉喷水秀！",
+        "顺着湖浪帮大家托运了冰爽甜瓜过来，一边泡水一边野餐简直是人间天堂！",
+      ],
+    },
   ];
 
   const PICNIC_CHATTER_SCRIPT = [
@@ -2202,6 +2447,10 @@
     {
       speakerId: "blastoise",
       text: "来场清凉水雾彩虹！把夏日闷热通通吹走，顺便再切半颗冰镇大西瓜！",
+    },
+    {
+      speakerId: "wailmer",
+      text: "吼呜♪ 湖心喷泉准备就绪！想看巨浪水花和清凉水珠雨的话，快点「湖心鲸跃大喷泉」吧！",
     },
     {
       speakerId: "poliwhirl",
@@ -2288,11 +2537,31 @@
       affectionDelta: 2,
       castMotion: "sway",
     },
+    geyser: {
+      tag: "🐳 鲸跃大喷泉",
+      status: "🐳 吼吼鲸在湖心腾空喷水！闪亮水花弧线与清凉水珠撒满全场～",
+      speakerId: "wailmer",
+      line: "吼呜——！湖心大喷泉全速发射！迎着阳光溅起漫天晶莹水花与小泡泡，超级凉快！",
+      sfx: "geyser",
+      foodDelta: 0,
+      affectionDelta: 2,
+      castMotion: "dance",
+    },
+    flute: {
+      tag: "🪈 宝可梦之笛",
+      status: "🪈 悠扬的宝可梦之笛响彻湖畔！暖金色音符与微风温柔笼罩全员～",
+      speakerId: "snorlax",
+      line: "♪ 听到最熟悉的宝可梦之笛旋律啦！全员闭上眼睛深呼吸，感受湖畔最治愈的节奏～",
+      sfx: "flute",
+      foodDelta: 0,
+      affectionDelta: 2,
+      castMotion: "sway",
+    },
     encore: {
       tag: "🎆 全员终极合奏",
-      status: "🎆 全员终极合奏爆发！彩虹 + 泡泡 + 烟花 + 花瓣 + 美食大丰收 (+60 kg)",
+      status: "🎆 全员终极合奏爆发！彩虹 + 泡泡 + 烟花 + 鲸跃喷泉 + 美食大丰收 (+60 kg)",
       speakerId: "snorlax",
-      line: "哇啊啊——彩虹、烟花、泡泡和漫天树果同时出现啦！谢谢最棒的湖畔挚友们！(+60 kg)",
+      line: "哇啊啊——彩虹、烟花、泡泡、鲸跃喷泉和漫天树果同时出现啦！谢谢最棒的湖畔挚友们！(+60 kg)",
       sfx: "encore",
       foodDelta: 60,
       affectionDelta: 4,
@@ -2577,6 +2846,79 @@
         });
       }
       ripples.push({ x, y, r: 6, maxR: 54, life: 0.45, maxLife: 0.45, color: accent });
+    }
+
+    function spawnGeyserFountain() {
+      const originX = width * 0.74;
+      const originY = height * 0.54;
+      const palette = ["#ffffff", "#8de4ff", "#4cc9f0", "#bae6fd", "#ffe680"];
+      for (let i = 0; i < 62; i++) {
+        const spread = (Math.random() - 0.5) * 1.15;
+        const angle = -Math.PI / 2 + spread;
+        const speed = 220 + Math.random() * 280;
+        particles.push({
+          kind: "droplet",
+          x: originX + (Math.random() - 0.5) * 28,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          g: 360,
+          size: 3 + Math.random() * 5,
+          life: 1.35 + Math.random() * 0.9,
+          maxLife: 2.25,
+          color: palette[i % palette.length],
+        });
+      }
+      [0, 220, 440].forEach((delay) => {
+        setTimeout(() => {
+          if (!running) return;
+          ripples.push({
+            x: originX,
+            y: originY + 24,
+            r: 14,
+            maxR: Math.min(width, height) * 0.34,
+            life: 1.3,
+            maxLife: 1.3,
+            color: "#7dd3fc",
+          });
+        }, delay);
+      });
+      spawnBubbles(12, originX, originY - 40);
+    }
+
+    function spawnGoldenFluteNotes() {
+      const symbols = ["🪈", "♪", "♫", "✨", "🍃"];
+      const colors = ["#ffe082", "#ffd166", "#fff4cc", "#8ce09a", "#7dd3fc"];
+      for (let i = 0; i < 28; i++) {
+        particles.push({
+          kind: "glyph",
+          glyph: symbols[i % symbols.length],
+          x: width * (0.24 + Math.random() * 0.52),
+          y: height * (0.48 + Math.random() * 0.36),
+          vx: (Math.random() - 0.5) * 42,
+          vy: -(52 + Math.random() * 64),
+          g: -6,
+          size: 20 + Math.random() * 14,
+          life: 2.2 + Math.random() * 1.1,
+          maxLife: 3.3,
+          color: colors[i % colors.length],
+          phase: Math.random() * Math.PI * 2,
+        });
+      }
+      [0, 280, 560].forEach((delay) => {
+        setTimeout(() => {
+          if (!running) return;
+          ripples.push({
+            x: width * 0.5,
+            y: height * 0.48,
+            r: 20,
+            maxR: Math.min(width, height) * 0.45,
+            life: 1.6,
+            maxLife: 1.6,
+            color: "#ffd166",
+          });
+        }, delay);
+      });
     }
 
     function tryPopBubbleAt(clientX, clientY) {
@@ -2901,6 +3243,8 @@
       spawnZenWaves,
       spawnConfettiBurst,
       spawnTapSparkles,
+      spawnGeyserFountain,
+      spawnGoldenFluteNotes,
       tryPopBubbleAt,
     };
   })();
@@ -3059,11 +3403,17 @@
       setTimeout(() => spawnPicnicFlyingTreat("🍓", 36, 86), 240);
     } else if (fxKey === "zen") {
       picnicCanvasEngine.spawnZenWaves();
+    } else if (fxKey === "geyser") {
+      picnicCanvasEngine.spawnGeyserFountain();
+      picnicCanvasEngine.triggerRainbow(4400);
+    } else if (fxKey === "flute") {
+      picnicCanvasEngine.spawnGoldenFluteNotes();
     } else if (fxKey === "encore") {
       picnicCanvasEngine.triggerRainbow(6800);
       picnicCanvasEngine.spawnConfettiBurst(64);
       picnicCanvasEngine.spawnBubbles(20);
       picnicCanvasEngine.spawnFireworksShow();
+      picnicCanvasEngine.spawnGeyserFountain();
       picnicCanvasEngine.spawnPetalsAndBerries(32);
       ["🍉", "🍎", "🫐", "🍙"].forEach((em, idx) => {
         setTimeout(() => spawnPicnicFlyingTreat(em, 18 + idx * 20, 80), idx * 140);
@@ -3123,6 +3473,9 @@
       picnicCanvasEngine.spawnPetalsAndBerries(18);
     } else if (member.id === "slowpoke") {
       picnicCanvasEngine.spawnZenWaves();
+    } else if (member.id === "wailmer") {
+      picnicCanvasEngine.spawnGeyserFountain();
+      picnicCanvasEngine.triggerRainbow(3600);
     } else if (member.id === "snorlax") {
       picnicCanvasEngine.spawnConfettiBurst(26);
     }
@@ -3134,7 +3487,11 @@
 
     if (member.foodDelta > 0) {
       picnicSessionKg += member.foodDelta;
-      spawnPicnicFlyingTreat(member.emoji === "🌊" ? "🍉" : member.emoji === "🌿" ? "🫐" : "🍎", member.pos.x, member.pos.y);
+      spawnPicnicFlyingTreat(
+        member.emoji === "🌊" || member.emoji === "🐳" ? "🍉" : member.emoji === "🌿" ? "🫐" : "🍎",
+        member.pos.x,
+        member.pos.y
+      );
     }
 
     syncFriendInteractionWithSnorlax({
@@ -3215,7 +3572,7 @@
       if (friendSpeakerEl) friendSpeakerEl.textContent = "湖畔全员";
       if (friendLineEl) {
         friendLineEl.textContent =
-          "水箭龟冰好了西瓜，妙蛙种子摘满树果，皮卡丘烤香了苹果，蚊香蛙吹起彩虹泡泡，胖丁开嗓，呆呆兽也带着微笑赴约啦！";
+          "水箭龟冰好了西瓜，妙蛙种子摘满树果，皮卡丘烤香了苹果，蚊香蛙吹起彩虹泡泡，吼吼鲸喷起湖心喷泉，胖丁开嗓，呆呆兽也带着微笑赴约啦！";
       }
       if (snorlaxReplyEl) {
         snorlaxReplyEl.textContent =
@@ -3228,7 +3585,7 @@
         foodDelta: 40,
         affectionDelta: 3,
         snorlaxState: "happy",
-        snorlaxSpeech: "全员湖畔野餐派对太快乐啦！谢谢水箭龟、蚊香蛙、皮卡丘和大家～(+40 kg)",
+        snorlaxSpeech: "全员湖畔野餐派对太快乐啦！谢谢水箭龟、蚊香蛙、皮卡丘、吼吼鲸和大家～(+40 kg)",
       });
     }
 
@@ -3342,7 +3699,7 @@
     if (polaroidWeatherStamp) polaroidWeatherStamp.textContent = isDusk ? "🌙 晚风星夜" : "☀️ 晴空湖畔";
     if (polaroidDateStamp) polaroidDateStamp.textContent = formatTodayDot();
     if (polaroidSubCaption) {
-      polaroidSubCaption.textContent = `今日全员 7/7 相聚 · 卡比兽已享用 ${foodKg} kg 湖畔美食 · 亲密度 ❤️ ${affection}`;
+      polaroidSubCaption.textContent = `今日全员 8/8 相聚 · 卡比兽已享用 ${foodKg} kg 湖畔美食 · 亲密度 ❤️ ${affection}`;
     }
 
     setTimeout(() => {
@@ -3432,7 +3789,7 @@
       c.fillStyle = "#527182";
       c.font = '600 23px "Noto Sans SC", sans-serif';
       c.fillText(
-        `今日全员 7/7 相聚 · 已享用 ${foodKg} kg 湖畔树果大餐 · 亲密度 ❤️ ${affection}`,
+        `今日全员 8/8 相聚 · 已享用 ${foodKg} kg 湖畔树果大餐 · 亲密度 ❤️ ${affection}`,
         W / 2,
         pad + photoH + 124
       );
@@ -3951,6 +4308,28 @@
     });
   });
 
+  // Gallery Filter Tabs (All / Day & Spring-Summer / Sunset & Autumn-Winter Night)
+  const galleryGridEl = document.getElementById("galleryGrid");
+  document.querySelectorAll("[data-gallery-filter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const filter = btn.getAttribute("data-gallery-filter") || "all";
+      document.querySelectorAll("[data-gallery-filter]").forEach((b) => {
+        const isMatch = b === btn;
+        b.classList.toggle("active", isMatch);
+        b.setAttribute("aria-selected", String(isMatch));
+      });
+      if (galleryGridEl) {
+        galleryGridEl.classList.toggle("is-filtered", filter !== "all");
+        galleryGridEl.querySelectorAll("[data-gallery-cat]").forEach((card) => {
+          const cat = card.getAttribute("data-gallery-cat");
+          const visible = filter === "all" || cat === filter;
+          card.classList.toggle("is-hidden", !visible);
+          if (visible) card.classList.add("is-visible");
+        });
+      }
+    });
+  });
+
   document.getElementById("lightboxClose")?.addEventListener("click", closeLightbox);
   document.getElementById("lightboxPrev")?.addEventListener("click", () => openLightbox(lightboxIdx - 1));
   document.getElementById("lightboxNext")?.addEventListener("click", () => openLightbox(lightboxIdx + 1));
@@ -3967,42 +4346,75 @@
   });
 
   /* ------------------------------------------------------------------------
-     Section 5: Live 24-Hour Lakeside Routine
+     Section 5: Live 24-Hour Lakeside Routine (9 Illustrated Time Slots)
      ------------------------------------------------------------------------ */
   const nowClockEl = document.getElementById("nowClock");
   const nowActivityEl = document.getElementById("nowActivity");
   const routineGridEl = document.getElementById("routineGrid");
+  const routineSpotlightImgEl = document.getElementById("routineSpotlightImg");
+  const routineSpotlightBadgeEl = document.getElementById("routineSpotlightBadge");
+  const routineSpotlightTimeEl = document.getElementById("routineSpotlightTime");
+  const routineSpotlightTagEl = document.getElementById("routineSpotlightTag");
+  const routineSpotlightTitleEl = document.getElementById("routineSpotlightTitle");
+  const routineSpotlightMoodEl = document.getElementById("routineSpotlightMood");
+  const routineSpotlightDescEl = document.getElementById("routineSpotlightDesc");
+  const routineSpotlightZoomBtn = document.getElementById("routineSpotlightZoom");
+  const routineOpenLightboxBtn = document.getElementById("routineOpenLightboxBtn");
+  const routineBackLiveBtn = document.getElementById("routineBackLiveBtn");
 
-  function findSlotForHour(hour) {
+  function findSlotForTime(hour, minute) {
+    const totalMin = hour * 60 + minute;
     return (
       ROUTINE_SLOTS.find((slot) => {
-        if (slot.startHour < slot.endHour) {
-          return hour >= slot.startHour && hour < slot.endHour;
+        if (slot.startMin < slot.endMin) {
+          return totalMin >= slot.startMin && totalMin < slot.endMin;
         }
-        return hour >= slot.startHour || hour < slot.endHour;
+        return totalMin >= slot.startMin || totalMin < slot.endMin;
       }) || ROUTINE_SLOTS[0]
     );
   }
 
   let selectedRoutineId = null;
+  let activeRoutineGalleryIdx = 0;
 
   function renderRoutine(selectedId = selectedRoutineId) {
     selectedRoutineId = selectedId;
     const now = new Date();
     const hour = now.getHours();
+    const minute = now.getMinutes();
     const hh = String(hour).padStart(2, "0");
-    const mm = String(now.getMinutes()).padStart(2, "0");
-    const liveSlot = findSlotForHour(hour);
+    const mm = String(minute).padStart(2, "0");
+    const liveSlot = findSlotForTime(hour, minute);
     const activeSlot = selectedId
       ? ROUTINE_SLOTS.find((s) => s.id === selectedId) || liveSlot
       : liveSlot;
+    const isViewingLive = activeSlot.id === liveSlot.id;
+    activeRoutineGalleryIdx = activeSlot.galleryIdx;
 
     if (nowClockEl) {
       nowClockEl.textContent = `当前时间 ${hh}:${mm}`;
     }
     if (nowActivityEl) {
-      const prefix = activeSlot.id === liveSlot.id ? "此刻卡比兽" : `${activeSlot.time} 卡比兽`;
+      const prefix = isViewingLive ? "此刻卡比兽" : `${activeSlot.time} 卡比兽`;
       nowActivityEl.textContent = `${prefix}${activeSlot.moodText}`;
+    }
+
+    // Update Illustrated Spotlight Card
+    if (routineSpotlightImgEl) {
+      routineSpotlightImgEl.src = activeSlot.image;
+      routineSpotlightImgEl.alt = `${activeSlot.title} · 湖畔场景插画`;
+    }
+    if (routineSpotlightBadgeEl) {
+      routineSpotlightBadgeEl.textContent = isViewingLive ? "● 此刻进行中" : `🕒 预览时段 · ${activeSlot.time}`;
+      routineSpotlightBadgeEl.classList.toggle("is-preview", !isViewingLive);
+    }
+    if (routineSpotlightTimeEl) routineSpotlightTimeEl.textContent = activeSlot.time;
+    if (routineSpotlightTagEl) routineSpotlightTagEl.textContent = activeSlot.seasonTag;
+    if (routineSpotlightTitleEl) routineSpotlightTitleEl.textContent = `${activeSlot.icon} ${activeSlot.title}`;
+    if (routineSpotlightMoodEl) routineSpotlightMoodEl.textContent = activeSlot.moodText;
+    if (routineSpotlightDescEl) routineSpotlightDescEl.textContent = activeSlot.desc;
+    if (routineBackLiveBtn) {
+      routineBackLiveBtn.hidden = isViewingLive;
     }
 
     if (routineGridEl) {
@@ -4011,13 +4423,20 @@
         const isActive = slot.id === activeSlot.id;
         return `
           <button type="button" class="routine-card ${isActive ? "is-now" : ""}" data-routine-id="${slot.id}">
-            <div class="routine-top">
-              <span class="routine-time">${slot.time}</span>
-              <span class="routine-icon" aria-hidden="true">${slot.icon}</span>
+            <div class="routine-card-media">
+              <img src="${slot.image}" alt="${slot.title}缩略插画" width="576" height="432" loading="lazy" />
+              <span class="routine-media-time">${slot.time}</span>
+              <span class="routine-media-icon" aria-hidden="true">${slot.icon}</span>
+              ${isLive ? '<span class="routine-live-pill">● 正在进行</span>' : ""}
             </div>
-            <h3>${slot.title}</h3>
-            <p>${slot.desc}</p>
-            ${isLive ? '<span class="routine-now-tag">● 正在进行中</span>' : ""}
+            <div class="routine-card-body">
+              <div class="routine-card-head">
+                <span class="routine-season-mini">${slot.seasonTag}</span>
+                ${isActive ? '<span class="routine-active-mark">正在预览</span>' : ""}
+              </div>
+              <h3>${slot.title}</h3>
+              <p>${slot.desc}</p>
+            </div>
           </button>
         `;
       }).join("");
@@ -4029,6 +4448,10 @@
       });
     }
   }
+
+  routineSpotlightZoomBtn?.addEventListener("click", () => openLightbox(activeRoutineGalleryIdx));
+  routineOpenLightboxBtn?.addEventListener("click", () => openLightbox(activeRoutineGalleryIdx));
+  routineBackLiveBtn?.addEventListener("click", () => renderRoutine(null));
 
   renderRoutine(null);
   setInterval(() => renderRoutine(), 60000);
