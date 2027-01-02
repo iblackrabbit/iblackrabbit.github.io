@@ -6,7 +6,7 @@
   <title>卡比兽的湖畔慢游 · Snorlax #0143</title>
   <meta
     name="description"
-    content="欢迎来到卡比兽（Snorlax #0143）的晴空湖畔治愈主题小站：互动投喂树果、吹响宝可梦之笛、与水箭龟、蚊香蛙、皮卡丘等湖畔朋友玩耍，翻阅图鉴档案与慢生活画廊。"
+    content="欢迎来到卡比兽（Snorlax #0143）的晴空湖畔治愈主题小站：互动投喂树果、吹响宝可梦之笛、与水箭龟、蚊香蛙、皮卡丘、吼吼鲸等湖畔朋友玩耍，翻阅图鉴档案、四季画廊与 24 小时作息。"
   />
   <meta property="og:title" content="卡比兽的湖畔慢游 · Snorlax #0143" />
   <meta
@@ -534,7 +534,7 @@
             <span class="section-kicker">Lakeside Companions · 湖畔挚友录</span>
             <h2 class="section-title">卡比兽的朋友们</h2>
             <p class="section-subtitle">
-              湖畔慢生活从不孤单！邀请水箭龟、蚊香蛙、皮卡丘等好朋友来到湖边一起乘凉、烤树果、听摇篮曲，解锁专属双人互动与隐藏回忆。
+              湖畔慢生活从不孤单！邀请水箭龟、蚊香蛙、皮卡丘、吼吼鲸等 7 位好朋友来到湖边一起乘凉、烤树果、听摇篮曲与湖心戏水，解锁专属双人互动与隐藏回忆。
             </p>
           </div>
           <button type="button" class="btn btn-party" id="friendsPartyBtn">
@@ -1003,13 +1003,60 @@
             <span class="section-kicker">Lakeside Moments · 慢生活画廊</span>
             <h2 class="section-title">湖畔四季与一日光影</h2>
             <p class="section-subtitle">
-              从晴空下的红色小单车，到树荫午睡、树果野餐与橘子海晚霞——点击任意插画可放大欣赏全图。
+              从春晨薄雾、晨光早茶、晴空骑行到湖心戏水、秋夜萤灯与冬夜星河——9 幅原创插画收藏湖畔一整年的温柔时刻，点击任意插画可放大欣赏全图。
             </p>
+          </div>
+          <div class="gallery-filter-bar" role="tablist" aria-label="按时光与季节筛选画廊">
+            <button type="button" class="gallery-filter-btn active" role="tab" aria-selected="true" data-gallery-filter="all">
+              全部时光 (9)
+            </button>
+            <button type="button" class="gallery-filter-btn" role="tab" aria-selected="false" data-gallery-filter="day">
+              晨光与春夏 (6)
+            </button>
+            <button type="button" class="gallery-filter-btn" role="tab" aria-selected="false" data-gallery-filter="night">
+              日落与秋冬夜 (3)
+            </button>
           </div>
         </div>
 
-        <div class="gallery-grid">
-          <button type="button" class="gallery-card wide reveal" data-gallery-idx="0">
+        <div class="gallery-grid" id="galleryGrid">
+          <button type="button" class="gallery-card wide reveal" data-gallery-idx="0" data-gallery-cat="day">
+            <div class="gallery-media">
+              <img
+                src="assets/images/scene-dawn-mist.jpg"
+                alt="春晨薄雾湖畔樱花树下卡比兽伸懒腰插画"
+                width="1152"
+                height="864"
+                loading="lazy"
+              />
+              <span class="gallery-chip">06:15 · 春晨薄雾</span>
+              <span class="gallery-zoom" aria-hidden="true">⤢</span>
+            </div>
+            <div class="gallery-caption">
+              <h3>樱花湖畔清晨伸懒腰</h3>
+              <p>粉白樱花瓣随晨雾缓缓飘落，卡比兽坐在露水草地上舒展双臂，小红车静静停在木栏旁等待出发。</p>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-card tall reveal" data-gallery-idx="1" data-gallery-cat="day">
+            <div class="gallery-media">
+              <img
+                src="assets/images/scene-morning-breakfast.jpg"
+                alt="晨光湖畔卡比兽享用热腾腾饭团与新鲜树果早餐插画"
+                width="1152"
+                height="864"
+                loading="lazy"
+              />
+              <span class="gallery-chip">08:30 · 晨光早茶</span>
+              <span class="gallery-zoom" aria-hidden="true">⤢</span>
+            </div>
+            <div class="gallery-caption">
+              <h3>湖畔晨光树果早餐</h3>
+              <p>热气腾腾的大饭团、挂着晨露的橙橙果与文柚果，配一杯温热果茶，元气满满开启今日 400 kg 计划。</p>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-card half-left reveal" data-gallery-idx="2" data-gallery-cat="day">
             <div class="gallery-media">
               <img
                 src="assets/images/hero-cycling.jpg"
@@ -1027,7 +1074,7 @@
             </div>
           </button>
 
-          <button type="button" class="gallery-card tall reveal" data-gallery-idx="1">
+          <button type="button" class="gallery-card half-right reveal" data-gallery-idx="3" data-gallery-cat="day">
             <div class="gallery-media">
               <img
                 src="assets/images/scene-nap.jpg"
@@ -1045,7 +1092,25 @@
             </div>
           </button>
 
-          <button type="button" class="gallery-card half-left reveal" data-gallery-idx="2">
+          <button type="button" class="gallery-card third reveal" data-gallery-idx="4" data-gallery-cat="day">
+            <div class="gallery-media">
+              <img
+                src="assets/images/scene-lake-float.jpg"
+                alt="盛夏午后卡比兽仰浮湖面与吼吼鲸彩虹喷泉戏水插画"
+                width="1152"
+                height="864"
+                loading="lazy"
+              />
+              <span class="gallery-chip">15:15 · 盛夏戏水</span>
+              <span class="gallery-zoom" aria-hidden="true">⤢</span>
+            </div>
+            <div class="gallery-caption">
+              <h3>湖心浮岛与吼吼鲸喷泉</h3>
+              <p>仰浮在澄澈湖面化身温柔小岛，身旁的吼吼鲸喷出清凉彩虹水雾，把盛夏酷暑瞬间吹散。</p>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-card third reveal" data-gallery-idx="5" data-gallery-cat="day">
             <div class="gallery-media">
               <img
                 src="assets/images/scene-feast.jpg"
@@ -1063,7 +1128,7 @@
             </div>
           </button>
 
-          <button type="button" class="gallery-card half-right reveal" data-gallery-idx="3">
+          <button type="button" class="gallery-card third reveal" data-gallery-idx="6" data-gallery-cat="night">
             <div class="gallery-media">
               <img
                 src="assets/images/scene-sunset-flute.jpg"
@@ -1080,6 +1145,42 @@
               <p>小红车停在身旁，金色木笛安静躺在木板上。赤脚坐在湖边看橘子色晚霞沉入水面。</p>
             </div>
           </button>
+
+          <button type="button" class="gallery-card half reveal" data-gallery-idx="7" data-gallery-cat="night">
+            <div class="gallery-media">
+              <img
+                src="assets/images/scene-autumn-lantern.jpg"
+                alt="秋夜红枫木栈桥提灯萤火虫与暖茶插画"
+                width="1152"
+                height="864"
+                loading="lazy"
+              />
+              <span class="gallery-chip">20:45 · 秋夜萤灯</span>
+              <span class="gallery-zoom" aria-hidden="true">⤢</span>
+            </div>
+            <div class="gallery-caption">
+              <h3>红枫栈桥暖茶与萤火虫</h3>
+              <p>点亮暖黄湖畔提灯，在飘落的红枫与点点萤火间喝一杯温热秋茶，听晚风轻轻拍打木栈桥。</p>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-card half reveal" data-gallery-idx="8" data-gallery-cat="night">
+            <div class="gallery-media">
+              <img
+                src="assets/images/scene-winter-starlight.jpg"
+                alt="冬夜初雪湖畔银河星空下卡比兽围着红围巾熟睡插画"
+                width="1152"
+                height="864"
+                loading="lazy"
+              />
+              <span class="gallery-chip">23:30 · 冬夜星河</span>
+              <span class="gallery-zoom" aria-hidden="true">⤢</span>
+            </div>
+            <div class="gallery-caption">
+              <h3>初雪湖畔与银河美梦</h3>
+              <p>系上软糯红白条纹围巾，伴着木桩上温暖的营地提灯与漫天银河流星，在静谧初雪夜安心入梦。</p>
+            </div>
+          </button>
         </div>
       </div>
     </section>
@@ -1094,7 +1195,7 @@
             <span class="section-kicker">Slow-Life Schedule · 每日节奏</span>
             <h2 class="section-title">卡比兽的 24 小时湖畔作息</h2>
             <p class="section-subtitle">
-              根据你此刻的当地时间，看看湖畔卡比兽现在正在做什么；也可以点击任意时段预览它的日常心情。
+              根据你此刻的当地时间，看看湖畔卡比兽现在正在做什么；点击任意时段卡片，即可切换预览 9 个湖畔时刻的专属场景画作与日常心情。
             </p>
           </div>
         </div>
@@ -1105,6 +1206,47 @@
             <strong id="nowActivity">此刻卡比兽正在湖畔慢悠悠享受时光～</strong>
           </div>
           <span class="now-clock" id="nowClock">当前时间 --:--</span>
+        </div>
+
+        <!-- Live / Selected Time-Slot Illustrated Spotlight -->
+        <div class="routine-spotlight reveal" id="routineSpotlight" aria-live="polite">
+          <button
+            type="button"
+            class="routine-spotlight-media"
+            id="routineSpotlightZoom"
+            aria-label="放大查看当前作息时段场景插画"
+          >
+            <img
+              id="routineSpotlightImg"
+              src="assets/images/hero-cycling.jpg"
+              alt="当前作息时段湖畔场景插画"
+              width="1152"
+              height="864"
+              loading="lazy"
+            />
+            <span class="routine-spotlight-badge" id="routineSpotlightBadge">● 此刻进行中</span>
+            <span class="routine-spotlight-zoom-hint" aria-hidden="true">⤢ 放大欣赏</span>
+          </button>
+
+          <div class="routine-spotlight-info">
+            <div class="routine-spotlight-meta">
+              <span class="routine-time" id="routineSpotlightTime">10:00 – 12:30</span>
+              <span class="pill-tag" id="routineSpotlightTag">夏 · 晴空骑行</span>
+            </div>
+            <h3 class="routine-spotlight-title" id="routineSpotlightTitle">晴空小红车环湖兜风</h3>
+            <p class="routine-spotlight-mood" id="routineSpotlightMood">
+              正在晴空下骑着小红车沿湖吹风兜风中！
+            </p>
+            <p class="routine-spotlight-desc" id="routineSpotlightDesc">
+              沿着晴空下的环湖步道慢悠悠骑行，看云朵倒映在水面，给路过的小镇居民挥手打招呼。
+            </p>
+            <div class="routine-spotlight-actions">
+              <button type="button" class="pill-btn" id="routineOpenLightboxBtn">🖼️ 查看高清大图</button>
+              <button type="button" class="pill-btn routine-back-live-btn" id="routineBackLiveBtn" hidden>
+                ⏱️ 回到此刻时段
+              </button>
+            </div>
+          </div>
         </div>
 
         <div class="routine-grid reveal" id="routineGrid"></div>
@@ -1283,7 +1425,7 @@
       <div class="summon-copy">
         <span class="summon-kicker">LAKESIDE GRAND PICNIC · 湖畔召集令</span>
         <h2 class="summon-title">✨ 全员集合！前往湖畔野餐草地 ✨</h2>
-        <p class="summon-sub">水箭龟 · 蚊香蛙 · 妙蛙种子 · 皮卡丘 · 胖丁 · 呆呆兽 正带着美食与特效奔来…</p>
+        <p class="summon-sub">水箭龟 · 蚊香蛙 · 妙蛙种子 · 皮卡丘 · 胖丁 · 呆呆兽 · 吼吼鲸 正带着美食与特效奔来…</p>
       </div>
     </div>
   </div>
@@ -1312,7 +1454,7 @@
 
         <div class="picnic-live-badge">
           <span class="picnic-live-dot" aria-hidden="true"></span>
-          <span>🧺 湖畔全员野餐会 · 7/7 已到齐</span>
+          <span>🧺 湖畔全员野餐会 · 8/8 已到齐</span>
         </div>
 
         <div class="picnic-topbar-actions">
@@ -1343,7 +1485,7 @@
           <h2 class="picnic-title" id="picnicHeading">卡比兽与湖畔挚友的盛夏大野餐</h2>
         </div>
         <p class="picnic-subtitle">
-          点击画中任意宝可梦打招呼、戳破漫天飘浮的彩虹泡泡，或触发六位好友的专属全屏联动特效！
+          点击画中任意宝可梦打招呼、戳破漫天飘浮的彩虹泡泡，或触发七位好友与卡比兽的专属全屏联动特效！
         </p>
       </div>
 
@@ -1352,7 +1494,7 @@
         <div class="picnic-media-frame">
           <img
             src="assets/images/scene-group-picnic.jpg"
-            alt="晴空湖畔全员野餐全景插画：卡比兽、水箭龟、蚊香蛙、妙蛙种子、皮卡丘、胖丁与呆呆兽围坐在红白格子野餐垫旁欢聚"
+            alt="晴空湖畔全员野餐全景插画：卡比兽、水箭龟、蚊香蛙、妙蛙种子、皮卡丘、胖丁、呆呆兽围坐在红白格子野餐垫旁欢聚，吼吼鲸在湖面开心喷水"
             class="picnic-panorama-img"
             id="picnicPanoramaImg"
             width="1344"
@@ -1446,6 +1588,16 @@
               <span class="hotspot-ping" aria-hidden="true"></span>
               <span class="hotspot-tip">🎣 呆呆兽</span>
             </button>
+            <button
+              type="button"
+              class="picnic-hotspot"
+              data-picnic-actor="wailmer"
+              style="left: 76.8%; top: 51%;"
+              aria-label="点击画中的吼吼鲸互动"
+            >
+              <span class="hotspot-ping" aria-hidden="true"></span>
+              <span class="hotspot-tip">🐳 吼吼鲸</span>
+            </button>
           </div>
         </div>
 
@@ -1471,7 +1623,7 @@
         </div>
       </div>
 
-      <!-- 7-Character Interactive Cast Strip -->
+      <!-- 8-Character Interactive Cast Strip -->
       <div class="picnic-cast-strip" id="picnicCastStrip" aria-label="全员野餐成员列表"></div>
 
       <!-- Bottom 2-Column Picnic Special Effects & Feast Deck -->
@@ -1490,7 +1642,7 @@
             <span class="encore-emoji" aria-hidden="true">🎆</span>
             <span class="encore-copy">
               <strong>触发「全员终极合奏 · 超级野餐派对」</strong>
-              <span>彩虹水雾 + 七彩泡泡 + 电光烟花 + 花瓣树果雨同步绽放！</span>
+              <span>彩虹水雾 + 七彩泡泡 + 电光烟花 + 鲸跃喷泉 + 花瓣树果雨同步绽放！</span>
             </span>
             <span class="encore-badge">+60 kg</span>
           </button>
@@ -1548,6 +1700,24 @@
                 <span>呆呆兽 · 治愈蒲公英慢时光</span>
               </span>
               <span class="fx-btn-tag">禅意治愈</span>
+            </button>
+
+            <button type="button" class="picnic-fx-btn" data-picnic-fx="geyser">
+              <span class="fx-btn-icon" aria-hidden="true">🐳</span>
+              <span class="fx-btn-meta">
+                <strong>湖心鲸跃大喷泉</strong>
+                <span>吼吼鲸 · 巨浪弹跳水花雨</span>
+              </span>
+              <span class="fx-btn-tag">喷泉清凉</span>
+            </button>
+
+            <button type="button" class="picnic-fx-btn" data-picnic-fx="flute">
+              <span class="fx-btn-icon" aria-hidden="true">🪈</span>
+              <span class="fx-btn-meta">
+                <strong>宝可梦之笛暖光浴</strong>
+                <span>卡比兽 · 悠扬笛声全员欢唱</span>
+              </span>
+              <span class="fx-btn-tag">经典旋律</span>
             </button>
           </div>
         </section>
@@ -1660,7 +1830,7 @@
         <div class="polaroid-photo-box">
           <img
             src="assets/images/scene-group-picnic.jpg"
-            alt="卡比兽与湖畔六位好友的野餐拍立得纪念合影"
+            alt="卡比兽与湖畔七位好友的野餐拍立得纪念合影"
             id="polaroidPreviewImg"
           />
           <span class="polaroid-weather-stamp" id="polaroidWeatherStamp">☀️ 晴空湖畔</span>
